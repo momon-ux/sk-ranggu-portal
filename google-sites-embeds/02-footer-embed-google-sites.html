@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Embed Footer Interaktif — SK Ranggu Tawau (Google Sites)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@700;800&family=Sarpanch:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family:'Inter',sans-serif; margin:0; background:#2B2D42; color:#E2E8F0; }
+    .font-display { font-family:'Sarpanch',sans-serif; }
+    .font-heading { font-family:'Plus Jakarta Sans',sans-serif; }
+    .font-mono-code { font-family:'JetBrains Mono',monospace; }
+    .footer-bg { background:#2B2D42; position:relative; overflow:hidden; }
+    .footer-bg::before { content:""; position:absolute; inset:0; background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px); background-size:16px 16px; pointer-events:none; }
+  </style>
+</head>
+<body>
+  <footer class="footer-bg">
+    <div style="height:6px;background:linear-gradient(90deg,#A60D00,#EF4444,#A60D00)"></div>
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-7">
+      <div class="bg-[#1D1E2C]/80 border border-white/10 rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div class="flex items-center gap-3 flex-wrap">
+          <span id="ftPill" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-extrabold">
+            <span id="ftDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="ftStatus">Pejabat Dibuka</span>
+          </span>
+          <span class="text-xs text-slate-300">Isnin – Jumaat, 7:00 Pagi – 5:00 Petang (MYT)</span>
+        </div>
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <button type="button" onclick="copyEmel()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold border border-white/15 transition cursor-pointer">
+            <i class="fa-regular fa-copy mr-1"></i> Salin Emel Rasmi
+          </button>
+          <a href="mailto:xba3037@moe.edu.my" class="px-3.5 py-2 rounded-xl bg-[#A60D00] hover:bg-[#C41202] text-white text-xs font-bold shadow transition">
+            <i class="fa-regular fa-paper-plane mr-1"></i> Hantar Emel
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7">
+        <div class="lg:col-span-7 space-y-3">
+          <h3 class="font-display font-extrabold text-xl text-white uppercase tracking-wider">SK RANGGU TAWAU</h3>
+          <p class="text-xs text-red-300 font-semibold uppercase tracking-wider">“BERUSAHA • BERILMU • BERBAKTI”</p>
+          <div class="inline-flex items-center gap-2.5 flex-wrap px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-xs">
+            <span class="text-slate-400">Kod Sekolah Rasmi:</span><strong class="font-mono-code text-white">XBA3037</strong>
+            <span class="text-slate-600">|</span>
+            <span class="text-slate-400">Peringkat:</span><strong class="text-white">Rendah (KPM)</strong>
+          </div>
+          <div class="flex items-center gap-2 pt-1">
+            <a href="https://www.facebook.com/profile.php?id=61590002833471" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-[#A60D00] text-white flex items-center justify-center transition"><i class="fa-brands fa-facebook-f text-sm"></i></a>
+            <a href="https://web.telegram.org/k/#-317568302" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-[#A60D00] text-white flex items-center justify-center transition"><i class="fa-brands fa-telegram text-sm"></i></a>
+            <a href="https://www.tiktok.com/@rangguathleticsclub" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-[#A60D00] text-white flex items-center justify-center transition"><i class="fa-brands fa-tiktok text-sm"></i></a>
+          </div>
+        </div>
+        <div class="lg:col-span-5 space-y-3">
+          <h4 class="font-heading font-extrabold text-sm uppercase tracking-widest text-white flex items-center gap-2">
+            <span class="w-1.5 h-5 rounded-full bg-[#A60D00]"></span> Hubungi Kami
+          </h4>
+          <ul class="space-y-2.5 text-xs text-slate-300">
+            <li><i class="fa-solid fa-location-dot text-red-400 mr-2"></i>Peti Surat 842, 91008 Tawau, Sabah (KM16, Jalan Apas)</li>
+            <li><i class="fa-solid fa-phone text-red-400 mr-2"></i>089-925493 (Pejabat Am)</li>
+            <li><i class="fa-solid fa-envelope text-red-400 mr-2"></i><span class="font-mono-code text-white select-all">xba3037@moe.edu.my</span></li>
+            <li><i class="fa-solid fa-building-flag text-red-400 mr-2"></i>PPD Tawau (Zon Balung), Sabah</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-400">
+        <p class="font-semibold uppercase tracking-wider">HAKCIPTA TERPELIHARA 2027 SK RANGGU TAWAU SABAH</p>
+        <p class="font-mono-code text-slate-300 select-all">xba3037@moe.edu.my</p>
+      </div>
+    </div>
+  </footer>
+  <div id="ftToast" style="position:fixed;right:16px;bottom:16px;background:#1D1E2C;color:#fff;border-left:4px solid #A60D00;padding:10px 14px;border-radius:10px;font-size:12px;font-weight:700;display:none">Emel xba3037@moe.edu.my berjaya disalin!</div>
+  <script>
+    function copyEmel(){
+      if(navigator.clipboard) navigator.clipboard.writeText("xba3037@moe.edu.my").catch(()=>{});
+      const t=document.getElementById("ftToast"); t.style.display="block"; setTimeout(()=>t.style.display="none",2800);
+    }
+    (function(){
+      const now=new Date();
+      const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kuala_Lumpur",hour:"2-digit",hour12:false,weekday:"short"}).formatToParts(now);
+      const m={}; p.forEach(x=>m[x.type]=x.value);
+      const di={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[m.weekday]??now.getDay();
+      const h=parseInt(m.hour,10)%24;
+      const open=di>=1&&di<=5&&h>=7&&h<17;
+      if(!open){
+        document.getElementById("ftPill").className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 text-xs font-extrabold";
+        document.getElementById("ftDot").className="w-2.5 h-2.5 rounded-full bg-amber-400";
+        document.getElementById("ftStatus").textContent="Pejabat Ditutup";
+      }
+    })();
+  </script>
+</body>
+</html>

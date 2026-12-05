@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Embed Utama — SK Ranggu Tawau (Google Sites)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Orbitron:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Sarpanch:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { DEFAULT: '#A60D00', hover: '#870A00', dark: '#780A00', light: '#C41202', soft: '#FDF2F1', subtle: '#FFE5E5', border: '#F5C2C2' },
+            skrg: { dark: '#2B2D42', darker: '#1D1E2C' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #FFFFFF; color: #1E293B; margin: 0; }
+    .font-display { font-family: 'Sarpanch', sans-serif; }
+    .font-heading { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .font-clock { font-family: 'Orbitron', monospace; font-variant-numeric: tabular-nums; }
+    .font-mono-code { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+    @keyframes colonBlink { 0%,49%{opacity:1} 50%,100%{opacity:0.18} }
+    .colon-blink { animation: colonBlink 1s infinite; color: #A60D00; }
+    .card { background:#fff; border:1px solid #E2E8F0; border-radius:1rem; box-shadow:0 4px 20px rgba(15,23,42,.04); transition:all .22s ease; }
+    .card:hover { border-color:rgba(166,13,0,.4); box-shadow:0 12px 26px rgba(166,13,0,.08); }
+    .square-btn { width:108px; height:108px; border-radius:1rem; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:.5rem; border:1px solid #E2E8F0; background:#fff; color:#2B2D42; transition:all .22s ease; cursor:pointer; text-decoration:none; position:relative; overflow:hidden; }
+    .square-btn:hover { transform:translateY(-4px); border-color:#A60D00; box-shadow:0 12px 24px rgba(166,13,0,.14); }
+    .square-btn-main { background:linear-gradient(135deg,#B91002,#A60D00,#780A00); color:#fff; border-color:#780A00; box-shadow:0 10px 24px rgba(166,13,0,.32); }
+    .kpm-card { display:flex; align-items:center; gap:.85rem; padding:.9rem 1rem; background:#fff; border:1px solid #E2E8F0; border-radius:.95rem; text-decoration:none; transition:all .2s ease; }
+    .kpm-card:hover { transform:translateY(-2px); border-color:#A60D00; box-shadow:0 10px 22px rgba(166,13,0,.09); }
+    .kpm-ico { width:44px; height:44px; border-radius:.75rem; background:rgba(166,13,0,.09); color:#A60D00; display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:all .2s ease; }
+    .kpm-card:hover .kpm-ico { background:#A60D00; color:#fff; }
+  </style>
+</head>
+<body class="p-3 sm:p-5">
+  <div class="max-w-5xl mx-auto space-y-6">
+
+    <!-- 1. TARIKH & JAM DIGITAL MASA NYATA -->
+    <div class="card p-4 sm:p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="w-12 h-12 rounded-xl bg-brand-soft border border-brand-border text-brand flex items-center justify-center shrink-0">
+          <i class="fa-regular fa-calendar-days text-xl"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="gsDay" class="px-2.5 py-0.5 rounded-md bg-brand text-white text-[11px] font-bold uppercase">JUMAAT</span>
+            <span id="gsGreet" class="text-xs sm:text-sm font-semibold text-slate-500">Selamat Pagi</span>
+          </div>
+          <div class="mt-1 flex items-baseline gap-2 flex-wrap">
+            <span class="text-[11px] font-bold uppercase text-slate-400">TARIKH:</span>
+            <span id="gsNumDate" class="font-mono-code font-extrabold text-skrg-dark text-base">04/12/2026</span>
+            <span class="text-slate-300">•</span>
+            <span id="gsMalayDate" class="text-xs sm:text-sm font-medium text-slate-600">4 Disember 2026</span>
+          </div>
+        </div>
+      </div>
+      <div class="w-full md:w-auto bg-slate-50 border border-slate-200 rounded-xl px-5 py-3 flex items-center justify-center gap-1.5 shadow-inner">
+        <span id="gsH" class="font-clock text-2xl sm:text-3xl font-extrabold text-skrg-dark">00</span>
+        <span class="font-clock text-2xl sm:text-3xl font-extrabold colon-blink">:</span>
+        <span id="gsM" class="font-clock text-2xl sm:text-3xl font-extrabold text-skrg-dark">00</span>
+        <span class="font-clock text-2xl sm:text-3xl font-extrabold colon-blink">:</span>
+        <span id="gsS" class="font-clock text-2xl sm:text-3xl font-extrabold text-brand">00</span>
+        <span id="gsAP" class="font-mono-code text-xs font-bold text-slate-500 ml-1 self-end mb-1">AM</span>
+      </div>
+    </div>
+
+    <!-- 2. KAD IDENTITI & LOKASI SK RANGGU -->
+    <div class="rounded-2xl p-5 sm:p-6 text-white shadow-lg" style="background:linear-gradient(120deg,#980C00 0%,#A60D00 48%,#780A00 100%)">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-school text-lg"></i>
+          </div>
+          <div>
+            <h2 class="font-heading font-extrabold text-lg sm:text-xl uppercase">SK RANGGU TAWAU</h2>
+            <p class="text-xs text-white/80">Sekolah Kebangsaan Gred A Luar Bandar • PPD Tawau (Zon Balung)</p>
+          </div>
+        </div>
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-skrg-dark border border-white/15 self-start sm:self-auto">
+          <span class="text-[11px] font-semibold uppercase text-slate-300">KOD SEKOLAH:</span>
+          <span class="font-clock font-bold text-sm tracking-widest">XBA3037</span>
+        </div>
+      </div>
+      <div class="mt-4 bg-black/25 border border-white/15 rounded-xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-start sm:items-center gap-2.5 text-xs sm:text-sm">
+          <i class="fa-solid fa-location-dot text-red-200 mt-0.5 sm:mt-0"></i>
+          <span>Sekolah Kebangsaan Ranggu Tawau, <strong>PETI SURAT 842, 91008 TAWAU, SABAH</strong></span>
+        </div>
+        <a href="https://maps.google.com/?q=SK+Ranggu+Tawau+Sabah" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white/15 hover:bg-white hover:text-brand text-white text-xs font-bold border border-white/25 transition shrink-0">
+          <span>Peta Lokasi</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- 3. VISI, MISI & SLOGAN -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="card p-6">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand text-white text-[11px] font-extrabold uppercase">VISI</span>
+        <p class="mt-3 font-heading font-extrabold text-skrg-dark text-base uppercase leading-relaxed">“PENDIDIKAN BERKUALITI INSAN TERDIDIK NEGARA SEJAHTERA”</p>
+      </div>
+      <div class="card p-6">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand text-white text-[11px] font-extrabold uppercase">MISI</span>
+        <p class="mt-3 font-heading font-extrabold text-skrg-dark text-base uppercase leading-relaxed">“MELESTARIKAN SISTEM PENDIDIKAN YANG BERKUALITI UNTUK MEMBANGUNKAN POTENSI INDIVIDU BAGI MEMENUHI ASPIRASI NEGARA”</p>
+      </div>
+    </div>
+
+    <div class="card p-6 text-center bg-gradient-to-b from-white to-brand-soft/60">
+      <p class="text-xs sm:text-sm font-bold tracking-[0.14em] text-brand uppercase">“TAWAU LEADS : IKHLAS MEMACU KECEMERLANGAN”</p>
+      <h3 class="mt-2 font-heading font-extrabold text-xl text-skrg-dark uppercase">“BERUSAHA • BERILMU • BERBAKTI”</h3>
+      <div class="mt-3 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-skrg-dark text-white text-[11px] font-extrabold tracking-[0.14em] uppercase">
+        <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span> GO DIGITAL ERA SK RANGGU
+      </div>
+    </div>
+
+    <!-- 4. STATISTIK RINGKAS SEKOLAH -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="card p-5">
+        <span class="text-xs font-bold uppercase text-slate-500">Bilangan Guru (PPP)</span>
+        <div class="font-clock text-3xl font-extrabold text-skrg-dark mt-1">54 <span class="text-xs font-sans font-bold text-slate-500">Orang</span></div>
+        <p class="text-xs text-slate-500 mt-1">17 Lelaki • 37 Perempuan</p>
+      </div>
+      <div class="card p-5">
+        <span class="text-xs font-bold uppercase text-slate-500">Bilangan AKP</span>
+        <div class="font-clock text-3xl font-extrabold text-skrg-dark mt-1">7 <span class="text-xs font-sans font-bold text-slate-500">Orang</span></div>
+        <p class="text-xs text-slate-500 mt-1">0 Lelaki • 7 Perempuan</p>
+      </div>
+      <div class="card p-5 sm:col-span-2 lg:col-span-1">
+        <span class="text-xs font-bold uppercase text-slate-500">Enrolmen Murid</span>
+        <div class="font-clock text-3xl font-extrabold text-brand mt-1">890 <span class="text-xs font-sans font-bold text-slate-500">Orang</span></div>
+        <p class="text-xs text-slate-500 mt-1">Perdana: 816 (26 Kelas) • Pra: 74 (3 Kelas)</p>
+      </div>
+    </div>
+
+    <!-- 5. INSPIRASI PENDIDIK DIGITAL -->
+    <div class="rounded-2xl p-7 text-center text-white shadow-lg" style="background:linear-gradient(135deg,#1D1E2C,#2B2D42,#1D1E2C)">
+      <span class="inline-block px-3 py-1 rounded-full bg-brand text-[10px] font-extrabold tracking-widest uppercase mb-3">INSPIRASI PENDIDIK DIGITAL</span>
+      <p class="font-display font-bold text-lg sm:text-xl uppercase leading-relaxed">“TECHNOLOGY WILL NEVER REPLACE GREAT TEACHERS, BUT IN THE HANDS OF GREAT TEACHERS, IT'S TRANSFORMATIONAL”</p>
+    </div>
+
+    <!-- 6. 7 BUTANG APLIKASI PANTAS -->
+    <div class="flex flex-wrap items-center justify-center gap-3">
+      <a href="https://momon-ux.github.io/sk-ranggu-dashboard/" target="_blank" rel="noopener noreferrer" class="square-btn square-btn-main">
+        <i class="fa-solid fa-gauge-high text-xl mb-1"></i>
+        <span class="font-heading font-extrabold text-xs uppercase">SKRG APP</span>
+        <span class="text-[10px] text-red-100">Papan Induk</span>
+      </a>
+      <a href="https://idme.moe.gov.my" target="_blank" rel="noopener noreferrer" class="square-btn">
+        <i class="fa-solid fa-id-badge text-xl text-brand mb-1"></i>
+        <span class="font-heading font-extrabold text-xs uppercase">IdMe</span>
+        <span class="text-[10px] text-slate-500">Sistem Guru</span>
+      </a>
+      <a href="https://d2.delima.edu.my" target="_blank" rel="noopener noreferrer" class="square-btn">
+        <i class="fa-solid fa-graduation-cap text-xl text-brand mb-1"></i>
+        <span class="font-heading font-extrabold text-xs uppercase">DELIMa</span>
+        <span class="text-[10px] text-slate-500">Digital KPM</span>
+      </a>
+      <a href="https://www.moe.gov.my" target="_blank" rel="noopener noreferrer" class="square-btn">
+        <i class="fa-solid fa-building-columns text-xl text-brand mb-1"></i>
+        <span class="font-heading font-extrabold text-xs uppercase">Portal KPM</span>
+        <span class="text-[10px] text-slate-500">Laman Utama</span>
+      </a>
+      <a href="https://jpnsabah.moe.gov.my" target="_blank" rel="noopener noreferrer" class="square-btn">
+        <i class="fa-solid fa-landmark text-xl text-brand mb-1"></i>
+        <span class="font-heading font-extrabold text-xs uppercase">JPN Sabah</span>
+        <span class="text-[10px] text-slate-500">Jabatan</span>
+      </a>
+      <a href="https://fikreyxcode.github.io/sistemkehadiranskrg/" target="_blank" rel="noopener noreferrer" class="square-btn">
+        <i class="fa-solid fa-shield-halved text-xl text-brand mb-1"></i>
+        <span class="font-heading font-extrabold text-xs uppercase">HEM Track</span>
+        <span class="text-[10px] text-slate-500">SmartTrack</span>
+      </a>
+      <a href="https://fikreyxcode.github.io/kejohanan-olahraga-skrg/index.html?tahun=2027" target="_blank" rel="noopener noreferrer" class="square-btn">
+        <i class="fa-solid fa-trophy text-xl text-brand mb-1"></i>
+        <span class="font-heading font-extrabold text-xs uppercase">KOT 27</span>
+        <span class="text-[10px] text-slate-500">SportSync</span>
+      </a>
+    </div>
+
+    <!-- 7. PAUTAN PANTAS KPM -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+      <a href="https://eoperasi.moe.gov.my" target="_blank" rel="noopener noreferrer" class="kpm-card">
+        <span class="kpm-ico"><i class="fa-solid fa-users-gear"></i></span>
+        <div><div class="font-heading font-extrabold text-sm text-skrg-dark">e-Operasi</div><div class="text-[11px] text-slate-500">Pengurusan Guru</div></div>
+      </a>
+      <a href="https://hrmis2.eghrmis.gov.my" target="_blank" rel="noopener noreferrer" class="kpm-card">
+        <span class="kpm-ico"><i class="fa-solid fa-id-card-clip"></i></span>
+        <div><div class="font-heading font-extrabold text-sm text-skrg-dark">HRMIS 2.0</div><div class="text-[11px] text-slate-500">Sumber Manusia</div></div>
+      </a>
+      <a href="https://splkpm.moe.gov.my" target="_blank" rel="noopener noreferrer" class="kpm-card">
+        <span class="kpm-ico"><i class="fa-solid fa-certificate"></i></span>
+        <div><div class="font-heading font-extrabold text-sm text-skrg-dark">SPLKPM</div><div class="text-[11px] text-slate-500">Latihan KPM</div></div>
+      </a>
+      <a href="https://epenyatagaji-laporan.anm.gov.my" target="_blank" rel="noopener noreferrer" class="kpm-card">
+        <span class="kpm-ico"><i class="fa-solid fa-file-invoice-dollar"></i></span>
+        <div><div class="font-heading font-extrabold text-sm text-skrg-dark">Penyata Gaji</div><div class="text-[11px] text-slate-500">ANM e-Penyata</div></div>
+      </a>
+      <a href="https://moeis.moe.gov.my" target="_blank" rel="noopener noreferrer" class="kpm-card">
+        <span class="kpm-ico"><i class="fa-solid fa-database"></i></span>
+        <div><div class="font-heading font-extrabold text-sm text-skrg-dark">APDM / MOEIS</div><div class="text-[11px] text-slate-500">Data Murid</div></div>
+      </a>
+      <a href="https://epangkat.moe.gov.my" target="_blank" rel="noopener noreferrer" class="kpm-card">
+        <span class="kpm-ico"><i class="fa-solid fa-arrow-trend-up"></i></span>
+        <div><div class="font-heading font-extrabold text-sm text-skrg-dark">e-Pangkat</div><div class="text-[11px] text-slate-500">Kenaikan Pangkat</div></div>
+      </a>
+    </div>
+
+  </div>
+  <script>
+    (function(){
+      const days=["AHAD","ISNIN","SELASA","RABU","KHAMIS","JUMAAT","SABTU"];
+      const months=["Januari","Februari","Mac","April","Mei","Jun","Julai","Ogos","September","Oktober","November","Disember"];
+      function tick(){
+        const now=new Date();
+        const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kuala_Lumpur",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false,weekday:"short"}).formatToParts(now);
+        const m={}; p.forEach(x=>m[x.type]=x.value);
+        const di={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[m.weekday]??now.getDay();
+        const h24=parseInt(m.hour,10)%24, h12=h24%12===0?12:h24%12;
+        const pad=n=>String(n).padStart(2,"0");
+        let g="Selamat Malam";
+        if(h24>=5&&h24<12)g="Selamat Pagi"; else if(h24>=12&&h24<15)g="Selamat Tengah Hari"; else if(h24>=15&&h24<19)g="Selamat Petang";
+        document.getElementById("gsDay").textContent=days[di];
+        document.getElementById("gsGreet").textContent=g;
+        document.getElementById("gsNumDate").textContent=`${m.day}/${m.month}/${m.year}`;
+        document.getElementById("gsMalayDate").textContent=`${parseInt(m.day,10)} ${months[parseInt(m.month,10)-1]} ${m.year}`;
+        document.getElementById("gsH").textContent=pad(h12);
+        document.getElementById("gsM").textContent=m.minute;
+        document.getElementById("gsS").textContent=m.second;
+        document.getElementById("gsAP").textContent=h24>=12?"PM":"AM";
+      }
+      tick(); setInterval(tick,1000);
+    })();
+  </script>
+</body>
+</html>
