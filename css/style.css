@@ -749,3 +749,71 @@ body {
   visibility: visible;
   transform: translateY(0);
 }
+
+/* ==========================================================================
+   SISTEM SKPM KUALITI@SEKOLAH (SK@S) & PENJEJAK EVIDEN (NAVY #0B1F3A + EMAS)
+   ========================================================================== */
+.skpm-serif {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.skpm-stripe {
+  height: 5px;
+  background: linear-gradient(90deg, #8b6914 0%, #c9a84c 35%, #f5e9c8 50%, #c9a84c 65%, #8b6914 100%);
+}
+
+.skpm-hero {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(201, 168, 76, 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 12% 85%, rgba(17, 43, 82, 0.9) 0%, transparent 55%),
+    linear-gradient(135deg, #071529 0%, #0b1f3a 55%, #112b52 100%);
+  border-bottom: 1px solid rgba(201, 168, 76, 0.25);
+}
+
+.skpm-badge {
+  padding: 0.32rem 0.85rem;
+  border-radius: 9999px;
+  background: rgba(201, 168, 76, 0.14);
+  border: 1px solid rgba(201, 168, 76, 0.4);
+  color: #e8c97a;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.skpm-pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: #e8c97a;
+  box-shadow: 0 0 0 0 rgba(232, 201, 122, 0.7);
+  animation: skpmPulse 1.8s infinite;
+}
+
+@keyframes skpmPulse {
+  0% { box-shadow: 0 0 0 0 rgba(232, 201, 122, 0.65); }
+  70% { box-shadow: 0 0 0 8px rgba(232, 201, 122, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(232, 201, 122, 0); }
+}
+
+.skpm-big-num {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 5.5rem;
+  font-weight: 900;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(201, 168, 76, 0.35);
+  letter-spacing: -0.04em;
+}
+
+.skpm-status-bar {
+  background: #08182e;
+  border-bottom: 1px solid rgba(201, 168, 76, 0.22);
+}
+
+.skpm-statement-quote strong {
+  color: #e8c97a;
+  font-weight: 700;
+}

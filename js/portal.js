@@ -174,7 +174,8 @@
   let currentStaffFilter = "all";
   let currentFameFilter = "all";
   let currentCartaTab = "pentadbiran";
-  let currentUnitTab = "kurikulum";
+  let currentUnitTab = "pentadbiran";
+  let currentUnitSubMode = "skpm";
   let toastTimeout = null;
   let countersAnimated = false;
 
@@ -197,6 +198,19 @@
     if (!role) return false;
     return role.isSuper || role.scopes.includes(scope);
   }
+
+  window.skrgCanEditScope = function (scope) {
+    return canEdit(scope);
+  };
+
+  window.skrgGetActiveRoleLabel = function () {
+    const r = getActiveRole();
+    return r ? r.label : "";
+  };
+
+  window.skrgShowToast = function (msg) {
+    showToast(msg);
+  };
 
   function requireScope(scope) {
     if (!canEdit(scope)) {
@@ -1399,13 +1413,52 @@
     `;
   }
 
-  window.openUnitSection = function (unitKey) {
+  window.setUnitSubMode = function (mode) {
+    currentUnitSubMode = mode === "profil" ? "profil" : "skpm";
+    const skpmEl = document.getElementById("unitSkpmContainer");
+    const detailEl = document.getElementById("unitDetailContainer");
+    if (skpmEl) skpmEl.classList.toggle("hidden", currentUnitSubMode !== "skpm");
+    if (detailEl) detailEl.classList.toggle("hidden", currentUnitSubMode !== "profil");
+
+    document.querySelectorAll(".unit-submode-btn").forEach((btn) => {
+      const m = btn.getAttribute("data-unitmode");
+      const active = m === currentUnitSubMode;
+      if (m === "skpm") {
+        btn.className = active
+          ? "unit-submode-btn px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wide flex items-center justify-center gap-2 transition cursor-pointer bg-[#0b1f3a] text-[#e8c97a] shadow border border-[#c9a84c]/40"
+          : "unit-submode-btn px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wide flex items-center justify-center gap-2 transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200";
+      } else {
+        btn.className = active
+          ? "unit-submode-btn px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wide flex items-center justify-center gap-2 transition cursor-pointer bg-brand text-white shadow"
+          : "unit-submode-btn px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wide flex items-center justify-center gap-2 transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200";
+      }
+    });
+
+    if (currentUnitSubMode === "skpm" && typeof window.renderSkpmUnitSystem === "function" && skpmEl) {
+      window.renderSkpmUnitSystem(skpmEl, currentUnitTab);
+    }
+  };
+
+  window.openUnitSkpmMode = function (unitKey) {
+    currentUnitTab = unitKey || "pentadbiran";
+    currentUnitSubMode = "skpm";
+    navigateTo("unit", false);
+    window.setUnitSubMode("skpm");
+    renderUnitDetail(currentUnitTab);
+  };
+
+  window.openUnitSection = function (unitKey, preferredMode) {
     currentUnitTab = unitKey;
+    if (preferredMode === "profil" || preferredMode === "skpm") {
+      currentUnitSubMode = preferredMode;
+    }
     navigateTo("unit", true);
     renderUnitDetail(unitKey);
-    const el = document.getElementById("unitDetailContainer");
-    if (el && window.innerWidth < 1024) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    const activeTarget = currentUnitSubMode === "skpm"
+      ? document.getElementById("unitSkpmContainer")
+      : document.getElementById("unitDetailContainer");
+    if (activeTarget && window.innerWidth < 1024) {
+      activeTarget.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
 
@@ -1420,7 +1473,11 @@
   function renderUnitDetail(unitKey) {
     const container = document.getElementById("unitDetailContainer");
     if (!container) return;
-    syncUnitQuickTabs(unitKey);
+    const isMainUnitView = container.parentElement && container.parentElement.id === "view-unit";
+    if (isMainUnitView) {
+      syncUnitQuickTabs(unitKey);
+      window.setUnitSubMode(currentUnitSubMode);
+    }
     const data = getData();
 
     if (unitKey === "pentadbiran") {
@@ -2517,6 +2574,7 @@
         closeSuEditorModal();
         closeStaffDetailModal();
         closeLightbox();
+        if (typeof window.skpmCloseEvidenceModal === "function") window.skpmCloseEvidenceModal();
       }
     });
   });
