@@ -2106,6 +2106,20 @@
     if (oldEl) oldEl.id = tempId;
   }
 
+  window.switchSchoolCalendarMode = function (mode) {
+    const iframe = document.getElementById("schoolGoogleCalendarFrame");
+    if (!iframe) return;
+    const m = mode === "AGENDA" || mode === "WEEK" ? mode : "MONTH";
+    const dates = m === "AGENDA" ? "20270101%2F20271231" : "20270101%2F20270131";
+    iframe.src = `https://calendar.google.com/calendar/embed?src=d022b1d796ec5f6c1cb600dc89b5bf1a8a0d48231a66f0db02556b6fb282c879%40group.calendar.google.com&ctz=Asia%2FKuala_Lumpur&mode=${m}&dates=${dates}&showTitle=0&showNav=1&showDate=1&showPrint=1&showTabs=1&showCalendars=0&wkst=2`;
+    document.querySelectorAll(".cal-mode-btn").forEach((btn) => {
+      const active = btn.getAttribute("data-calmode") === m;
+      btn.className = active
+        ? "cal-mode-btn px-3 py-1.5 rounded-lg text-[11px] font-extrabold bg-white text-skrg-dark cursor-pointer transition"
+        : "cal-mode-btn px-3 py-1.5 rounded-lg text-[11px] font-bold bg-white/15 text-white hover:bg-white/25 cursor-pointer transition";
+    });
+  };
+
   function renderTakwimAnnouncements() {
     const el = document.getElementById("takwimAnnouncementsList");
     if (!el) return;
@@ -2467,7 +2481,8 @@
       { label: "Barisan Tenaga Pengajar (61 Pegawai Aktif)", sub: "Direktori Guru & AKP dengan Foto Rasmi", action: "navigateTo('guru'); closeSearchModal();" },
       { label: "Portal Unit (Pentadbiran, Kurikulum, HEM, Kokurikulum, Petang)", sub: "5 Unit Lengkap, Semua Sistem Rasmi & Data Sesi 2027", action: "navigateTo('unit'); closeSearchModal();" },
       { label: "Carta Organisasi 2027", sub: "Struktur Pentadbiran, Kurikulum & HEM", action: "navigateTo('carta'); closeSearchModal();" },
-      { label: "Takwim Sekolah 2027", sub: "Hebahan & Persediaan Sesi Persekolahan", action: "navigateTo('takwim'); closeSearchModal();" },
+      { label: "Takwim Sekolah 2027 & Kalendar Google", sub: "Kalendar Google Rasmi 2027, Hebahan & Jadual Tahunan", action: "navigateTo('takwim'); closeSearchModal();" },
+      { label: "Kalendar Google Rasmi SK Ranggu 2027 (Tahun Penuh)", sub: "Buka atau langgan terus ke Google Calendar telefon anda", action: "window.open('https://calendar.google.com/calendar/r/year/2027/1/1?cid=ZDAyMmIxZDc5NmVjNWY2YzFjYjYwMGRjODliNWJmMWE4YTBkNDgyMzFhNjZmMGRiMDI1NTZiNmZiMjgyYzg3OUBncm91cC5jYWxlbmRhci5nb29nbGUuY29t', '_blank', 'noopener'); closeSearchModal();" },
       { label: "SKPM Kualiti @ Sekolah & PIBG", sub: "Penjaminan Kualiti & Jaringan Komuniti", action: "navigateTo('skpm'); closeSearchModal();" },
       { label: "Wall of Fame & Arkib Sijil Pencapaian 2026", sub: "22 Rekod Antarabangsa, Kebangsaan, Negeri & Daerah (Google Drive)", action: "navigateTo('galeri-fame'); closeSearchModal();" },
       { label: "Sistem e-Sijil & QR SK Ranggu", sub: "Bantu guru buat sijil digital & kod QR program", action: "window.open('https://momon-ux.github.io/e-sijil-sekolah/', '_blank', 'noopener'); closeSearchModal();" },

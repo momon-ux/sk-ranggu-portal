@@ -205,11 +205,15 @@
     }
   };
 
+  const GOOGLE_CAL_OPEN_URL = "https://calendar.google.com/calendar/r/year/2027/1/1?cid=ZDAyMmIxZDc5NmVjNWY2YzFjYjYwMGRjODliNWJmMWE4YTBkNDgyMzFhNjZmMGRiMDI1NTZiNmZiMjgyYzg3OUBncm91cC5jYWxlbmRhci5nb29nbGUuY29t";
+  const GOOGLE_CAL_EMBED_URL = "https://calendar.google.com/calendar/embed?src=d022b1d796ec5f6c1cb600dc89b5bf1a8a0d48231a66f0db02556b6fb282c879%40group.calendar.google.com&ctz=Asia%2FKuala_Lumpur&mode=MONTH&dates=20270101%2F20270131&showTitle=0&showNav=1&showDate=1&showPrint=1&showTabs=1&showCalendars=0&wkst=2";
+
   let state = {
     unitKey: "pentadbiran",
     monthFilter: "ALL", // ALL | 0..11 | UNDATED
     catFilter: "Semua",
-    search: ""
+    search: "",
+    showCalendarEmbed: false
   };
 
   function esc(v) {
@@ -332,6 +336,12 @@
             <p class="text-xs text-slate-200 max-w-2xl leading-relaxed">${esc(cfg.subtitle)}</p>
           </div>
           <div class="flex items-center gap-2 flex-wrap shrink-0">
+            <button type="button" onclick="window.unitTakwimToggleCalendar()" class="px-3.5 py-2 rounded-xl ${state.showCalendarEmbed ? "bg-amber-400 text-[#1D1E2C]" : "bg-white/15 hover:bg-white/25 text-white border border-white/25"} text-xs font-extrabold inline-flex items-center gap-1.5 shadow transition cursor-pointer">
+              <i class="fa-regular fa-calendar-days"></i> ${state.showCalendarEmbed ? "Tutup Kalendar Google" : "Kalendar Google 2027"}
+            </button>
+            <a href="${GOOGLE_CAL_OPEN_URL}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-bold inline-flex items-center gap-1.5 transition" title="Tambah ke Google Calendar Tahun 2027">
+              <i class="fa-regular fa-calendar-plus"></i> Langgan 2027
+            </a>
             ${cfg.standaloneUrl ? `
               <a href="${esc(cfg.standaloneUrl)}" class="px-3.5 py-2 rounded-xl bg-white text-skrg-dark hover:bg-red-50 text-xs font-extrabold inline-flex items-center gap-1.5 shadow transition">
                 <i class="fa-solid fa-print text-brand"></i> ${esc(cfg.standaloneLabel)}
@@ -346,6 +356,18 @@
             </a>
           </div>
         </div>
+
+        ${state.showCalendarEmbed ? `
+          <div class="p-4 sm:p-5 bg-slate-100/90 border-b border-slate-200 space-y-2.5">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <span class="font-heading font-extrabold text-xs uppercase text-skrg-dark flex items-center gap-2">
+                <i class="fa-brands fa-google text-brand"></i> Paparan Langsung Kalendar Google SK Ranggu 2027
+              </span>
+              <a href="${GOOGLE_CAL_OPEN_URL}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-extrabold text-brand hover:underline">Buka Skrin Penuh Tahun 2027 ↗</a>
+            </div>
+            <iframe src="${GOOGLE_CAL_EMBED_URL}" title="Kalendar Google SK Ranggu 2027" class="w-full h-[500px] sm:h-[580px] rounded-xl border border-slate-200 bg-white" loading="lazy" frameborder="0" scrolling="no"></iframe>
+          </div>
+        ` : ""}
 
         <div class="p-5 sm:p-6 space-y-5">
           <!-- Bar Carian & Penapis Kategori -->
@@ -458,6 +480,11 @@
 
   window.unitTakwimSetMonth = function (m) {
     state.monthFilter = m || "ALL";
+    rerender();
+  };
+
+  window.unitTakwimToggleCalendar = function () {
+    state.showCalendarEmbed = !state.showCalendarEmbed;
     rerender();
   };
 })();
