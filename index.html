@@ -47,20 +47,44 @@
     };
   </script>
 
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=20261215_rbac">
 </head>
 <body class="bg-white text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- =========================================================================
+       BAR STATUS MOD SUNTINGAN SU (TERSEMBUNYI BAGI PAPARAN AWAM)
+       ========================================================================= -->
+  <div id="suActiveRoleBar" class="su-access-bar hidden text-white text-xs py-2 px-4 sticky top-0 z-[70] shadow-lg">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 flex-wrap justify-center sm:justify-start">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 border border-white/25 font-extrabold uppercase tracking-wider text-[10px]">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="suBarRoleBadge">MOD SUNTINGAN</span>
+        </span>
+        <span id="suBarScopeText" class="text-[11px] sm:text-xs font-semibold text-white/95"></span>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap justify-center">
+        <button type="button" onclick="openSuEditorModal()" class="px-3 py-1 rounded-lg bg-white text-brand hover:bg-red-50 font-extrabold text-[11px] shadow transition inline-flex items-center gap-1.5 cursor-pointer">
+          <i class="fa-solid fa-pen-to-square"></i> Buka Panel Suntingan
+        </button>
+        <button type="button" onclick="exportPortalBackupJson()" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white font-bold text-[11px] border border-white/20 transition inline-flex items-center gap-1.5 cursor-pointer" title="Muat turun salinan data terkini (JSON)">
+          <i class="fa-solid fa-download"></i> Sandaran
+        </button>
+        <button type="button" onclick="logoutSuAccess()" class="px-2.5 py-1 rounded-lg bg-black/35 hover:bg-black/60 text-white font-bold text-[11px] border border-white/20 transition inline-flex items-center gap-1.5 cursor-pointer">
+          <i class="fa-solid fa-right-from-bracket"></i> Log Keluar
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- =========================================================================
        1. BAR NAVIGASI HITAM PEKAT (#000000) — GAYA SK BRUMAS TAWAU
        ========================================================================= -->
   <nav class="site-navbar" aria-label="Navigasi Utama">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
-      <!-- Kiri: Lencana Bulat + Nama Sekolah -->
-      <a href="#utama" onclick="navigateTo('utama'); return false;" class="flex items-center gap-2.5 group shrink-0">
-        <span class="w-9 h-9 rounded-full bg-white p-0.5 flex items-center justify-center shadow-md ring-2 ring-white/20 group-hover:ring-brand transition">
-          <img src="assets/skrg.png" alt="Lencana SK Ranggu" class="w-full h-full object-contain">
-        </span>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Kiri: Lencana Cutout Besar Tanpa Kotak + Nama Sekolah -->
+      <a href="#utama" onclick="navigateTo('utama'); return false;" class="flex items-center gap-3 group shrink-0">
+        <img src="assets/skrg.png?v=20261215_cutout" alt="Lencana Rasmi SK Ranggu" class="crest-cutout crest-cutout--nav group-hover:scale-105">
         <span class="font-display font-bold text-white text-base sm:text-lg tracking-wider uppercase">
           SK RANGGU TAWAU
         </span>
@@ -147,10 +171,20 @@
         <button type="button" onclick="openSearchModal()" class="ml-1 w-9 h-9 rounded-lg text-white/85 hover:text-white hover:bg-white/15 flex items-center justify-center transition" title="Cari guru, unit atau pautan">
           <i class="fa-solid fa-magnifying-glass text-sm"></i>
         </button>
+
+        <!-- Butang Kad Akses SU / Pengurusan -->
+        <button type="button" id="btnNavAccessCard" onclick="handleAccessCardButton()" class="ml-1.5 px-3 py-1.5 rounded-lg bg-brand/90 hover:bg-brand text-white text-[11px] font-extrabold uppercase tracking-wider transition inline-flex items-center gap-1.5 border border-white/15 cursor-pointer" title="Log masuk Kad Akses SU / Pentadbir untuk suntingan pengurusan">
+          <i class="fa-solid fa-id-card-clip text-xs"></i>
+          <span id="navAccessLabel">Kad Akses SU</span>
+        </button>
       </div>
 
       <!-- Butang Menu & Carian Mobile -->
       <div class="flex lg:hidden items-center gap-1.5">
+        <button type="button" onclick="handleAccessCardButton()" class="px-2.5 h-9 rounded-lg bg-brand text-white text-[10px] font-extrabold uppercase tracking-wider inline-flex items-center gap-1" aria-label="Kad Akses SU">
+          <i class="fa-solid fa-id-card-clip"></i>
+          <span id="mobileAccessLabel">SU</span>
+        </button>
         <button type="button" onclick="openSearchModal()" class="w-9 h-9 rounded-lg text-white/85 hover:bg-white/15 flex items-center justify-center" aria-label="Carian">
           <i class="fa-solid fa-magnifying-glass text-sm"></i>
         </button>
@@ -186,7 +220,7 @@
   </nav>
 
   <!-- =========================================================================
-       2. HERO BANNER (SARPANCH DISPLAY + GARIS MERAH #A60D00)
+       2. HERO BANNER (LENCANA CUTOUT BESAR + SARPANCH DISPLAY + GARIS MERAH)
        ========================================================================= -->
   <header class="hero-banner">
     <!-- Corak Latar Halus Identiti Sekolah -->
@@ -195,10 +229,10 @@
         <div class="text-4xl font-extrabold text-white">SEKOLAH KEBANGSAAN RANGGU</div>
         <div class="text-xl font-bold text-white mt-1">PETI SURAT 842, 91008 TAWAU, SABAH</div>
       </div>
-      <img src="assets/skrg.png" alt="" class="w-52 h-52 object-contain hidden lg:block">
     </div>
 
     <div class="relative z-10 w-full max-w-5xl mx-auto text-center px-2">
+      <img src="assets/skrg.png?v=20261215_cutout" alt="Lencana Rasmi Sekolah Kebangsaan Ranggu Tawau" class="crest-cutout crest-cutout--hero">
       <h1 id="heroTitle" class="font-display font-extrabold text-white text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] tracking-[0.06em] uppercase leading-none drop-shadow-[0_6px_22px_rgba(0,0,0,0.65)]">
         SELAMAT DATANG
       </h1>
@@ -346,10 +380,8 @@
       <section class="rounded-2xl overflow-hidden border border-slate-200 shadow-lg bg-gradient-to-r from-[#1D1E2C] via-[#2B2D42] to-[#780A00] text-white p-6 sm:p-8 relative">
         <div class="absolute right-0 top-0 bottom-0 w-1/3 bg-gradient-to-l from-brand/40 to-transparent pointer-events-none"></div>
         <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div class="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
-            <div class="w-24 h-28 sm:w-28 sm:h-32 bg-white/10 backdrop-blur-sm rounded-2xl p-2.5 border border-white/20 flex items-center justify-center shrink-0 shadow-xl">
-              <img src="assets/skrg.png" alt="Lencana Rasmi SK Ranggu" class="w-full h-full object-contain drop-shadow-md">
-            </div>
+          <div class="flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left">
+            <img src="assets/skrg.png?v=20261215_cutout" alt="Lencana Rasmi SK Ranggu" class="crest-cutout crest-cutout--banner shrink-0">
             <div>
               <span class="inline-block px-3 py-0.5 rounded-full bg-brand text-white text-[10px] font-extrabold uppercase tracking-widest mb-2">
                 Sesi Persekolahan 2027 • PPD Tawau (Zon Balung)
@@ -641,11 +673,11 @@
         </div>
 
         <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-          <!-- 1. SKRG APP (Featured Crimson Shimmer -> Modal Kata Laluan) -->
-          <button type="button" onclick="openAppPasswordModal()" class="square-btn square-btn--featured">
-            <i class="fa-solid fa-lock text-2xl mb-1.5"></i>
-            <span class="font-heading font-extrabold text-xs tracking-wide uppercase">SKRG APP</span>
-            <span class="text-[10px] text-red-100 font-medium mt-0.5">Akses Khas</span>
+          <!-- 1. SKRG APP (Featured Crimson Shimmer -> Modal Kad Akses SU) -->
+          <button type="button" onclick="openAccessCardModal()" class="square-btn square-btn--featured">
+            <i class="fa-solid fa-id-card-clip text-2xl mb-1.5"></i>
+            <span class="font-heading font-extrabold text-xs tracking-wide uppercase">KAD AKSES</span>
+            <span class="text-[10px] text-red-100 font-medium mt-0.5">SU Pengurusan</span>
           </button>
 
           <!-- 2. IdMe -->
@@ -1043,7 +1075,7 @@
           <span class="px-3 py-1 rounded-full bg-brand text-white text-[10px] font-extrabold uppercase tracking-widest mb-4">
             Lencana Rasmi Sekolah
           </span>
-          <img src="assets/skrg.png" alt="Lencana Rasmi SK Ranggu" class="w-48 h-60 object-contain drop-shadow-md my-2">
+          <img src="assets/skrg.png?v=20261215_cutout" alt="Lencana Rasmi SK Ranggu" class="crest-cutout crest-cutout--showcase my-3">
           <h3 class="font-heading font-extrabold text-xl text-skrg-dark mt-3 uppercase">SK RANGGU TAWAU</h3>
           <p class="text-xs font-extrabold tracking-widest text-brand uppercase mt-1">“BERUSAHA • BERILMU • BERBAKTI”</p>
           <p class="text-xs text-slate-500 mt-3 max-w-md leading-relaxed">
@@ -1293,10 +1325,8 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
         <!-- Lajur Kiri (7 cols) -->
         <div class="lg:col-span-7 space-y-4">
-          <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 rounded-xl bg-white p-1 flex items-center justify-center shadow shrink-0">
-              <img src="assets/skrg.png" alt="Lencana SK Ranggu" class="w-full h-full object-contain">
-            </div>
+          <div class="flex items-center gap-4">
+            <img src="assets/skrg.png?v=20261215_cutout" alt="Lencana Rasmi SK Ranggu" class="crest-cutout crest-cutout--footer shrink-0">
             <div>
               <h4 class="font-display font-extrabold text-xl text-white tracking-wider uppercase">
                 SK RANGGU TAWAU
@@ -1386,38 +1416,116 @@
   </div>
 
   <!-- =========================================================================
-       MODAL 1: PENGESAHAN KATA LALUAN SKRG APP
+       MODAL 1: PENGESAHAN KAD AKSES PENGURUSAN (KHAS UNTUK SU & PENTADBIR)
        ========================================================================= -->
-  <div id="appPasswordModal" class="fixed inset-0 z-[90] bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 relative">
-      <button type="button" onclick="closeAppPasswordModal()" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-xs">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-      <div class="w-12 h-12 rounded-2xl bg-brand-soft text-brand border border-brand-border flex items-center justify-center text-xl mb-3">
-        <i class="fa-solid fa-shield-halved"></i>
+  <div id="accessCardModal" class="fixed inset-0 z-[90] bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200 relative">
+      <div class="bg-gradient-to-r from-[#1D1E2C] via-[#2B2D42] to-[#A60D00] p-5 text-white">
+        <button type="button" onclick="closeAccessCardModal()" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-black/30 hover:bg-black/50 text-white flex items-center justify-center text-xs cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="flex items-center gap-3.5">
+          <img src="assets/skrg.png?v=20261215_cutout" alt="SK Ranggu" class="h-14 w-auto crest-cutout shrink-0">
+          <div>
+            <span class="inline-block px-2 py-0.5 rounded bg-white/15 text-[10px] font-extrabold uppercase tracking-wider">Kawalan Akses Pengurusan</span>
+            <h3 class="font-heading font-extrabold text-lg mt-0.5">Kad Akses SU Pengurusan</h3>
+          </div>
+        </div>
       </div>
-      <h3 class="font-heading font-extrabold text-lg text-skrg-dark">Akses Khas SKRG APP</h3>
-      <p class="text-xs text-slate-500 mt-1">
-        Masukkan kata laluan pentadbir untuk membuka Papan Induk Pengurusan &amp; Pusat Suis Kawalan SK Ranggu.
-      </p>
-      <form onsubmit="handleAppPasswordSubmit(event)" class="mt-4 space-y-3">
-        <div class="relative">
-          <input type="password" id="appPasswordInput" placeholder="Masukkan Kata Laluan" class="w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/15" required>
-          <button type="button" onclick="toggleAppPasswordVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs">
-            <i id="appPassEyeIcon" class="fa-regular fa-eye"></i>
+
+      <div class="p-5 sm:p-6 space-y-4">
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed">
+          <i class="fa-solid fa-lock text-brand mr-1.5"></i>
+          <strong>Paparan Awam (Baca Sahaja):</strong> Pelawat umum hanya boleh melihat maklumat portal. Hanya pemegang <strong>Kod Akses Pengurusan</strong> (diserahkan kepada Setiausaha bahagian masing-masing) dibenarkan membuat suntingan khusus mengikut pengurusan sendiri.
+        </div>
+
+        <form onsubmit="handleAccessCardSubmit(event)" class="space-y-3">
+          <div>
+            <label for="accessCardCodeInput" class="block text-xs font-extrabold text-skrg-dark uppercase tracking-wider mb-1.5">
+              Kod Akses Pengurusan (SU)
+            </label>
+            <div class="relative">
+              <input type="password" id="accessCardCodeInput" autocomplete="off" placeholder="Masukkan kod akses pengurusan anda..." class="w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-slate-300 text-sm font-mono-code focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/15" required>
+              <button type="button" onclick="toggleAccessCodeVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs cursor-pointer">
+                <i id="accessCodeEyeIcon" class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <p id="accessCardError" class="hidden text-xs font-bold text-brand bg-brand-soft border border-brand-border rounded-lg px-3 py-2">
+            <i class="fa-solid fa-circle-exclamation mr-1"></i> Kod akses tidak sah. Sila rujuk Pentadbir Utama untuk mendapatkan kod akses SU bahagian anda.
+          </p>
+
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-brand hover:bg-brand-hover text-white text-xs font-extrabold uppercase tracking-wider shadow transition cursor-pointer">
+            <i class="fa-solid fa-key mr-1.5"></i> Sahkan Kad Akses
+          </button>
+        </form>
+
+        <div class="pt-3 border-t border-slate-100">
+          <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Skop Pecahan Akses Pengurusan:</p>
+          <div class="grid grid-cols-2 gap-1.5 text-[11px] text-slate-600">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200"><i class="fa-solid fa-building-user text-brand mr-1"></i> SU Pentadbiran</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200"><i class="fa-solid fa-book-open text-brand mr-1"></i> SU Kurikulum</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200"><i class="fa-solid fa-hands-holding-child text-brand mr-1"></i> SU HEM</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200"><i class="fa-solid fa-medal text-brand mr-1"></i> SU Kokurikulum</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 col-span-2"><i class="fa-solid fa-sun text-brand mr-1"></i> SU Sidang Petang (Tahap 1)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 1B: PANEL SUNTINGAN KHUSUS MENGIKUT PENGURUSAN SU (RBAC)
+       ========================================================================= -->
+  <div id="suEditorModal" class="fixed inset-0 z-[92] bg-black/80 backdrop-blur-sm hidden items-center justify-center p-2 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-5xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200">
+      <!-- Header Panel Suntingan -->
+      <div class="bg-gradient-to-r from-[#1D1E2C] via-[#2B2D42] to-[#A60D00] px-5 py-4 text-white flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-3 min-w-0">
+          <img src="assets/skrg.png?v=20261215_cutout" alt="SK Ranggu" class="h-11 w-auto crest-cutout shrink-0">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="editorRolePill" class="px-2.5 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-300/40 text-emerald-200 text-[10px] font-extrabold uppercase tracking-wider">SU PENGURUSAN</span>
+              <span class="text-[10px] text-red-100 font-mono-code">XBA3037</span>
+            </div>
+            <h3 id="editorModalTitle" class="font-heading font-extrabold text-base sm:text-lg truncate mt-0.5">Panel Suntingan Pengurusan</h3>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="logoutSuAccess()" class="px-3 py-1.5 rounded-lg bg-black/30 hover:bg-black/55 text-white text-xs font-bold transition cursor-pointer">
+            <i class="fa-solid fa-right-from-bracket mr-1"></i> Log Keluar
+          </button>
+          <button type="button" onclick="closeSuEditorModal()" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-sm cursor-pointer">
+            <i class="fa-solid fa-xmark"></i>
           </button>
         </div>
-        <p id="appPasswordError" class="hidden text-xs font-semibold text-brand">
-          <i class="fa-solid fa-circle-exclamation mr-1"></i> Kata laluan tidak sah. Sila cuba semula.
-        </p>
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-brand hover:bg-brand-hover text-white text-xs font-extrabold uppercase tracking-wider shadow transition">
-          Sahkan &amp; Buka Aplikasi
-        </button>
-      </form>
-      <div class="mt-4 pt-3 border-t border-slate-100 text-center">
-        <a href="https://momon-ux.github.io/sk-ranggu-dashboard/" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-slate-500 hover:text-brand transition">
-          Atau buka Papan Induk Umum <i class="fa-solid fa-arrow-up-right-from-square ml-0.5"></i>
-        </a>
+      </div>
+
+      <!-- Tab Pengurusan (Tab bukan pengurusan SU dikunci 🔒 secara automatik) -->
+      <div id="suEditorTabs" class="bg-slate-50 border-b border-slate-200 px-4 py-2.5 flex items-center gap-2 overflow-x-auto shrink-0"></div>
+
+      <!-- Kandungan Suntingan -->
+      <div id="suEditorBody" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 bg-white"></div>
+
+      <!-- Footer Panel Suntingan -->
+      <div class="bg-slate-50 border-t border-slate-200 px-5 py-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs shrink-0">
+        <span class="text-slate-500">
+          <i class="fa-solid fa-shield-halved text-brand mr-1"></i>
+          Sebarang perubahan disimpan terus ke pelayar. Gunakan butang <strong>Sandaran JSON</strong> untuk eksport rekod.
+        </span>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="exportPortalBackupJson()" class="px-3 py-1.5 rounded-lg bg-skrg-dark hover:bg-skrg-darker text-white font-bold transition cursor-pointer">
+            <i class="fa-solid fa-download mr-1"></i> Eksport JSON
+          </button>
+          <button type="button" id="btnImportJsonSuper" onclick="triggerImportPortalJson()" class="hidden px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-skrg-dark font-bold transition cursor-pointer">
+            <i class="fa-solid fa-upload mr-1"></i> Import JSON
+          </button>
+          <input type="file" id="importPortalJsonInput" accept=".json,application/json" class="hidden" onchange="handleImportPortalJson(event)">
+          <button type="button" id="btnResetPortalSuper" onclick="resetPortalDataToDefault()" class="hidden px-3 py-1.5 rounded-lg bg-brand-soft hover:bg-brand-subtle text-brand border border-brand-border font-bold transition cursor-pointer">
+            <i class="fa-solid fa-rotate-left mr-1"></i> Reset Lalai
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -1490,7 +1598,7 @@
     <img id="lightboxImg" src="" alt="" class="max-h-[82vh] max-w-full rounded-xl shadow-2xl object-contain bg-white" onclick="event.stopPropagation()">
   </div>
 
-  <script src="js/data.js"></script>
-  <script src="js/portal.js"></script>
+  <script src="js/data.js?v=20261215_rbac"></script>
+  <script src="js/portal.js?v=20261215_rbac"></script>
 </body>
 </html>

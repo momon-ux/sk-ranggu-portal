@@ -1,5 +1,7 @@
 /* ==========================================================================
-   PORTAL RASMI SK RANGGU TAWAU (XBA3037) — INTERAKSI & DATA DINAMIK
+   PORTAL RASMI SK RANGGU TAWAU (XBA3037) — INTERAKSI, DATA & RBAC SU
+   Paparan awam adalah baca sahaja. Suntingan terhad kepada pemegang Kod Akses
+   Pengurusan (SU) mengikut bidang masing-masing sahaja.
    ========================================================================== */
 
 (function () {
@@ -74,12 +76,101 @@
     }
   };
 
+  // =========================================================================
+  // KAWALAN AKSES PENGURUSAN BERASASKAN PERANAN (SHA-256 HASH SAHAJA)
+  // Tiada kod teks biasa disimpan dalam fail awam ini.
+  // =========================================================================
+  const ROLE_HASH_MAP = {
+    // Pentadbir Utama (Akses penuh semua pengurusan)
+    "81a644a82f192ed5ce74572acf156169849284fb1b6f420935ab1d152b27df7b": "SUPER",
+    "f4cf6f28cd1d68e6394b136e8877ab487018648509770a73153bf0af2b3168d9": "SUPER",
+    // SU Pentadbiran sahaja
+    "6a9850aaaec19f0885361a370d1f11c8b691bd004eb8bf55123658e4d0a95783": "PENTADBIRAN",
+    // SU Kurikulum sahaja
+    "ce828fd4451ba9d69f7acca1bc0c497d87034aadac856c18a75a838e460ec6a4": "KURIKULUM",
+    // SU Hal Ehwal Murid (HEM) sahaja
+    "a374b37f31c16f460e02af1498485bd046ddd59b40a096804061deeafab37118": "HEM",
+    // SU Kokurikulum sahaja
+    "ace4c419d56248f8d01b97597bda93d4bd81aea3e482ab841a7d52b7dbf23fd4": "KOKURIKULUM",
+    // SU Sidang Petang sahaja
+    "16688581d5f202484d7a904b81efc88e6ded6de131da497f2dd4846b686d3732": "PETANG"
+  };
+
+  const ACCESS_ROLES = {
+    SUPER: {
+      id: "SUPER",
+      label: "Pentadbir Utama",
+      shortLabel: "Pentadbir",
+      scopeDesc: "Akses Penuh Semua Pengurusan (Pentadbiran, Kurikulum, HEM, Kokurikulum, Petang & Takwim)",
+      scopes: ["pentadbiran", "kurikulum", "hem", "kokurikulum", "petang", "takwim"],
+      defaultTab: "pentadbiran",
+      isSuper: true
+    },
+    PENTADBIRAN: {
+      id: "PENTADBIRAN",
+      label: "SU Pentadbiran",
+      shortLabel: "SU Pentadbiran",
+      scopeDesc: "Terhad kepada Pengurusan Pentadbiran & Direktori Guru/AKP sahaja",
+      scopes: ["pentadbiran"],
+      defaultTab: "pentadbiran",
+      isSuper: false
+    },
+    KURIKULUM: {
+      id: "KURIKULUM",
+      label: "SU Kurikulum",
+      shortLabel: "SU Kurikulum",
+      scopeDesc: "Terhad kepada Pengurusan Kurikulum (Panitia & Unit Kurikulum) sahaja",
+      scopes: ["kurikulum"],
+      defaultTab: "kurikulum",
+      isSuper: false
+    },
+    HEM: {
+      id: "HEM",
+      label: "SU Hal Ehwal Murid (HEM)",
+      shortLabel: "SU HEM",
+      scopeDesc: "Terhad kepada Pengurusan HEM (18 Portfolio HEM, 26 Guru Kelas & Enrolmen) sahaja",
+      scopes: ["hem"],
+      defaultTab: "hem",
+      isSuper: false
+    },
+    KOKURIKULUM: {
+      id: "KOKURIKULUM",
+      label: "SU Kokurikulum",
+      shortLabel: "SU Koku",
+      scopeDesc: "Terhad kepada Pengurusan Kokurikulum (4 Rumah Sukan & Sukan) sahaja",
+      scopes: ["kokurikulum"],
+      defaultTab: "kokurikulum",
+      isSuper: false
+    },
+    PETANG: {
+      id: "PETANG",
+      label: "SU Sidang Petang",
+      shortLabel: "SU Petang",
+      scopeDesc: "Terhad kepada Pengurusan Sidang Petang (Penyelaras & Kelas Tahap 1) sahaja",
+      scopes: ["petang"],
+      defaultTab: "petang",
+      isSuper: false
+    }
+  };
+
+  const EDITOR_TABS = [
+    { key: "pentadbiran", label: "Pentadbiran & Staf", icon: "fa-building-user" },
+    { key: "kurikulum", label: "Kurikulum", icon: "fa-book-open" },
+    { key: "hem", label: "HEM & Kelas", icon: "fa-hands-holding-child" },
+    { key: "kokurikulum", label: "Kokurikulum", icon: "fa-medal" },
+    { key: "petang", label: "Sidang Petang", icon: "fa-sun" },
+    { key: "takwim", label: "Takwim & Hebahan", icon: "fa-bullhorn" }
+  ];
+
+  const SESSION_ROLE_KEY = "skrg_portal_su_session_role_v1";
   const MALAY_DAYS = ["AHAD", "ISNIN", "SELASA", "RABU", "KHAMIS", "JUMAAT", "SABTU"];
   const MALAY_MONTHS = [
     "Januari", "Februari", "Mac", "April", "Mei", "Jun",
     "Julai", "Ogos", "September", "Oktober", "November", "Disember"
   ];
 
+  let activeRoleId = null;
+  let currentEditorTab = "pentadbiran";
   let currentStaffFilter = "all";
   let currentCartaTab = "pentadbiran";
   let currentUnitTab = "kurikulum";
@@ -88,6 +179,35 @@
 
   function getData() {
     return window.SKR_DATA || window.SKR_DEFAULT_DATA || {};
+  }
+
+  function persistData() {
+    if (typeof window.saveStoredData === "function") {
+      window.saveStoredData(getData());
+    }
+  }
+
+  function getActiveRole() {
+    return activeRoleId ? ACCESS_ROLES[activeRoleId] || null : null;
+  }
+
+  function canEdit(scope) {
+    const role = getActiveRole();
+    if (!role) return false;
+    return role.isSuper || role.scopes.includes(scope);
+  }
+
+  function requireScope(scope) {
+    if (!canEdit(scope)) {
+      const role = getActiveRole();
+      if (!role) {
+        showToast("Paparan awam adalah baca sahaja. Sila sahkan Kad Akses SU terlebih dahulu.");
+      } else {
+        showToast(`Akses ditolak: ${role.label} tidak dibenarkan menyunting bahagian ini.`);
+      }
+      return false;
+    }
+    return true;
   }
 
   function escapeHtml(str) {
@@ -100,13 +220,12 @@
   }
 
   function getActiveStaff() {
-    const list = (getData().staffList || []).filter((s) => {
+    return (getData().staffList || []).filter((s) => {
       if (s.isActive === false) return false;
       const n = (s.name || "").toUpperCase();
       if (n.includes("AHAD BIN JAAFAR") || n.includes("JAIBY BIN JULIAN")) return false;
       return true;
     });
-    return list;
   }
 
   function photoTag(src, alt, classes) {
@@ -115,8 +234,795 @@
     return `<img src="${safeSrc}" alt="${safeAlt}" class="${classes}" loading="lazy" onerror="this.onerror=null;this.src='assets/photos/default.jpg'">`;
   }
 
+  // SHA-256 Helper (WebCrypto + Pure-JS Fallback untuk konteks bukan HTTPS)
+  async function sha256Hex(message) {
+    const normalized = String(message || "").trim().toUpperCase();
+    if (window.crypto && window.crypto.subtle) {
+      const bytes = new TextEncoder().encode(normalized);
+      const buf = await window.crypto.subtle.digest("SHA-256", bytes);
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+    // Pure-JS SHA-256 fallback
+    const K = [
+      0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+      0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+      0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+      0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+      0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+      0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+      0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+      0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+    ];
+    const H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+    const utf8 = unescape(encodeURIComponent(normalized));
+    const bytes = [];
+    for (let i = 0; i < utf8.length; i++) bytes.push(utf8.charCodeAt(i));
+    const bitLen = bytes.length * 8;
+    bytes.push(0x80);
+    while ((bytes.length % 64) !== 56) bytes.push(0);
+    for (let i = 7; i >= 0; i--) bytes.push((bitLen / Math.pow(2, i * 8)) & 0xff);
+    for (let i = 0; i < bytes.length; i += 64) {
+      const W = new Array(64);
+      for (let t = 0; t < 16; t++) {
+        W[t] = (bytes[i + t * 4] << 24) | (bytes[i + t * 4 + 1] << 16) | (bytes[i + t * 4 + 2] << 8) | bytes[i + t * 4 + 3];
+      }
+      for (let t = 16; t < 64; t++) {
+        const s0 = rotr(W[t - 15], 7) ^ rotr(W[t - 15], 18) ^ (W[t - 15] >>> 3);
+        const s1 = rotr(W[t - 2], 17) ^ rotr(W[t - 2], 19) ^ (W[t - 2] >>> 10);
+        W[t] = (W[t - 16] + s0 + W[t - 7] + s1) | 0;
+      }
+      let [a, b, c, d, e, f, g, h] = H;
+      for (let t = 0; t < 64; t++) {
+        const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        const ch = (e & f) ^ ((~e) & g);
+        const temp1 = (h + S1 + ch + K[t] + W[t]) | 0;
+        const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const temp2 = (S0 + maj) | 0;
+        h = g; g = f; f = e; e = (d + temp1) | 0;
+        d = c; c = b; b = a; a = (temp1 + temp2) | 0;
+      }
+      H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+      H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+    }
+    return H.map((v) => (v >>> 0).toString(16).padStart(8, "0")).join("");
+  }
+
   // =========================================================================
-  // 1. JAM MASA NYATA & STATUS PEJABAT (WAKTU MALAYSIA MYT)
+  // 1. UI STATUS AKSES SU (MOD AWAM vs MOD SUNTINGAN TERKAWAL)
+  // =========================================================================
+  function syncAccessUi() {
+    const role = getActiveRole();
+    const bar = document.getElementById("suActiveRoleBar");
+    const badge = document.getElementById("suBarRoleBadge");
+    const scopeTxt = document.getElementById("suBarScopeText");
+    const navLbl = document.getElementById("navAccessLabel");
+    const mobLbl = document.getElementById("mobileAccessLabel");
+    const btnImport = document.getElementById("btnImportJsonSuper");
+    const btnReset = document.getElementById("btnResetPortalSuper");
+
+    if (role) {
+      if (bar) bar.classList.remove("hidden");
+      if (badge) badge.textContent = `MOD SUNTINGAN: ${role.label}`;
+      if (scopeTxt) scopeTxt.textContent = role.scopeDesc;
+      if (navLbl) navLbl.textContent = role.shortLabel;
+      if (mobLbl) mobLbl.textContent = "Edit";
+      if (btnImport) btnImport.classList.toggle("hidden", !role.isSuper);
+      if (btnReset) btnReset.classList.toggle("hidden", !role.isSuper);
+    } else {
+      if (bar) bar.classList.add("hidden");
+      if (navLbl) navLbl.textContent = "Kad Akses SU";
+      if (mobLbl) mobLbl.textContent = "SU";
+      if (btnImport) btnImport.classList.add("hidden");
+      if (btnReset) btnReset.classList.add("hidden");
+    }
+
+    refreshActiveViews();
+  }
+
+  function refreshActiveViews() {
+    updateUtamaStatsDisplay();
+    const hash = (window.location.hash || "#utama").replace("#", "");
+    if (hash === "guru") renderStaffDirectory();
+    if (hash === "carta") renderCartaTab(currentCartaTab);
+    if (hash === "unit") renderUnitDetail(currentUnitTab);
+    if (hash === "takwim") renderTakwimAnnouncements();
+  }
+
+  function updateUtamaStatsDisplay() {
+    const data = getData();
+    const active = getActiveStaff();
+    const ppp = active.filter((s) => s.type !== "AKP");
+    const akp = active.filter((s) => s.type === "AKP");
+    const stats = data.stats || {};
+    const counters = document.querySelectorAll("#view-utama .stat-counter");
+    // Refresh live counts if edited
+    if (counters.length >= 11 && countersAnimated) {
+      counters[0].textContent = String(ppp.length);
+      counters[3].textContent = String(akp.length);
+      if (stats.totalStudents != null) counters[6].textContent = Number(stats.totalStudents).toLocaleString("en-US");
+      if (stats.maleStudents != null) counters[7].textContent = Number(stats.maleStudents).toLocaleString("en-US");
+      if (stats.femaleStudents != null) counters[8].textContent = Number(stats.femaleStudents).toLocaleString("en-US");
+      if (stats.muridPerdana != null) counters[9].textContent = Number(stats.muridPerdana).toLocaleString("en-US");
+      if (stats.muridPrasekolah != null) counters[10].textContent = Number(stats.muridPrasekolah).toLocaleString("en-US");
+    }
+  }
+
+  window.handleAccessCardButton = function () {
+    if (getActiveRole()) {
+      openSuEditorModal();
+    } else {
+      openAccessCardModal();
+    }
+  };
+
+  window.openAccessCardModal = function () {
+    const m = document.getElementById("accessCardModal");
+    if (!m) return;
+    document.getElementById("accessCardError")?.classList.add("hidden");
+    const inp = document.getElementById("accessCardCodeInput");
+    if (inp) {
+      inp.value = "";
+      inp.type = "password";
+    }
+    const eye = document.getElementById("accessCodeEyeIcon");
+    if (eye) eye.className = "fa-regular fa-eye";
+    m.classList.remove("hidden");
+    m.classList.add("flex");
+    if (inp) inp.focus();
+  };
+
+  window.closeAccessCardModal = function () {
+    const m = document.getElementById("accessCardModal");
+    if (!m) return;
+    m.classList.add("hidden");
+    m.classList.remove("flex");
+  };
+
+  window.toggleAccessCodeVisibility = function () {
+    const inp = document.getElementById("accessCardCodeInput");
+    const icon = document.getElementById("accessCodeEyeIcon");
+    if (!inp || !icon) return;
+    const show = inp.type === "password";
+    inp.type = show ? "text" : "password";
+    icon.className = show ? "fa-regular fa-eye-slash" : "fa-regular fa-eye";
+  };
+
+  window.handleAccessCardSubmit = async function (e) {
+    e.preventDefault();
+    const raw = (document.getElementById("accessCardCodeInput")?.value || "").trim();
+    const hash = await sha256Hex(raw);
+    const matchedRole = ROLE_HASH_MAP[hash];
+
+    if (matchedRole && ACCESS_ROLES[matchedRole]) {
+      activeRoleId = matchedRole;
+      sessionStorage.setItem(SESSION_ROLE_KEY, matchedRole);
+      closeAccessCardModal();
+      syncAccessUi();
+      const role = ACCESS_ROLES[matchedRole];
+      showToast(`Kad Akses disahkan: ${role.label}`);
+      openSuEditorModal(role.defaultTab);
+    } else {
+      document.getElementById("accessCardError")?.classList.remove("hidden");
+    }
+  };
+
+  window.logoutSuAccess = function () {
+    activeRoleId = null;
+    sessionStorage.removeItem(SESSION_ROLE_KEY);
+    closeSuEditorModal();
+    syncAccessUi();
+    showToast("Log keluar berjaya. Kembali ke Paparan Awam (Baca Sahaja).");
+  };
+
+  // =========================================================================
+  // 2. PANEL SUNTINGAN KHUSUS PENGURUSAN SU (RBAC TERKAWAL)
+  // =========================================================================
+  window.openSuEditorModal = function (requestedTab) {
+    const role = getActiveRole();
+    if (!role) {
+      openAccessCardModal();
+      return;
+    }
+
+    const targetTab = (requestedTab && canEdit(requestedTab)) ? requestedTab : role.defaultTab;
+    currentEditorTab = targetTab;
+
+    const modal = document.getElementById("suEditorModal");
+    if (!modal) return;
+
+    document.getElementById("editorRolePill").textContent = role.label;
+    document.getElementById("editorModalTitle").textContent = `Panel Suntingan — ${role.label}`;
+
+    renderSuEditorTabs();
+    renderSuEditorBody(targetTab);
+
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+  };
+
+  window.closeSuEditorModal = function () {
+    const modal = document.getElementById("suEditorModal");
+    if (!modal) return;
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+  };
+
+  function renderSuEditorTabs() {
+    const tabsEl = document.getElementById("suEditorTabs");
+    if (!tabsEl) return;
+
+    tabsEl.innerHTML = EDITOR_TABS.map((tab) => {
+      const allowed = canEdit(tab.key);
+      const isCurrent = currentEditorTab === tab.key;
+      if (allowed) {
+        return `
+          <button type="button" onclick="switchSuEditorTab('${tab.key}')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap inline-flex items-center gap-1.5 transition cursor-pointer ${
+            isCurrent
+              ? "bg-brand text-white shadow"
+              : "bg-white text-skrg-dark border border-slate-200 hover:border-brand"
+          }">
+            <i class="fa-solid ${tab.icon}"></i>
+            <span>${escapeHtml(tab.label)}</span>
+          </button>
+        `;
+      }
+      return `
+        <button type="button" onclick="notifyLockedTab('${escapeHtml(tab.label)}')" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap inline-flex items-center gap-1.5 bg-slate-100 text-slate-400 border border-slate-200/80 cursor-not-allowed opacity-75" title="Terkunci: Hanya untuk SU ${escapeHtml(tab.label)}">
+          <i class="fa-solid fa-lock text-[10px]"></i>
+          <span>${escapeHtml(tab.label)}</span>
+        </button>
+      `;
+    }).join("");
+  }
+
+  window.notifyLockedTab = function (tabLabel) {
+    const role = getActiveRole();
+    showToast(`Terkunci: ${role ? role.label : "Akses anda"} tidak dibenarkan menyunting bahagian ${tabLabel}.`);
+  };
+
+  window.switchSuEditorTab = function (tabKey) {
+    if (!requireScope(tabKey)) return;
+    currentEditorTab = tabKey;
+    renderSuEditorTabs();
+    renderSuEditorBody(tabKey);
+  };
+
+  function renderSuEditorBody(tabKey) {
+    const body = document.getElementById("suEditorBody");
+    if (!body) return;
+    if (!requireScope(tabKey)) {
+      body.innerHTML = `<div class="p-6 text-center text-sm font-bold text-brand">Akses tidak dibenarkan untuk pengurusan ini.</div>`;
+      return;
+    }
+
+    const data = getData();
+
+    if (tabKey === "pentadbiran") {
+      const adm = data.adminHierarchy2026 || { leftWing: [], rightWing: [] };
+      const staff = getActiveStaff();
+      body.innerHTML = `
+        <div class="p-4 rounded-xl bg-brand-soft border border-brand-border text-xs text-slate-700 flex items-center justify-between flex-wrap gap-2">
+          <span><i class="fa-solid fa-building-user text-brand mr-1.5"></i><strong>Skop SU Pentadbiran:</strong> Sunting Carta Organisasi Pentadbiran dan Direktori Guru/AKP.</span>
+        </div>
+
+        <!-- Tambah Staf Baharu -->
+        <form onsubmit="suAddStaff(event)" class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+          <h4 class="font-heading font-extrabold text-xs uppercase text-skrg-dark">Tambah Guru / AKP Baharu</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+            <input id="edNewStaffName" placeholder="Nama Penuh (HURUF BESAR)" class="p-2.5 rounded-lg border border-slate-300 uppercase" required>
+            <input id="edNewStaffRole" placeholder="Jawatan / Portfolio" class="p-2.5 rounded-lg border border-slate-300" required>
+            <div class="grid grid-cols-2 gap-2">
+              <select id="edNewStaffType" class="p-2.5 rounded-lg border border-slate-300 bg-white">
+                <option value="PPP">Guru (PPP)</option>
+                <option value="AKP">AKP</option>
+              </select>
+              <select id="edNewStaffSession" class="p-2.5 rounded-lg border border-slate-300 bg-white">
+                <option value="Pagi">Pagi</option>
+                <option value="Petang">Petang</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-brand hover:bg-brand-hover text-white text-xs font-extrabold cursor-pointer">
+            <i class="fa-solid fa-plus mr-1"></i> Tambah ke Direktori Staf
+          </button>
+        </form>
+
+        <!-- Carta Pentadbiran Kiri & Kanan -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="space-y-2">
+            <h4 class="font-heading font-extrabold text-xs uppercase text-brand">Portfolio Pentadbiran &amp; Kewangan</h4>
+            ${(adm.leftWing || []).map((w, idx) => `
+              <div class="p-3 rounded-xl border border-slate-200 bg-white flex flex-col gap-2 text-xs">
+                <div class="font-bold text-brand text-[10px] uppercase">${escapeHtml(w.portfolio)}</div>
+                <div class="flex items-center gap-2">
+                  <input id="edAdmLeft_${idx}" value="${escapeHtml(w.officer)}" class="flex-1 p-2 rounded-lg border border-slate-300 font-semibold text-xs">
+                  <button type="button" onclick="suSaveAdminWing('leftWing', ${idx})" class="px-3 py-2 rounded-lg bg-skrg-dark hover:bg-brand text-white font-bold cursor-pointer">Simpan</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+          <div class="space-y-2">
+            <h4 class="font-heading font-extrabold text-xs uppercase text-brand">Portfolio Digital, ICT &amp; Pembangunan</h4>
+            ${(adm.rightWing || []).map((w, idx) => `
+              <div class="p-3 rounded-xl border border-slate-200 bg-white flex flex-col gap-2 text-xs">
+                <div class="font-bold text-brand text-[10px] uppercase">${escapeHtml(w.portfolio)}</div>
+                <div class="flex items-center gap-2">
+                  <input id="edAdmRight_${idx}" value="${escapeHtml(w.officer)}" class="flex-1 p-2 rounded-lg border border-slate-300 font-semibold text-xs">
+                  <button type="button" onclick="suSaveAdminWing('rightWing', ${idx})" class="px-3 py-2 rounded-lg bg-skrg-dark hover:bg-brand text-white font-bold cursor-pointer">Simpan</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <!-- Senarai Suntingan Direktori Staf -->
+        <div class="space-y-2">
+          <h4 class="font-heading font-extrabold text-xs uppercase text-skrg-dark">Kemaskini Jawatan Staf Aktif (${staff.length} Orang)</h4>
+          <div class="max-h-72 overflow-y-auto space-y-2 pr-1">
+            ${staff.map((s) => `
+              <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center gap-2 text-xs">
+                <div class="font-bold text-skrg-dark sm:w-56 shrink-0 truncate">${escapeHtml(s.name)}</div>
+                <input id="edStaffRole_${s.id}" value="${escapeHtml(s.role || "")}" class="flex-1 p-2 rounded-lg border border-slate-300 bg-white">
+                <button type="button" onclick="suSaveStaffRole(${s.id})" class="px-3 py-2 rounded-lg bg-brand hover:bg-brand-hover text-white font-bold shrink-0 cursor-pointer">Simpan</button>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    } else if (tabKey === "kurikulum") {
+      const curr = data.curriculumHierarchy2026 || { panitia: [], unitKurikulum: [] };
+      body.innerHTML = `
+        <div class="p-4 rounded-xl bg-brand-soft border border-brand-border text-xs text-slate-700">
+          <i class="fa-solid fa-book-open text-brand mr-1.5"></i><strong>Skop SU Kurikulum:</strong> Sunting 12 Ketua Panitia Mata Pelajaran &amp; Unit-Unit Kurikulum 2027.
+        </div>
+
+        <form onsubmit="suAddKurikulumUnit(event)" class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row gap-2.5 text-xs">
+          <input id="edNewKuriUnit" placeholder="Nama Unit Kurikulum Baharu (cth: STEM / TVET)" class="flex-1 p-2.5 rounded-lg border border-slate-300 uppercase" required>
+          <input id="edNewKuriOfficer" placeholder="Nama Pegawai Bertanggungjawab" class="flex-1 p-2.5 rounded-lg border border-slate-300 uppercase" required>
+          <button type="submit" class="px-4 py-2.5 rounded-lg bg-brand hover:bg-brand-hover text-white font-extrabold shrink-0 cursor-pointer">+ Tambah Unit</button>
+        </form>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="space-y-2">
+            <h4 class="font-heading font-extrabold text-xs uppercase text-brand">Ketua Panitia Mata Pelajaran (${(curr.panitia || []).length})</h4>
+            ${(curr.panitia || []).map((p, idx) => `
+              <div class="p-3 rounded-xl border border-slate-200 bg-white flex flex-col gap-1.5 text-xs">
+                <div class="font-bold text-brand text-[10px] uppercase">${escapeHtml(p.subject || p.name)}</div>
+                <div class="flex items-center gap-2">
+                  <input id="edPanitia_${idx}" value="${escapeHtml(p.head || p.officer || "")}" class="flex-1 p-2 rounded-lg border border-slate-300 font-semibold">
+                  <button type="button" onclick="suSavePanitia(${idx})" class="px-3 py-2 rounded-lg bg-skrg-dark hover:bg-brand text-white font-bold cursor-pointer">Simpan</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="space-y-2">
+            <h4 class="font-heading font-extrabold text-xs uppercase text-brand">Unit-Unit Kurikulum 2027 (${(curr.unitKurikulum || []).length})</h4>
+            ${(curr.unitKurikulum || []).map((u, idx) => `
+              <div class="p-3 rounded-xl border border-slate-200 bg-white flex flex-col gap-1.5 text-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-brand text-[10px] uppercase">${escapeHtml(u.unit)}</span>
+                  <button type="button" onclick="suDeleteKurikulumUnit(${idx})" class="text-[10px] font-bold text-rose-600 hover:underline cursor-pointer">Padam</button>
+                </div>
+                <div class="flex items-center gap-2">
+                  <input id="edKuriUnit_${idx}" value="${escapeHtml(u.officer || "")}" class="flex-1 p-2 rounded-lg border border-slate-300 font-semibold">
+                  <button type="button" onclick="suSaveKurikulumUnit(${idx})" class="px-3 py-2 rounded-lg bg-skrg-dark hover:bg-brand text-white font-bold cursor-pointer">Simpan</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    } else if (tabKey === "hem") {
+      const hem = data.hemHierarchy2026 || { units: [] };
+      const classes = (data.studentDemographics && data.studentDemographics.classList) || [];
+      const st = data.stats || {};
+      body.innerHTML = `
+        <div class="p-4 rounded-xl bg-brand-soft border border-brand-border text-xs text-slate-700">
+          <i class="fa-solid fa-hands-holding-child text-brand mr-1.5"></i><strong>Skop SU HEM:</strong> Sunting 18 Portfolio HEM 2027, 26 Guru Kelas &amp; Statistik Enrolmen Murid.
+        </div>
+
+        <!-- Enrolmen Murid -->
+        <form onsubmit="suSaveEnrolment(event)" class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3 text-xs">
+          <h4 class="font-heading font-extrabold text-xs uppercase text-skrg-dark">Kemaskini Statistik Enrolmen Murid</h4>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+            <div><label class="text-[10px] font-bold text-slate-500 block mb-1">Jumlah Murid</label><input type="number" id="edEnrolTotal" value="${st.totalStudents || 890}" class="w-full p-2 rounded-lg border border-slate-300 bg-white font-mono-code font-bold"></div>
+            <div><label class="text-[10px] font-bold text-slate-500 block mb-1">Lelaki</label><input type="number" id="edEnrolMale" value="${st.maleStudents || 466}" class="w-full p-2 rounded-lg border border-slate-300 bg-white font-mono-code font-bold"></div>
+            <div><label class="text-[10px] font-bold text-slate-500 block mb-1">Perempuan</label><input type="number" id="edEnrolFemale" value="${st.femaleStudents || 424}" class="w-full p-2 rounded-lg border border-slate-300 bg-white font-mono-code font-bold"></div>
+            <div><label class="text-[10px] font-bold text-slate-500 block mb-1">Perdana</label><input type="number" id="edEnrolPerdana" value="${st.muridPerdana || 816}" class="w-full p-2 rounded-lg border border-slate-300 bg-white font-mono-code font-bold"></div>
+            <div><label class="text-[10px] font-bold text-slate-500 block mb-1">Prasekolah</label><input type="number" id="edEnrolPra" value="${st.muridPrasekolah || 74}" class="w-full p-2 rounded-lg border border-slate-300 bg-white font-mono-code font-bold"></div>
+          </div>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-brand hover:bg-brand-hover text-white font-extrabold cursor-pointer">Simpan Enrolmen</button>
+        </form>
+
+        <!-- Portfolio HEM -->
+        <div class="space-y-2">
+          <h4 class="font-heading font-extrabold text-xs uppercase text-brand">18 Portfolio Pengurusan HEM 2027</h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-72 overflow-y-auto pr-1">
+            ${(hem.units || []).map((u, idx) => `
+              <div class="p-3 rounded-xl border border-slate-200 bg-white space-y-1.5 text-xs">
+                <div class="font-bold text-brand text-[10px] uppercase">${escapeHtml(u.name)}</div>
+                <input id="edHemHead_${idx}" value="${escapeHtml(u.head || "")}" class="w-full p-2 rounded-lg border border-slate-300 font-semibold" placeholder="Ketua Portfolio">
+                <input id="edHemDesc_${idx}" value="${escapeHtml(u.desc || "")}" class="w-full p-2 rounded-lg border border-slate-300 text-[11px]" placeholder="Huraian / AJK">
+                <button type="button" onclick="suSaveHemUnit(${idx})" class="px-3 py-1.5 rounded-lg bg-skrg-dark hover:bg-brand text-white font-bold cursor-pointer">Simpan</button>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <!-- 26 Guru Kelas -->
+        <div class="space-y-2">
+          <h4 class="font-heading font-extrabold text-xs uppercase text-brand">26 Guru Kelas Sesi 2027</h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2 max-h-72 overflow-y-auto pr-1">
+            ${classes.map((c, idx) => `
+              <div class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 flex items-center gap-2 text-xs">
+                <span class="px-2 py-1 rounded bg-skrg-dark text-white text-[10px] font-bold shrink-0">${escapeHtml(c.tahun.replace("TAHUN ", "T"))} ${escapeHtml(c.kelas)}</span>
+                <input id="edClassGuru_${idx}" value="${escapeHtml(c.guru || "")}" class="flex-1 min-w-0 p-1.5 rounded-lg border border-slate-300 bg-white font-semibold text-xs">
+                <button type="button" onclick="suSaveClassTeacher(${idx}, 'hem')" class="px-2.5 py-1.5 rounded-lg bg-brand hover:bg-brand-hover text-white font-bold shrink-0 cursor-pointer">Simpan</button>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    } else if (tabKey === "kokurikulum") {
+      const houses = (data.sportsyncKOT26 && data.sportsyncKOT26.houses) || [];
+      body.innerHTML = `
+        <div class="p-4 rounded-xl bg-brand-soft border border-brand-border text-xs text-slate-700">
+          <i class="fa-solid fa-medal text-brand mr-1.5"></i><strong>Skop SU Kokurikulum:</strong> Sunting motto serta senarai guru bagi 4 Rumah Sukan 2027 (Merah, Indigo, Biru, Kuning).
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${houses.map((h, idx) => `
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2.5 text-xs">
+              <div class="flex items-center gap-2">
+                <span class="w-4 h-4 rounded-full" style="background:${escapeHtml(h.color || "#A60D00")}"></span>
+                <h4 class="font-heading font-extrabold text-sm text-skrg-dark">${escapeHtml(h.name)}</h4>
+              </div>
+              <div>
+                <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Motto Rumah Sukan</label>
+                <input id="edHouseMotto_${idx}" value="${escapeHtml(h.motto || "")}" class="w-full p-2 rounded-lg border border-slate-300 bg-white">
+              </div>
+              <div>
+                <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Senarai Guru (satu nama setiap baris)</label>
+                <textarea id="edHouseTeachers_${idx}" rows="7" class="w-full p-2 rounded-lg border border-slate-300 bg-white font-mono-code text-[11px]">${escapeHtml((h.teachers || []).join("\n"))}</textarea>
+              </div>
+              <button type="button" onclick="suSaveSportHouse(${idx})" class="px-4 py-2 rounded-lg bg-brand hover:bg-brand-hover text-white font-extrabold cursor-pointer">Simpan ${escapeHtml(h.name)}</button>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    } else if (tabKey === "petang") {
+      const coords = (data.studentDemographics && data.studentDemographics.coordinators) || {};
+      const classes = (data.studentDemographics && data.studentDemographics.classList) || [];
+      const tahap1 = classes.map((c, idx) => ({ c, idx })).filter(({ c }) => ["TAHUN SATU", "TAHUN DUA", "TAHUN TIGA"].includes(c.tahun));
+      body.innerHTML = `
+        <div class="p-4 rounded-xl bg-brand-soft border border-brand-border text-xs text-slate-700">
+          <i class="fa-solid fa-sun text-brand mr-1.5"></i><strong>Skop SU Sidang Petang:</strong> Sunting Penyelaras Aliran &amp; Guru Kelas Tahap 1 (Tahun 1, Tahun 2 &amp; Tahun 3) sahaja.
+        </div>
+
+        <form onsubmit="suSavePetangCoordinators(event)" class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3 text-xs">
+          <h4 class="font-heading font-extrabold text-xs uppercase text-skrg-dark">Penyelaras Aliran Tahap 1 (2027)</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div><label class="text-[10px] font-bold text-brand uppercase block mb-1">Tahun Satu</label><input id="edCoordT1" value="${escapeHtml(coords["TAHUN SATU"] || "")}" class="w-full p-2 rounded-lg border border-slate-300 bg-white font-semibold uppercase"></div>
+            <div><label class="text-[10px] font-bold text-brand uppercase block mb-1">Tahun Dua</label><input id="edCoordT2" value="${escapeHtml(coords["TAHUN DUA"] || "")}" class="w-full p-2 rounded-lg border border-slate-300 bg-white font-semibold uppercase"></div>
+            <div><label class="text-[10px] font-bold text-brand uppercase block mb-1">Tahun Tiga</label><input id="edCoordT3" value="${escapeHtml(coords["TAHUN TIGA"] || "")}" class="w-full p-2 rounded-lg border border-slate-300 bg-white font-semibold uppercase"></div>
+          </div>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-brand hover:bg-brand-hover text-white font-extrabold cursor-pointer">Simpan Penyelaras Tahap 1</button>
+        </form>
+
+        <div class="space-y-2">
+          <h4 class="font-heading font-extrabold text-xs uppercase text-brand">Guru Kelas Tahap 1 (${tahap1.length} Kelas)</h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            ${tahap1.map(({ c, idx }) => `
+              <div class="p-2.5 rounded-xl border border-slate-200 bg-white flex items-center gap-2 text-xs">
+                <span class="px-2 py-1 rounded bg-brand text-white text-[10px] font-bold shrink-0">${escapeHtml(c.tahun.replace("TAHUN ", "T"))} ${escapeHtml(c.kelas)}</span>
+                <input id="edClassGuru_${idx}" value="${escapeHtml(c.guru || "")}" class="flex-1 min-w-0 p-1.5 rounded-lg border border-slate-300 font-semibold text-xs">
+                <button type="button" onclick="suSaveClassTeacher(${idx}, 'petang')" class="px-2.5 py-1.5 rounded-lg bg-skrg-dark hover:bg-brand text-white font-bold shrink-0 cursor-pointer">Simpan</button>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    } else if (tabKey === "takwim") {
+      const anns = data.announcements || [];
+      body.innerHTML = `
+        <div class="p-4 rounded-xl bg-brand-soft border border-brand-border text-xs text-slate-700">
+          <i class="fa-solid fa-bullhorn text-brand mr-1.5"></i><strong>Skop Pentadbir Utama:</strong> Tambah atau padam hebahan rasmi &amp; takwim sesi 2027.
+        </div>
+
+        <form onsubmit="suAddAnnouncement(event)" class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input id="edAnnTitle" placeholder="Tajuk Hebahan / Takwim" class="p-2.5 rounded-lg border border-slate-300 bg-white font-bold" required>
+            <input id="edAnnCategory" placeholder="Kategori (cth: Pentadbiran • Takwim 2027)" class="p-2.5 rounded-lg border border-slate-300 bg-white" required>
+          </div>
+          <textarea id="edAnnContent" rows="2" placeholder="Isi kandungan hebahan..." class="w-full p-2.5 rounded-lg border border-slate-300 bg-white" required></textarea>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-brand hover:bg-brand-hover text-white font-extrabold cursor-pointer">+ Tambah Hebahan</button>
+        </form>
+
+        <div class="space-y-2.5">
+          ${anns.map((a, idx) => `
+            <div class="p-3.5 rounded-xl border border-slate-200 bg-white flex items-start justify-between gap-3 text-xs">
+              <div>
+                <span class="px-2 py-0.5 rounded bg-brand-soft text-brand text-[10px] font-bold uppercase">${escapeHtml(a.category || "Hebahan")}</span>
+                <div class="font-heading font-extrabold text-skrg-dark mt-1">${escapeHtml(a.title)}</div>
+                <p class="text-slate-600 mt-0.5">${escapeHtml(a.content)}</p>
+              </div>
+              <button type="button" onclick="suDeleteAnnouncement(${idx})" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 font-bold hover:bg-rose-100 shrink-0 cursor-pointer">Padam</button>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+  }
+
+  // --- Aksi Suntingan Terkawal (Setiap fungsi menyemak requireScope!) ---
+  window.suAddStaff = function (e) {
+    e.preventDefault();
+    if (!requireScope("pentadbiran")) return;
+    const data = getData();
+    const name = document.getElementById("edNewStaffName").value.trim().toUpperCase();
+    const role = document.getElementById("edNewStaffRole").value.trim();
+    const type = document.getElementById("edNewStaffType").value;
+    const session = document.getElementById("edNewStaffSession").value;
+    const nextId = Math.max(0, ...(data.staffList || []).map((s) => Number(s.id) || 0)) + 1;
+    data.staffList.push({
+      id: nextId,
+      name,
+      role,
+      type,
+      session,
+      category: type === "AKP" ? "Anggota Kumpulan Pelaksana" : "Guru Akademik",
+      tier: 4,
+      photo: window.getStaffPhoto(name),
+      isActive: true,
+      status: "Aktif"
+    });
+    persistData();
+    renderSuEditorBody("pentadbiran");
+    refreshActiveViews();
+    showToast(`Rekod ${name} berjaya ditambah (SU Pentadbiran).`);
+  };
+
+  window.suSaveAdminWing = function (wingKey, idx) {
+    if (!requireScope("pentadbiran")) return;
+    const data = getData();
+    const inpId = wingKey === "leftWing" ? `edAdmLeft_${idx}` : `edAdmRight_${idx}`;
+    const val = (document.getElementById(inpId)?.value || "").trim().toUpperCase();
+    if (!val || !data.adminHierarchy2026?.[wingKey]?.[idx]) return;
+    data.adminHierarchy2026[wingKey][idx].officer = val;
+    data.adminHierarchy2026[wingKey][idx].photo = window.getStaffPhoto(val);
+    persistData();
+    refreshActiveViews();
+    showToast("Portfolio pentadbiran berjaya dikemas kini.");
+  };
+
+  window.suSaveStaffRole = function (id) {
+    if (!requireScope("pentadbiran")) return;
+    const data = getData();
+    const member = (data.staffList || []).find((s) => s.id === id);
+    if (!member) return;
+    member.role = (document.getElementById(`edStaffRole_${id}`)?.value || "").trim();
+    persistData();
+    refreshActiveViews();
+    showToast(`Jawatan ${member.name} dikemas kini.`);
+  };
+
+  window.suSavePanitia = function (idx) {
+    if (!requireScope("kurikulum")) return;
+    const data = getData();
+    const item = data.curriculumHierarchy2026?.panitia?.[idx];
+    if (!item) return;
+    const val = (document.getElementById(`edPanitia_${idx}`)?.value || "").trim().toUpperCase();
+    if (!val) return;
+    item.head = val;
+    item.photo = window.getStaffPhoto(val);
+    persistData();
+    refreshActiveViews();
+    showToast("Ketua Panitia berjaya dikemas kini (SU Kurikulum).");
+  };
+
+  window.suSaveKurikulumUnit = function (idx) {
+    if (!requireScope("kurikulum")) return;
+    const data = getData();
+    const item = data.curriculumHierarchy2026?.unitKurikulum?.[idx];
+    if (!item) return;
+    const val = (document.getElementById(`edKuriUnit_${idx}`)?.value || "").trim().toUpperCase();
+    if (!val) return;
+    item.officer = val;
+    item.photo = window.getStaffPhoto(val);
+    persistData();
+    refreshActiveViews();
+    showToast("Unit Kurikulum berjaya dikemas kini.");
+  };
+
+  window.suAddKurikulumUnit = function (e) {
+    e.preventDefault();
+    if (!requireScope("kurikulum")) return;
+    const data = getData();
+    const unit = document.getElementById("edNewKuriUnit").value.trim().toUpperCase();
+    const officer = document.getElementById("edNewKuriOfficer").value.trim().toUpperCase();
+    data.curriculumHierarchy2026.unitKurikulum.push({
+      unit,
+      officer,
+      icon: "📘",
+      photo: window.getStaffPhoto(officer)
+    });
+    persistData();
+    renderSuEditorBody("kurikulum");
+    refreshActiveViews();
+    showToast(`Unit ${unit} berjaya ditambah.`);
+  };
+
+  window.suDeleteKurikulumUnit = function (idx) {
+    if (!requireScope("kurikulum")) return;
+    const data = getData();
+    data.curriculumHierarchy2026.unitKurikulum.splice(idx, 1);
+    persistData();
+    renderSuEditorBody("kurikulum");
+    refreshActiveViews();
+    showToast("Unit kurikulum dipadam.");
+  };
+
+  window.suSaveEnrolment = function (e) {
+    e.preventDefault();
+    if (!requireScope("hem")) return;
+    const data = getData();
+    data.stats.totalStudents = parseInt(document.getElementById("edEnrolTotal").value, 10) || 0;
+    data.stats.maleStudents = parseInt(document.getElementById("edEnrolMale").value, 10) || 0;
+    data.stats.femaleStudents = parseInt(document.getElementById("edEnrolFemale").value, 10) || 0;
+    data.stats.muridPerdana = parseInt(document.getElementById("edEnrolPerdana").value, 10) || 0;
+    data.stats.muridPrasekolah = parseInt(document.getElementById("edEnrolPra").value, 10) || 0;
+    persistData();
+    refreshActiveViews();
+    showToast("Statistik enrolmen murid berjaya dikemas kini (SU HEM).");
+  };
+
+  window.suSaveHemUnit = function (idx) {
+    if (!requireScope("hem")) return;
+    const data = getData();
+    const u = data.hemHierarchy2026?.units?.[idx];
+    if (!u) return;
+    u.head = (document.getElementById(`edHemHead_${idx}`)?.value || "").trim().toUpperCase();
+    u.desc = (document.getElementById(`edHemDesc_${idx}`)?.value || "").trim();
+    u.photo = window.getStaffPhoto(u.head);
+    persistData();
+    refreshActiveViews();
+    showToast(`Portfolio HEM (${u.name}) dikemas kini.`);
+  };
+
+  window.suSaveClassTeacher = function (idx, scope) {
+    if (!requireScope(scope)) return;
+    const data = getData();
+    const row = data.studentDemographics?.classList?.[idx];
+    if (!row) return;
+    if (scope === "petang" && !["TAHUN SATU", "TAHUN DUA", "TAHUN TIGA"].includes(row.tahun)) {
+      showToast("Akses ditolak: SU Sidang Petang hanya boleh menyunting kelas Tahap 1.");
+      return;
+    }
+    const guru = (document.getElementById(`edClassGuru_${idx}`)?.value || "").trim().toUpperCase();
+    if (!guru) return;
+    row.guru = guru;
+    row.photo = window.getStaffPhoto(guru);
+    persistData();
+    refreshActiveViews();
+    showToast(`Guru kelas ${row.tahun} ${row.kelas} dikemas kini.`);
+  };
+
+  window.suSaveSportHouse = function (idx) {
+    if (!requireScope("kokurikulum")) return;
+    const data = getData();
+    const h = data.sportsyncKOT26?.houses?.[idx];
+    if (!h) return;
+    h.motto = (document.getElementById(`edHouseMotto_${idx}`)?.value || "").trim();
+    const lines = (document.getElementById(`edHouseTeachers_${idx}`)?.value || "")
+      .split("\n")
+      .map((l) => l.trim().toUpperCase())
+      .filter(Boolean);
+    h.teachers = lines;
+    if (data.kokoHierarchy2026?.sportHouses?.[idx]) {
+      data.kokoHierarchy2026.sportHouses[idx].motto = h.motto;
+      data.kokoHierarchy2026.sportHouses[idx].teachersCount = lines.length;
+    }
+    persistData();
+    refreshActiveViews();
+    showToast(`${h.name} berjaya dikemas kini (SU Kokurikulum).`);
+  };
+
+  window.suSavePetangCoordinators = function (e) {
+    e.preventDefault();
+    if (!requireScope("petang")) return;
+    const data = getData();
+    data.studentDemographics.coordinators["TAHUN SATU"] = document.getElementById("edCoordT1").value.trim().toUpperCase();
+    data.studentDemographics.coordinators["TAHUN DUA"] = document.getElementById("edCoordT2").value.trim().toUpperCase();
+    data.studentDemographics.coordinators["TAHUN TIGA"] = document.getElementById("edCoordT3").value.trim().toUpperCase();
+    persistData();
+    refreshActiveViews();
+    showToast("Penyelaras Tahap 1 berjaya dikemas kini (SU Sidang Petang).");
+  };
+
+  window.suAddAnnouncement = function (e) {
+    e.preventDefault();
+    if (!requireScope("takwim")) return;
+    const data = getData();
+    const today = new Date().toISOString().slice(0, 10);
+    data.announcements.unshift({
+      id: `ann-${Date.now()}`,
+      title: document.getElementById("edAnnTitle").value.trim(),
+      category: document.getElementById("edAnnCategory").value.trim(),
+      content: document.getElementById("edAnnContent").value.trim(),
+      date: today,
+      priority: "Penting",
+      author: "Pentadbiran SK Ranggu"
+    });
+    persistData();
+    renderSuEditorBody("takwim");
+    refreshActiveViews();
+    showToast("Hebahan rasmi berjaya ditambah.");
+  };
+
+  window.suDeleteAnnouncement = function (idx) {
+    if (!requireScope("takwim")) return;
+    const data = getData();
+    data.announcements.splice(idx, 1);
+    persistData();
+    renderSuEditorBody("takwim");
+    refreshActiveViews();
+    showToast("Hebahan dipadam.");
+  };
+
+  window.exportPortalBackupJson = function () {
+    if (!getActiveRole()) {
+      showToast("Sila sahkan Kad Akses SU terlebih dahulu.");
+      return;
+    }
+    const blob = new Blob([JSON.stringify(getData(), null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `sk-ranggu-portal-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast("Fail sandaran JSON berjaya dimuat turun.");
+  };
+
+  window.triggerImportPortalJson = function () {
+    if (!requireScope("takwim")) return;
+    document.getElementById("importPortalJsonInput")?.click();
+  };
+
+  window.handleImportPortalJson = function (event) {
+    if (!requireScope("takwim")) return;
+    const file = event.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      try {
+        const parsed = JSON.parse(ev.target.result);
+        if (!parsed || !parsed.staffList) throw new Error("Format tidak sah");
+        window.SKR_DATA = parsed;
+        persistData();
+        renderSuEditorBody(currentEditorTab);
+        refreshActiveViews();
+        showToast("Sandaran JSON berjaya diimport!");
+      } catch (err) {
+        showToast("Gagal mengimport fail JSON. Pastikan format sah.");
+      }
+    };
+    reader.readAsText(file);
+  };
+
+  window.resetPortalDataToDefault = function () {
+    if (!requireScope("takwim")) return;
+    if (!confirm("Tetapkan semula semua data portal kepada data rasmi asal sesi 2027?")) return;
+    if (typeof window.resetToDefaultData === "function") {
+      window.SKR_DATA = window.resetToDefaultData();
+      window.location.reload();
+    }
+  };
+
+  // =========================================================================
+  // 3. JAM MASA NYATA & STATUS PEJABAT (WAKTU MALAYSIA MYT)
   // =========================================================================
   function getMalaysiaNow() {
     const now = new Date();
@@ -173,7 +1079,6 @@
     setTxt("clockSeconds", pad(t.seconds));
     setTxt("clockAmPm", ampm);
 
-    // Status Pejabat (Isnin-Jumaat, 07:00 - 17:00 MYT)
     const isWeekday = t.dayIndex >= 1 && t.dayIndex <= 5;
     const isOpenHours = t.hours24 >= 7 && t.hours24 < 17;
     const isOpen = isWeekday && isOpenHours;
@@ -195,7 +1100,7 @@
   }
 
   // =========================================================================
-  // 2. ANIMASI KAUNTER STATISTIK & KAUNTER PELAWAT
+  // 4. ANIMASI KAUNTER STATISTIK & KAUNTER PELAWAT
   // =========================================================================
   function animateCounters() {
     if (countersAnimated) return;
@@ -233,7 +1138,7 @@
   }
 
   // =========================================================================
-  // 3. NAVIGASI HALAMAN (ROUTING HASH)
+  // 5. NAVIGASI HALAMAN (ROUTING HASH)
   // =========================================================================
   window.navigateTo = function (viewId, skipScroll) {
     const target = PAGE_META[viewId] ? viewId : "utama";
@@ -284,8 +1189,17 @@
     }
   };
 
+  function inlineEditButton(scope, label) {
+    if (!canEdit(scope)) return "";
+    return `
+      <button type="button" onclick="openSuEditorModal('${scope}')" class="px-3.5 py-1.5 rounded-xl bg-brand hover:bg-brand-hover text-white text-xs font-extrabold shadow inline-flex items-center gap-1.5 cursor-pointer transition">
+        <i class="fa-solid fa-pen-to-square"></i> ${escapeHtml(label)}
+      </button>
+    `;
+  }
+
   // =========================================================================
-  // 4. DIREKTORI BARISAN TENAGA PENGAJAR (DENGAN SEMUA FOTO RASMI)
+  // 6. DIREKTORI BARISAN TENAGA PENGAJAR
   // =========================================================================
   window.setStaffFilter = function (filter) {
     currentStaffFilter = filter;
@@ -332,7 +1246,14 @@
     });
 
     const countEl = document.getElementById("staffCountLabel");
-    if (countEl) countEl.textContent = `Memaparkan ${filtered.length} daripada ${allStaff.length} pegawai aktif`;
+    if (countEl) {
+      countEl.innerHTML = `
+        <span class="inline-flex items-center gap-2.5 flex-wrap">
+          <span>Memaparkan ${filtered.length} daripada ${allStaff.length} pegawai aktif</span>
+          ${inlineEditButton("pentadbiran", "Sunting Direktori (SU Pentadbiran)")}
+        </span>
+      `;
+    }
 
     const grid = document.getElementById("staffDirectoryGrid");
     if (grid) {
@@ -388,7 +1309,7 @@
   };
 
   // =========================================================================
-  // 5. PORTAL UNIT (KURIKULUM, HEM, KOKURIKULUM, SIDANG PETANG)
+  // 7. PORTAL UNIT (KURIKULUM, HEM, KOKURIKULUM, SIDANG PETANG)
   // =========================================================================
   window.openUnitSection = function (unitKey) {
     currentUnitTab = unitKey;
@@ -414,12 +1335,15 @@
               <span class="text-[10px] font-extrabold uppercase tracking-widest text-brand">Bahagian 1 • Akademik 2027</span>
               <h4 class="font-heading font-extrabold text-xl text-skrg-dark mt-0.5">${escapeHtml(curr.title || "Pengurusan Kurikulum 2027")}</h4>
             </div>
-            <span class="px-3 py-1 rounded-full bg-brand-soft text-brand text-xs font-bold self-start">PK 1: RAHMATIAH BINTI MOHD JUDA</span>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-3 py-1 rounded-full bg-brand-soft text-brand text-xs font-bold">PK 1: RAHMATIAH BINTI MOHD JUDA</span>
+              ${inlineEditButton("kurikulum", "Sunting Kurikulum")}
+            </div>
           </div>
 
           <div>
             <h5 class="font-heading font-extrabold text-sm text-skrg-dark uppercase mb-3 flex items-center gap-2">
-              <span class="w-1.5 h-5 rounded-full bg-brand"></span> 12 Ketua Panitia Mata Pelajaran
+              <span class="w-1.5 h-5 rounded-full bg-brand"></span> ${panitia.length} Ketua Panitia Mata Pelajaran
             </h5>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               ${panitia.map((p) => `
@@ -464,14 +1388,17 @@
               <h4 class="font-heading font-extrabold text-xl text-skrg-dark mt-0.5">${escapeHtml(hem.title || "Jawatankuasa Pengurusan HEM 2027")}</h4>
               <p class="text-xs text-slate-500 mt-0.5">Setiausaha HEM: <strong>${escapeHtml(hem.setiausaha || "NORLINA BINTI BAGWAS")}</strong></p>
             </div>
-            <a href="https://fikreyxcode.github.io/sistemkehadiranskrg/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-brand hover:bg-brand-hover text-white text-xs font-extrabold inline-flex items-center gap-2 self-start">
-              <i class="fa-solid fa-shield-halved"></i> Buka HEM SmartTrack
-            </a>
+            <div class="flex items-center gap-2 flex-wrap">
+              ${inlineEditButton("hem", "Sunting HEM & Kelas")}
+              <a href="https://fikreyxcode.github.io/sistemkehadiranskrg/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-skrg-dark hover:bg-skrg-darker text-white text-xs font-extrabold inline-flex items-center gap-2">
+                <i class="fa-solid fa-shield-halved"></i> Buka HEM SmartTrack
+              </a>
+            </div>
           </div>
 
           <div>
             <h5 class="font-heading font-extrabold text-sm text-skrg-dark uppercase mb-3 flex items-center gap-2">
-              <span class="w-1.5 h-5 rounded-full bg-brand"></span> 18 Portfolio Pengurusan HEM 2027
+              <span class="w-1.5 h-5 rounded-full bg-brand"></span> ${units.length} Portfolio Pengurusan HEM 2027
             </h5>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               ${units.map((u) => `
@@ -489,7 +1416,7 @@
 
           <div>
             <h5 class="font-heading font-extrabold text-sm text-skrg-dark uppercase mb-3 flex items-center gap-2">
-              <span class="w-1.5 h-5 rounded-full bg-brand"></span> Senarai 26 Guru Kelas Sesi 2027
+              <span class="w-1.5 h-5 rounded-full bg-brand"></span> Senarai ${classes.length} Guru Kelas Sesi 2027
             </h5>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               ${classes.map((c) => `
@@ -515,9 +1442,12 @@
               <h4 class="font-heading font-extrabold text-xl text-skrg-dark mt-0.5">4 Rumah Sukan &amp; SportSync KOT 27</h4>
               <p class="text-xs text-slate-500 mt-0.5">PK Kokurikulum: <strong>WARNAH BINTI SIRA</strong></p>
             </div>
-            <a href="https://fikreyxcode.github.io/kejohanan-olahraga-skrg/index.html?tahun=2027" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-brand hover:bg-brand-hover text-white text-xs font-extrabold inline-flex items-center gap-2 self-start">
-              <i class="fa-solid fa-trophy"></i> Portal SportSync KOT 27
-            </a>
+            <div class="flex items-center gap-2 flex-wrap">
+              ${inlineEditButton("kokurikulum", "Sunting Kokurikulum")}
+              <a href="https://fikreyxcode.github.io/kejohanan-olahraga-skrg/index.html?tahun=2027" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-skrg-dark hover:bg-skrg-darker text-white text-xs font-extrabold inline-flex items-center gap-2">
+                <i class="fa-solid fa-trophy"></i> Portal SportSync KOT 27
+              </a>
+            </div>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -552,7 +1482,10 @@
               <h4 class="font-heading font-extrabold text-xl text-skrg-dark mt-0.5">Pengurusan Sidang Petang 2027</h4>
               <p class="text-xs text-slate-500 mt-0.5">PK Petang: <strong>EMRAN BIN HJ SELAMAT</strong></p>
             </div>
-            <span class="px-3 py-1 rounded-full bg-brand-soft text-brand text-xs font-bold self-start">${classes.length} Kelas Tahap 1</span>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-3 py-1 rounded-full bg-brand-soft text-brand text-xs font-bold">${classes.length} Kelas Tahap 1</span>
+              ${inlineEditButton("petang", "Sunting Sidang Petang")}
+            </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -581,7 +1514,7 @@
   }
 
   // =========================================================================
-  // 6. CARTA ORGANISASI 2027 (PENTADBIRAN / KURIKULUM / HEM)
+  // 8. CARTA ORGANISASI 2027
   // =========================================================================
   window.renderCartaTab = function (tab) {
     currentCartaTab = tab;
@@ -601,7 +1534,10 @@
       const topCards = [adm.head, adm.deputy, adm.secretary].filter(Boolean);
       container.innerHTML = `
         <div class="brumas-card p-6 space-y-6">
-          <h4 class="font-heading font-extrabold text-lg text-skrg-dark text-center uppercase">${escapeHtml(adm.title || "Carta Organisasi Pentadbiran 2027")}</h4>
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+            <h4 class="font-heading font-extrabold text-lg text-skrg-dark uppercase">${escapeHtml(adm.title || "Carta Organisasi Pentadbiran 2027")}</h4>
+            ${inlineEditButton("pentadbiran", "Sunting Pentadbiran")}
+          </div>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto">
             ${topCards.map((c) => `
               <div class="p-4 rounded-2xl bg-gradient-to-b from-brand-soft to-white border border-brand-border text-center flex flex-col items-center">
@@ -682,7 +1618,8 @@
     const el = document.getElementById("takwimAnnouncementsList");
     if (!el) return;
     const list = getData().announcements || [];
-    el.innerHTML = list.map((a) => `
+    const editBtn = inlineEditButton("takwim", "Sunting Takwim & Hebahan");
+    el.innerHTML = (editBtn ? `<div class="flex justify-end pb-2">${editBtn}</div>` : "") + list.map((a) => `
       <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 border-l-4 border-l-brand">
         <div class="flex items-center justify-between flex-wrap gap-2">
           <span class="px-2.5 py-0.5 rounded bg-brand-soft text-brand text-[10px] font-extrabold uppercase">${escapeHtml(a.category || "Hebahan")}</span>
@@ -695,7 +1632,7 @@
   }
 
   // =========================================================================
-  // 7. CARIAN GLOBAL, MODAL SKRG APP, LIGHTBOX & TOAST
+  // 9. CARIAN GLOBAL, LIGHTBOX & TOAST
   // =========================================================================
   window.openSearchModal = function () {
     const m = document.getElementById("searchModal");
@@ -767,48 +1704,6 @@
     `).join("");
   };
 
-  window.openAppPasswordModal = function () {
-    const m = document.getElementById("appPasswordModal");
-    if (!m) return;
-    document.getElementById("appPasswordError")?.classList.add("hidden");
-    const inp = document.getElementById("appPasswordInput");
-    if (inp) {
-      inp.value = "";
-      inp.type = "password";
-    }
-    m.classList.remove("hidden");
-    m.classList.add("flex");
-    if (inp) inp.focus();
-  };
-
-  window.closeAppPasswordModal = function () {
-    const m = document.getElementById("appPasswordModal");
-    if (!m) return;
-    m.classList.add("hidden");
-    m.classList.remove("flex");
-  };
-
-  window.toggleAppPasswordVisibility = function () {
-    const inp = document.getElementById("appPasswordInput");
-    const icon = document.getElementById("appPassEyeIcon");
-    if (!inp || !icon) return;
-    const show = inp.type === "password";
-    inp.type = show ? "text" : "password";
-    icon.className = show ? "fa-regular fa-eye-slash" : "fa-regular fa-eye";
-  };
-
-  window.handleAppPasswordSubmit = function (e) {
-    e.preventDefault();
-    const val = (document.getElementById("appPasswordInput")?.value || "").trim();
-    if (val === "Ts.FIKREY37" || val === "XBA3037" || val === "SKRG2027") {
-      closeAppPasswordModal();
-      showToast("Pengesahan berjaya! Membuka Pusat Kawalan SK Ranggu...");
-      window.open("https://momon-ux.github.io/sk-ranggu-dashboard/kawalan.html", "_blank", "noopener");
-    } else {
-      document.getElementById("appPasswordError")?.classList.remove("hidden");
-    }
-  };
-
   window.openLightbox = function (src, title) {
     const m = document.getElementById("lightboxModal");
     if (!m) return;
@@ -845,16 +1740,22 @@
     txt.textContent = msg;
     el.classList.add("show");
     if (toastTimeout) clearTimeout(toastTimeout);
-    toastTimeout = setTimeout(() => el.classList.remove("show"), 3200);
+    toastTimeout = setTimeout(() => el.classList.remove("show"), 3600);
   }
 
   // =========================================================================
-  // 8. INISIALISASI
+  // 10. INISIALISASI
   // =========================================================================
   document.addEventListener("DOMContentLoaded", () => {
+    const savedRole = sessionStorage.getItem(SESSION_ROLE_KEY);
+    if (savedRole && ACCESS_ROLES[savedRole]) {
+      activeRoleId = savedRole;
+    }
+
     updateClockAndOfficeStatus();
     setInterval(updateClockAndOfficeStatus, 1000);
     initVisitorCounter();
+    syncAccessUi();
 
     const initialHash = (window.location.hash || "#utama").replace("#", "");
     navigateTo(initialHash, true);
@@ -867,7 +1768,8 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         closeSearchModal();
-        closeAppPasswordModal();
+        closeAccessCardModal();
+        closeSuEditorModal();
         closeStaffDetailModal();
         closeLightbox();
       }

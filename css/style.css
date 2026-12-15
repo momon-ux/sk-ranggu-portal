@@ -64,6 +64,83 @@ body {
   z-index: 60;
 }
 
+/* Lencana Rasmi Cutout (Tanpa Kotak Latar Belakang & Jelas) */
+.crest-cutout {
+  background: transparent !important;
+  border: none !important;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.crest-cutout--nav {
+  height: 48px;
+  width: auto;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.7));
+}
+
+@media (min-width: 640px) {
+  .crest-cutout--nav {
+    height: 54px;
+  }
+}
+
+.crest-cutout--hero {
+  height: 112px;
+  width: auto;
+  margin: 0 auto 0.85rem;
+  filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.65));
+}
+
+@media (min-width: 640px) {
+  .crest-cutout--hero {
+    height: 136px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .crest-cutout--hero {
+    height: 156px;
+  }
+}
+
+.crest-cutout--banner {
+  height: 132px;
+  width: auto;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.5));
+}
+
+@media (min-width: 640px) {
+  .crest-cutout--banner {
+    height: 158px;
+  }
+}
+
+.crest-cutout--footer {
+  height: 76px;
+  width: auto;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.45));
+}
+
+.crest-cutout--showcase {
+  height: 240px;
+  width: auto;
+  filter: drop-shadow(0 14px 28px rgba(15, 23, 42, 0.22));
+}
+
+@media (min-width: 640px) {
+  .crest-cutout--showcase {
+    height: 290px;
+  }
+}
+
+/* Bar Status Akses SU / Mod Suntingan Aktif */
+.su-access-bar {
+  background: linear-gradient(90deg, #780A00 0%, #A60D00 50%, #2B2D42 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
 .nav-item-link {
   position: relative;
   color: rgba(255, 255, 255, 0.88);
