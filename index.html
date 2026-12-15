@@ -1065,9 +1065,13 @@
         </button>
       </div>
 
-      <!-- Bar Pilihan Paparan Unit: Profil & Aplikasi vs Instrumen SK@S & Eviden (SKPMg2) -->
-      <div class="brumas-card p-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
-        <div class="grid grid-cols-2 gap-2 flex-1">
+      <!-- Bar Pilihan Paparan Unit (3 Mod Eksekutif: Takwim 2027, SK@S & Eviden, Profil & Sistem) -->
+      <div class="brumas-card p-2 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 flex-1">
+          <button type="button" data-unitmode="takwim" onclick="setUnitSubMode('takwim')" class="unit-submode-btn px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wide flex items-center justify-center gap-2 transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+            <i class="fa-regular fa-calendar-days"></i>
+            <span>Takwim &amp; Jadual 2027</span>
+          </button>
           <button type="button" data-unitmode="skpm" onclick="setUnitSubMode('skpm')" class="unit-submode-btn px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wide flex items-center justify-center gap-2 transition cursor-pointer bg-[#0b1f3a] text-[#e8c97a] shadow border border-[#c9a84c]/40">
             <i class="fa-solid fa-clipboard-check"></i>
             <span>SK@S &amp; Eviden (SKPM)</span>
@@ -1077,15 +1081,18 @@
             <span>Profil, Carta &amp; Sistem</span>
           </button>
         </div>
-        <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#faf6ee] border border-[#c9a84c]/40 text-[#0b1f3a] text-[11px] font-bold shrink-0">
-          <i class="fa-solid fa-shield-halved text-[#9a7825]"></i> SKPM Kualiti@Sekolah • 5 Pengurusan
-        </span>
+        <a href="takwim-kurikulum-2027.html" class="hidden xl:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-brand-soft hover:bg-brand text-brand hover:text-white border border-brand-border text-[11px] font-extrabold shrink-0 transition">
+          <i class="fa-solid fa-table-list"></i> Cetak Takwim Kurikulum
+        </a>
       </div>
 
-      <!-- Panel A: Instrumen SKPM Kualiti@Sekolah & Penjejak Eviden -->
+      <!-- Panel A: Takwim & Jadual Tahunan 2027 Interaktif (Inspirasi takwim-kurikulum-2027.html) -->
+      <div id="unitTakwimContainer" class="hidden"></div>
+
+      <!-- Panel B: Instrumen SKPM Kualiti@Sekolah & Penjejak Eviden -->
       <div id="unitSkpmContainer"></div>
 
-      <!-- Panel B: Profil, Kepimpinan, Hab Aplikasi & Jawatankuasa Unit -->
+      <!-- Panel C: Profil, Kepimpinan, Hab Aplikasi & Jawatankuasa Unit -->
       <div id="unitDetailContainer" class="hidden"></div>
     </div>
 
@@ -1909,7 +1916,8 @@
   </nav>
 
   <script src="js/data.js?v=20261215_telerasmi"></script>
+  <script src="js/unit-takwim.js?v=20261215_tkw1"></script>
   <script src="js/skpm-unit.js?v=20261215_skpm2"></script>
-  <script src="js/portal.js?v=20261215_group1"></script>
+  <script src="js/portal.js?v=20261215_tkw1"></script>
 </body>
 </html>

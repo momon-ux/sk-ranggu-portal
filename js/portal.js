@@ -1415,9 +1415,11 @@
   }
 
   window.setUnitSubMode = function (mode) {
-    currentUnitSubMode = mode === "profil" ? "profil" : "skpm";
+    currentUnitSubMode = mode === "profil" ? "profil" : mode === "takwim" ? "takwim" : "skpm";
+    const takwimEl = document.getElementById("unitTakwimContainer");
     const skpmEl = document.getElementById("unitSkpmContainer");
     const detailEl = document.getElementById("unitDetailContainer");
+    if (takwimEl) takwimEl.classList.toggle("hidden", currentUnitSubMode !== "takwim");
     if (skpmEl) skpmEl.classList.toggle("hidden", currentUnitSubMode !== "skpm");
     if (detailEl) detailEl.classList.toggle("hidden", currentUnitSubMode !== "profil");
 
@@ -1428,6 +1430,10 @@
         btn.className = active
           ? "unit-submode-btn px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wide flex items-center justify-center gap-2 transition cursor-pointer bg-[#0b1f3a] text-[#e8c97a] shadow border border-[#c9a84c]/40"
           : "unit-submode-btn px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wide flex items-center justify-center gap-2 transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200";
+      } else if (m === "takwim") {
+        btn.className = active
+          ? "unit-submode-btn px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wide flex items-center justify-center gap-2 transition cursor-pointer bg-skrg-dark text-white shadow"
+          : "unit-submode-btn px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wide flex items-center justify-center gap-2 transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200";
       } else {
         btn.className = active
           ? "unit-submode-btn px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wide flex items-center justify-center gap-2 transition cursor-pointer bg-brand text-white shadow"
@@ -1435,6 +1441,9 @@
       }
     });
 
+    if (currentUnitSubMode === "takwim" && typeof window.renderUnitTakwim === "function" && takwimEl) {
+      window.renderUnitTakwim(takwimEl, currentUnitTab);
+    }
     if (currentUnitSubMode === "skpm" && typeof window.renderSkpmUnitSystem === "function" && skpmEl) {
       window.renderSkpmUnitSystem(skpmEl, currentUnitTab);
     }
@@ -1450,14 +1459,16 @@
 
   window.openUnitSection = function (unitKey, preferredMode) {
     currentUnitTab = unitKey;
-    if (preferredMode === "profil" || preferredMode === "skpm") {
+    if (preferredMode === "profil" || preferredMode === "skpm" || preferredMode === "takwim") {
       currentUnitSubMode = preferredMode;
     }
     navigateTo("unit", true);
     renderUnitDetail(unitKey);
-    const activeTarget = currentUnitSubMode === "skpm"
-      ? document.getElementById("unitSkpmContainer")
-      : document.getElementById("unitDetailContainer");
+    const activeTarget = currentUnitSubMode === "takwim"
+      ? document.getElementById("unitTakwimContainer")
+      : currentUnitSubMode === "skpm"
+        ? document.getElementById("unitSkpmContainer")
+        : document.getElementById("unitDetailContainer");
     if (activeTarget && window.innerWidth < 1024) {
       activeTarget.scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -1600,6 +1611,12 @@
             </div>
             <div class="flex items-center gap-2 flex-wrap">
               ${inlineEditButton("kurikulum", "Sunting Kurikulum")}
+              <button type="button" onclick="setUnitSubMode('takwim')" class="px-3.5 py-2 rounded-xl bg-brand hover:bg-brand-hover text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
+                <i class="fa-regular fa-calendar-days"></i> Takwim 2027 (94 Aktiviti)
+              </button>
+              <a href="takwim-kurikulum-2027.html" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-skrg-dark border border-slate-200 text-xs font-bold inline-flex items-center gap-1.5">
+                <i class="fa-solid fa-print"></i> Cetak Takwim
+              </a>
               <button type="button" onclick="openLightbox('assets/carta-organisasi-kurikulum-2026.png', 'Carta Organisasi Kurikulum SK Ranggu')" class="px-3.5 py-2 rounded-xl bg-skrg-dark hover:bg-skrg-darker text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
                 <i class="fa-solid fa-image"></i> Poster Carta
               </button>
