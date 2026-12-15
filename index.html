@@ -1036,20 +1036,38 @@
     </div>
 
     <!-- =======================================================================
-         HALAMAN 3: PORTAL UNIT (KURIKULUM, HEM, KOKURIKULUM, PETANG)
+         HALAMAN 3: PORTAL UNIT LENGKAP (PENTADBIRAN, KURIKULUM, HEM, KOKU, PETANG)
          ======================================================================= -->
     <div id="view-unit" class="view-panel hidden space-y-6">
-      <div class="space-y-4">
-        <!-- Banner 1: Kurikulum -->
-        <button type="button" onclick="openUnitSection('kurikulum')" class="unit-banner-card w-full text-left bg-gradient-to-r from-[#1D1E2C] via-[#2B2D42] to-[#A60D00] text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5 cursor-pointer">
+      <div class="space-y-3.5">
+        <!-- Banner 0: Pentadbiran -->
+        <button type="button" onclick="openUnitSection('pentadbiran')" class="unit-banner-card w-full text-left bg-gradient-to-r from-[#0F172A] via-[#2B2D42] to-[#780A00] text-white p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer">
           <div class="flex items-center gap-4">
-            <div class="w-16 h-16 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-3xl shrink-0">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-2xl sm:text-3xl shrink-0">
+              <i class="fa-solid fa-building-user"></i>
+            </div>
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-red-200">Pengurusan 1 • Pentadbiran &amp; Sumber</span>
+              <h3 class="font-display font-extrabold text-xl sm:text-3xl tracking-wide uppercase mt-0.5">UNIT PENTADBIRAN &amp; PENGURUSAN</h3>
+              <p class="text-xs sm:text-sm text-slate-200 mt-1">Portfolio Pentadbiran 2027, Profil EMIS 30 Nov 2026, Auto-Dokumen, SKPM Std 1, e-Sijil &amp; Pekeliling.</p>
+            </div>
+          </div>
+          <span class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-skrg-dark font-extrabold text-xs uppercase tracking-wider shadow shrink-0 self-start sm:self-center">
+            <span class="w-2 h-2 rounded-full bg-brand animate-pulse"></span>
+            Layari Unit <i class="fa-solid fa-arrow-right"></i>
+          </span>
+        </button>
+
+        <!-- Banner 1: Kurikulum -->
+        <button type="button" onclick="openUnitSection('kurikulum')" class="unit-banner-card w-full text-left bg-gradient-to-r from-[#1D1E2C] via-[#2B2D42] to-[#A60D00] text-white p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer">
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-2xl sm:text-3xl shrink-0">
               <i class="fa-solid fa-book-open-reader"></i>
             </div>
             <div>
-              <span class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-red-200">Bahagian 1 • Pengurusan Akademik</span>
-              <h3 class="font-display font-extrabold text-2xl sm:text-3xl tracking-wide uppercase mt-0.5">UNIT KURIKULUM SK RANGGU</h3>
-              <p class="text-xs sm:text-sm text-slate-200 mt-1">12 Panitia Mata Pelajaran, Unit Kurikulum 2027, PBD, UASA, SEGAK &amp; J-QAF.</p>
+              <span class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-red-200">Pengurusan 2 • Akademik &amp; Digital</span>
+              <h3 class="font-display font-extrabold text-xl sm:text-3xl tracking-wide uppercase mt-0.5">UNIT KURIKULUM SK RANGGU</h3>
+              <p class="text-xs sm:text-sm text-slate-200 mt-1">12 Panitia, Penyelaras, Unit Kurikulum 2027, e-RPH, Relief, DELIMa SKRG, Detektif Matematik &amp; PdPR.</p>
             </div>
           </div>
           <span class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-skrg-dark font-extrabold text-xs uppercase tracking-wider shadow shrink-0 self-start sm:self-center">
@@ -1059,15 +1077,15 @@
         </button>
 
         <!-- Banner 2: HEM -->
-        <button type="button" onclick="openUnitSection('hem')" class="unit-banner-card w-full text-left bg-gradient-to-r from-[#2B2D42] via-[#3A1922] to-[#A60D00] text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5 cursor-pointer">
+        <button type="button" onclick="openUnitSection('hem')" class="unit-banner-card w-full text-left bg-gradient-to-r from-[#2B2D42] via-[#3A1922] to-[#A60D00] text-white p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer">
           <div class="flex items-center gap-4">
-            <div class="w-16 h-16 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-3xl shrink-0">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-2xl sm:text-3xl shrink-0">
               <i class="fa-solid fa-hands-holding-child"></i>
             </div>
             <div>
-              <span class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-red-200">Bahagian 2 • Sahsiah &amp; Kebajikan</span>
-              <h3 class="font-display font-extrabold text-2xl sm:text-3xl tracking-wide uppercase mt-0.5">UNIT HAL EHWAL MURID (HEM)</h3>
-              <p class="text-xs sm:text-sm text-slate-200 mt-1">18 Portfolio HEM 2027, 26 Guru Kelas, RMT, SPBT, KWAPM, Disiplin &amp; HEM SmartTrack.</p>
+              <span class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-red-200">Pengurusan 3 • Sahsiah &amp; Kebajikan</span>
+              <h3 class="font-display font-extrabold text-xl sm:text-3xl tracking-wide uppercase mt-0.5">UNIT HAL EHWAL MURID (HEM)</h3>
+              <p class="text-xs sm:text-sm text-slate-200 mt-1">18 Portfolio HEM 2027, 26 Guru Kelas, Enrolmen EMIS 891 Murid, HEM SmartTrack, HEMSTT &amp; SmartDisiplin.</p>
             </div>
           </div>
           <span class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-skrg-dark font-extrabold text-xs uppercase tracking-wider shadow shrink-0 self-start sm:self-center">
@@ -1077,15 +1095,15 @@
         </button>
 
         <!-- Banner 3: Kokurikulum -->
-        <button type="button" onclick="openUnitSection('koko')" class="unit-banner-card w-full text-left bg-gradient-to-r from-[#780A00] via-[#A60D00] to-[#2B2D42] text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5 cursor-pointer">
+        <button type="button" onclick="openUnitSection('koko')" class="unit-banner-card w-full text-left bg-gradient-to-r from-[#780A00] via-[#A60D00] to-[#2B2D42] text-white p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer">
           <div class="flex items-center gap-4">
-            <div class="w-16 h-16 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-3xl shrink-0">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-2xl sm:text-3xl shrink-0">
               <i class="fa-solid fa-medal"></i>
             </div>
             <div>
-              <span class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-red-200">Bahagian 3 • Sukan &amp; Bakat</span>
-              <h3 class="font-display font-extrabold text-2xl sm:text-3xl tracking-wide uppercase mt-0.5">UNIT KOKURIKULUM &amp; SUKAN</h3>
-              <p class="text-xs sm:text-sm text-slate-200 mt-1">4 Rumah Sukan 2027 (Merah, Indigo, Biru, Kuning), 1M1S, Unit Beruniform &amp; SportSync KOT 27.</p>
+              <span class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-red-200">Pengurusan 4 • Sukan &amp; Bakat</span>
+              <h3 class="font-display font-extrabold text-xl sm:text-3xl tracking-wide uppercase mt-0.5">UNIT KOKURIKULUM &amp; SUKAN</h3>
+              <p class="text-xs sm:text-sm text-slate-200 mt-1">4 Rumah Sukan 2027, Badan Beruniform, Kelab, 1M1S, e-Direct KOKUM, Sports Center &amp; SportSync KOT 27.</p>
             </div>
           </div>
           <span class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-skrg-dark font-extrabold text-xs uppercase tracking-wider shadow shrink-0 self-start sm:self-center">
@@ -1095,15 +1113,15 @@
         </button>
 
         <!-- Banner 4: Sidang Petang -->
-        <button type="button" onclick="openUnitSection('petang')" class="unit-banner-card w-full text-left bg-gradient-to-r from-[#1D1E2C] via-[#2B2D42] to-[#561316] text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5 cursor-pointer">
+        <button type="button" onclick="openUnitSection('petang')" class="unit-banner-card w-full text-left bg-gradient-to-r from-[#1D1E2C] via-[#2B2D42] to-[#561316] text-white p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer">
           <div class="flex items-center gap-4">
-            <div class="w-16 h-16 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-3xl shrink-0">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-2xl sm:text-3xl shrink-0">
               <i class="fa-solid fa-sun"></i>
             </div>
             <div>
-              <span class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-red-200">Bahagian 4 • Tahap 1</span>
-              <h3 class="font-display font-extrabold text-2xl sm:text-3xl tracking-wide uppercase mt-0.5">UNIT SIDANG PETANG</h3>
-              <p class="text-xs sm:text-sm text-slate-200 mt-1">Pengurusan murid Tahap 1 (Tahun 1, Tahun 2 &amp; Tahun 3) serta penyelaras aliran sesi 2027.</p>
+              <span class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-red-200">Pengurusan 5 • Tahap 1 (Thn 1–3)</span>
+              <h3 class="font-display font-extrabold text-xl sm:text-3xl tracking-wide uppercase mt-0.5">UNIT SIDANG PETANG</h3>
+              <p class="text-xs sm:text-sm text-slate-200 mt-1">Penyelaras Tahap 1, 14 Guru Kelas Tahun 1–3 (2027), Waktu Operasi Petang &amp; SOP Keselamatan Murid.</p>
             </div>
           </div>
           <span class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-skrg-dark font-extrabold text-xs uppercase tracking-wider shadow shrink-0 self-start sm:self-center">
@@ -1113,8 +1131,17 @@
         </button>
       </div>
 
+      <!-- Bar Tab Pantas 5 Unit Pengurusan -->
+      <div class="brumas-card p-2.5 flex items-center gap-2 overflow-x-auto">
+        <button type="button" data-unittab="pentadbiran" onclick="openUnitSection('pentadbiran')" class="unit-quick-tab px-3.5 py-2 rounded-xl text-xs font-extrabold uppercase whitespace-nowrap transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200"><i class="fa-solid fa-building-user mr-1"></i> Pentadbiran</button>
+        <button type="button" data-unittab="kurikulum" onclick="openUnitSection('kurikulum')" class="unit-quick-tab px-3.5 py-2 rounded-xl text-xs font-extrabold uppercase whitespace-nowrap transition cursor-pointer bg-brand text-white"><i class="fa-solid fa-book-open mr-1"></i> Kurikulum</button>
+        <button type="button" data-unittab="hem" onclick="openUnitSection('hem')" class="unit-quick-tab px-3.5 py-2 rounded-xl text-xs font-extrabold uppercase whitespace-nowrap transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200"><i class="fa-solid fa-hands-holding-child mr-1"></i> HEM</button>
+        <button type="button" data-unittab="koko" onclick="openUnitSection('koko')" class="unit-quick-tab px-3.5 py-2 rounded-xl text-xs font-extrabold uppercase whitespace-nowrap transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200"><i class="fa-solid fa-medal mr-1"></i> Kokurikulum</button>
+        <button type="button" data-unittab="petang" onclick="openUnitSection('petang')" class="unit-quick-tab px-3.5 py-2 rounded-xl text-xs font-extrabold uppercase whitespace-nowrap transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200"><i class="fa-solid fa-sun mr-1"></i> Sidang Petang</button>
+      </div>
+
       <!-- Panel Butiran Unit Aktif -->
-      <div id="unitDetailContainer" class="pt-2"></div>
+      <div id="unitDetailContainer" class="pt-1"></div>
     </div>
 
     <!-- =======================================================================
@@ -1318,6 +1345,9 @@
             <button type="button" onclick="navigateTo('carta')" class="mt-3 text-xs font-extrabold text-brand hover:underline text-left">
               Lihat Carta Pentadbiran <i class="fa-solid fa-arrow-right ml-1"></i>
             </button>
+            <a href="https://momon-ux.github.io/sk-ranggu-skpm-standard1/" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand text-white text-[11px] font-bold hover:bg-brand-hover transition self-start">
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> Buka Portal SKPM Std 1
+            </a>
           </div>
         </div>
       </div>
@@ -1363,9 +1393,17 @@
               <p class="text-xs text-slate-500">Koleksi sorotan dokumentasi, infografik dan saluran galeri rasmi sekolah</p>
             </div>
           </div>
-          <a href="https://web.telegram.org/k/#-317568302" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-brand hover:bg-brand-hover text-white text-xs font-bold inline-flex items-center gap-2 self-start">
-            <i class="fa-brands fa-telegram"></i> Arkib Telegram SKRG
-          </a>
+          <div class="flex flex-wrap items-center gap-2 self-start">
+            <a href="https://momon-ux.github.io/mak-2026-tayangan/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-skrg-dark hover:bg-skrg-darker text-white text-xs font-bold inline-flex items-center gap-1.5">
+              <i class="fa-solid fa-tv"></i> Tayangan MAK 2026
+            </a>
+            <a href="https://momon-ux.github.io/mak-2026-status-foto/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-skrg-dark text-xs font-bold inline-flex items-center gap-1.5 border border-slate-200">
+              <i class="fa-solid fa-camera-retro"></i> Status Foto MAK 2026
+            </a>
+            <a href="https://web.telegram.org/k/#-317568302" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-brand hover:bg-brand-hover text-white text-xs font-bold inline-flex items-center gap-1.5">
+              <i class="fa-brands fa-telegram"></i> Arkib Telegram SKRG
+            </a>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -1781,6 +1819,6 @@
   </div>
 
   <script src="js/data.js?v=20261215_telerasmi"></script>
-  <script src="js/portal.js?v=20261215_resp"></script>
+  <script src="js/portal.js?v=20261215_unit_full"></script>
 </body>
 </html>

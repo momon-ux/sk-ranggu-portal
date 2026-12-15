@@ -1309,8 +1309,86 @@
   };
 
   // =========================================================================
-  // 7. PORTAL UNIT (KURIKULUM, HEM, KOKURIKULUM, SIDANG PETANG)
+  // 7. PORTAL UNIT LENGKAP (PENTADBIRAN, KURIKULUM, HEM, KOKURIKULUM, PETANG)
   // =========================================================================
+  const UNIT_OFFICIAL_APPS = {
+    pentadbiran: [
+      { title: "Papan Induk Utama SKRG", sub: "Dashboard Pengurusan Bersepadu", url: "https://momon-ux.github.io/sk-ranggu-dashboard/", icon: "fa-gauge-high" },
+      { title: "Auto-Dokumen SK Ranggu", sub: "Penjanaan Surat & Kertas Kerja", url: "https://momon-ux.github.io/sk-ranggu-auto-dokumen/", icon: "fa-file-signature" },
+      { title: "SKPM Standard 1", sub: "Penilaian Kepimpinan PGB", url: "https://momon-ux.github.io/sk-ranggu-skpm-standard1/", icon: "fa-award" },
+      { title: "Sistem Guru Ganti (Relief)", sub: "Agihan Guru Ganti Harian", url: "https://momon-ux.github.io/sk-ranggu-relief/", icon: "fa-arrows-rotate" },
+      { title: "Sistem e-Sijil & QR", sub: "Jana Sijil Digital & Kod QR", url: "https://momon-ux.github.io/e-sijil-sekolah/", icon: "fa-qrcode" }
+    ],
+    kurikulum: [
+      { title: "Sistem e-RPH SK Ranggu", sub: "Rancangan Pengajaran Harian", url: "https://momon-ux.github.io/sk-ranggu-erph/", icon: "fa-book-open" },
+      { title: "Portal DELIMa SK Ranggu", sub: "Hab Pembelajaran Digital", url: "https://momon-ux.github.io/delima-sk-ranggu/", icon: "fa-graduation-cap" },
+      { title: "Sistem Guru Ganti (Relief)", sub: "Penyelarasan Jadual Ganti", url: "https://momon-ux.github.io/sk-ranggu-relief/", icon: "fa-arrows-rotate" },
+      { title: "Detektif Matematik Thn 6", sub: "Inovasi PdPc Matematik", url: "https://momon-ux.github.io/detektif-matematik-tahun6/", icon: "fa-calculator" },
+      { title: "Math Quest PdPR", sub: "Latihan Interaktif Murid", url: "https://momon-ux.github.io/math-quest-pdpr/", icon: "fa-gamepad" },
+      { title: "Sistem e-Sijil & QR", sub: "Sijil Program Akademik", url: "https://momon-ux.github.io/e-sijil-sekolah/", icon: "fa-qrcode" }
+    ],
+    hem: [
+      { title: "HEM SmartTrack (e-JKM)", sub: "Kehadiran, Keberadaan & RMT", url: "https://fikreyxcode.github.io/sistemkehadiranskrg/", icon: "fa-shield-halved" },
+      { title: "Portal HEMSTT SKRG", sub: "Pangkalan Data HEM Digital", url: "https://momon-ux.github.io/HEMSTT/", icon: "fa-clipboard-user" },
+      { title: "HEM SmartDisiplin", sub: "Rekod Sahsiah & Guru Bertugas", url: "https://fikreyxcode.github.io/sistemkehadiranskrg/#guru-bertugas", icon: "fa-scale-balanced" },
+      { title: "APDM / MOEIS KPM", sub: "Sistem Kehadiran Rasmi KPM", url: "https://moeis.moe.gov.my", icon: "fa-database" },
+      { title: "Sistem e-Sijil & QR", sub: "Sijil Pengawas & HEM", url: "https://momon-ux.github.io/e-sijil-sekolah/", icon: "fa-qrcode" }
+    ],
+    koko: [
+      { title: "SportSync KOT 27", sub: "Papan Markah Kejohanan Olahraga", url: "https://fikreyxcode.github.io/kejohanan-olahraga-skrg/index.html?tahun=2027", icon: "fa-trophy" },
+      { title: "SK Ranggu Sports Center", sub: "Hab Sukan & Olahraga Rasmi", url: "https://momon-ux.github.io/sk-ranggu-sports-center/", icon: "fa-person-running" },
+      { title: "e-Direct Kokurikulum", sub: "Pengurusan KOKUM & PAJSK", url: "https://momon-ux.github.io/e-direct-kokum/", icon: "fa-medal" },
+      { title: "TikTok Athletics Club", sub: "@rangguathleticsclub", url: "https://www.tiktok.com/@rangguathleticsclub", icon: "fa-video" },
+      { title: "Sistem e-Sijil & QR", sub: "Sijil Sukan & Kokurikulum", url: "https://momon-ux.github.io/e-sijil-sekolah/", icon: "fa-qrcode" }
+    ],
+    petang: [
+      { title: "HEM SmartTrack Petang", sub: "Kehadiran Murid Tahap 1", url: "https://fikreyxcode.github.io/sistemkehadiranskrg/", icon: "fa-shield-halved" },
+      { title: "Sistem e-RPH SK Ranggu", sub: "e-RPH Guru Tahap 1", url: "https://momon-ux.github.io/sk-ranggu-erph/", icon: "fa-book-open" },
+      { title: "Sistem Guru Ganti (Relief)", sub: "Relief Sesi Petang", url: "https://momon-ux.github.io/sk-ranggu-relief/", icon: "fa-arrows-rotate" },
+      { title: "Portal DELIMa SK Ranggu", sub: "Bahan PdPc Tahap 1", url: "https://momon-ux.github.io/delima-sk-ranggu/", icon: "fa-graduation-cap" },
+      { title: "Sistem e-Sijil & QR", sub: "Sijil Program Tahap 1", url: "https://momon-ux.github.io/e-sijil-sekolah/", icon: "fa-qrcode" }
+    ]
+  };
+
+  function renderUnitAppGrid(apps) {
+    return `
+      <div>
+        <h5 class="font-heading font-extrabold text-sm text-skrg-dark uppercase mb-3 flex items-center gap-2">
+          <span class="w-1.5 h-5 rounded-full bg-brand"></span> Hab Aplikasi &amp; Pautan Sistem Rasmi Unit
+        </h5>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          ${apps.map((app) => `
+            <a href="${escapeHtml(app.url)}" target="_blank" rel="noopener noreferrer" class="kpm-link-card">
+              <span class="kpm-link-icon"><i class="fa-solid ${app.icon}"></i></span>
+              <div class="min-w-0 flex-1">
+                <div class="font-heading font-extrabold text-xs sm:text-sm text-skrg-dark truncate">${escapeHtml(app.title)}</div>
+                <div class="text-[11px] text-slate-500 truncate">${escapeHtml(app.sub)}</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-slate-400 shrink-0"></i>
+            </a>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderUnitLeaders(leaders) {
+    const colCls = leaders.length >= 4 ? "lg:grid-cols-4" : leaders.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-2";
+    return `
+      <div class="grid grid-cols-1 sm:grid-cols-2 ${colCls} gap-3">
+        ${leaders.map((l) => `
+          <div class="p-3.5 rounded-xl bg-gradient-to-br from-brand-soft/70 to-white border border-brand-border flex items-center gap-3">
+            ${photoTag(l.photo || window.getStaffPhoto(l.name), l.name, "w-14 h-14 rounded-xl object-cover object-top bg-white border-2 border-brand/30 shrink-0 shadow-xs")}
+            <div class="min-w-0">
+              <span class="text-[10px] font-extrabold text-brand uppercase block truncate">${escapeHtml(l.role)}</span>
+              <div class="font-heading font-extrabold text-xs text-skrg-dark leading-snug mt-0.5 uppercase">${escapeHtml(l.name)}</div>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+
   window.openUnitSection = function (unitKey) {
     currentUnitTab = unitKey;
     navigateTo("unit", true);
@@ -1319,27 +1397,167 @@
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
+  function syncUnitQuickTabs(unitKey) {
+    document.querySelectorAll(".unit-quick-tab").forEach((btn) => {
+      const active = btn.getAttribute("data-unittab") === unitKey;
+      btn.className = active
+        ? "unit-quick-tab px-3.5 py-2 rounded-xl text-xs font-extrabold uppercase whitespace-nowrap transition cursor-pointer bg-brand text-white shadow"
+        : "unit-quick-tab px-3.5 py-2 rounded-xl text-xs font-extrabold uppercase whitespace-nowrap transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200";
+    });
+  }
+
   function renderUnitDetail(unitKey) {
     const container = document.getElementById("unitDetailContainer");
     if (!container) return;
+    syncUnitQuickTabs(unitKey);
     const data = getData();
 
-    if (unitKey === "kurikulum") {
-      const curr = data.curriculumHierarchy2026 || {};
-      const panitia = curr.panitia || [];
-      const units = curr.unitKurikulum || [];
+    if (unitKey === "pentadbiran") {
+      const adm = data.adminHierarchy2026 || {};
+      const docs = data.documents || [];
+      const leaders = [adm.leader || adm.head, adm.deputy, adm.secretary].filter(Boolean).map((c) => ({
+        role: c.badge || c.role,
+        name: c.name,
+        photo: c.photo
+      }));
       container.innerHTML = `
-        <div class="brumas-card p-6 space-y-6 border-t-4 border-t-brand">
+        <div class="brumas-card p-5 sm:p-6 space-y-6 border-t-4 border-t-brand">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
             <div>
-              <span class="text-[10px] font-extrabold uppercase tracking-widest text-brand">Bahagian 1 • Akademik 2027</span>
-              <h4 class="font-heading font-extrabold text-xl text-skrg-dark mt-0.5">${escapeHtml(curr.title || "Pengurusan Kurikulum 2027")}</h4>
+              <span class="text-[10px] font-extrabold uppercase tracking-widest text-brand">Pengurusan 1 • Pentadbiran 2027</span>
+              <h4 class="font-heading font-extrabold text-lg sm:text-xl text-skrg-dark mt-0.5">${escapeHtml(adm.title || "Pengurusan Pentadbiran SK Ranggu 2027")}</h4>
+              <p class="text-xs text-slate-500 mt-0.5">Kod Sekolah: <strong>XBA3037</strong> • No. Pendaftaran: <strong>JPS/PSS/REN/0553</strong> • Gred B (Sekolah Transformasi)</p>
             </div>
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="px-3 py-1 rounded-full bg-brand-soft text-brand text-xs font-bold">PK 1: RAHMATIAH BINTI MOHD JUDA</span>
-              ${inlineEditButton("kurikulum", "Sunting Kurikulum")}
+              ${inlineEditButton("pentadbiran", "Sunting Pentadbiran")}
+              <button type="button" onclick="openLightbox('assets/carta-organisasi-2026.png', 'Carta Organisasi Pentadbiran SK Ranggu')" class="px-3.5 py-2 rounded-xl bg-skrg-dark hover:bg-skrg-darker text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
+                <i class="fa-solid fa-image"></i> Poster Carta
+              </button>
             </div>
           </div>
+
+          ${renderUnitLeaders(leaders)}
+          ${renderUnitAppGrid(UNIT_OFFICIAL_APPS.pentadbiran)}
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="space-y-2.5">
+              <h5 class="font-heading font-extrabold text-sm text-skrg-dark uppercase flex items-center gap-2">
+                <span class="w-1.5 h-5 rounded-full bg-brand"></span> Pentadbiran, Kewangan &amp; Perkhidmatan
+              </h5>
+              ${(adm.leftWing || []).map((w) => `
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
+                  ${photoTag(w.photo, w.officer, "w-12 h-12 rounded-xl object-cover object-top bg-white border border-slate-200 shrink-0")}
+                  <div class="min-w-0 flex-1">
+                    <div class="text-[10px] font-extrabold text-brand uppercase">${escapeHtml(w.portfolio)}</div>
+                    <div class="font-heading font-bold text-xs text-skrg-dark mt-0.5">${escapeHtml(w.officer)}</div>
+                    ${(w.extraOfficers || []).length ? `
+                      <div class="mt-2 pt-2 border-t border-slate-200/80 space-y-1.5">
+                        ${w.extraOfficers.map((eo) => `
+                          <div class="flex items-center gap-2">
+                            ${photoTag(eo.photo, eo.name, "w-7 h-7 rounded-lg object-cover object-top bg-white border border-slate-200 shrink-0")}
+                            <span class="text-[11px] font-semibold text-slate-700">${escapeHtml(eo.name)}</span>
+                          </div>
+                        `).join("")}
+                      </div>
+                    ` : ""}
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+
+            <div class="space-y-2.5">
+              <h5 class="font-heading font-extrabold text-sm text-skrg-dark uppercase flex items-center gap-2">
+                <span class="w-1.5 h-5 rounded-full bg-brand"></span> Digital, ICT, Data &amp; Pembangunan
+              </h5>
+              ${(adm.rightWing || []).map((w) => `
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
+                  ${photoTag(w.photo, w.officer, "w-12 h-12 rounded-xl object-cover object-top bg-white border border-slate-200 shrink-0")}
+                  <div class="min-w-0 flex-1">
+                    <div class="text-[10px] font-extrabold text-brand uppercase">${escapeHtml(w.portfolio)}</div>
+                    <div class="font-heading font-bold text-xs text-skrg-dark mt-0.5">${escapeHtml(w.officer)}</div>
+                    ${(w.extraOfficers || []).length ? `
+                      <div class="mt-2 pt-2 border-t border-slate-200/80 space-y-1.5">
+                        ${w.extraOfficers.map((eo) => `
+                          <div class="flex items-center gap-2">
+                            ${photoTag(eo.photo, eo.name, "w-7 h-7 rounded-lg object-cover object-top bg-white border border-slate-200 shrink-0")}
+                            <span class="text-[11px] font-semibold text-slate-700">${escapeHtml(eo.name)}</span>
+                          </div>
+                        `).join("")}
+                      </div>
+                    ` : ""}
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          ${docs.length ? `
+            <div>
+              <h5 class="font-heading font-extrabold text-sm text-skrg-dark uppercase mb-3 flex items-center gap-2">
+                <span class="w-1.5 h-5 rounded-full bg-brand"></span> Pekeliling &amp; Dokumen Rujukan Rasmi (${docs.length})
+              </h5>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                ${docs.map((d) => `
+                  <a href="${escapeHtml(d.fileUrl || "#")}" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-white border border-slate-200 hover:border-brand flex items-start justify-between gap-3 transition">
+                    <div class="min-w-0">
+                      <span class="px-2 py-0.5 rounded bg-brand-soft text-brand text-[9px] font-extrabold uppercase">${escapeHtml(d.category || "Dokumen")}</span>
+                      <div class="font-heading font-bold text-xs text-skrg-dark mt-1">${escapeHtml(d.title)}</div>
+                      <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(d.uploader || "")} • ${escapeHtml(d.date || "")}</div>
+                    </div>
+                    <i class="fa-solid fa-file-pdf text-brand text-base shrink-0 mt-1"></i>
+                  </a>
+                `).join("")}
+              </div>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    } else if (unitKey === "kurikulum") {
+      const curr = data.curriculumHierarchy2026 || {};
+      const panitia = curr.panitia || [];
+      const penyelaras = curr.penyelaras || [];
+      const units = curr.unitKurikulum || [];
+      const leaders = [curr.leader, curr.deputyAdmin, curr.deputyPetang, curr.secretary].filter(Boolean).map((c) => ({
+        role: c.badge || c.role,
+        name: c.name,
+        photo: c.photo
+      }));
+      container.innerHTML = `
+        <div class="brumas-card p-5 sm:p-6 space-y-6 border-t-4 border-t-brand">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-widest text-brand">Pengurusan 2 • Akademik 2027</span>
+              <h4 class="font-heading font-extrabold text-lg sm:text-xl text-skrg-dark mt-0.5">${escapeHtml(curr.title || "Pengurusan Kurikulum 2027")}</h4>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              ${inlineEditButton("kurikulum", "Sunting Kurikulum")}
+              <button type="button" onclick="openLightbox('assets/carta-organisasi-kurikulum-2026.png', 'Carta Organisasi Kurikulum SK Ranggu')" class="px-3.5 py-2 rounded-xl bg-skrg-dark hover:bg-skrg-darker text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
+                <i class="fa-solid fa-image"></i> Poster Carta
+              </button>
+            </div>
+          </div>
+
+          ${renderUnitLeaders(leaders)}
+          ${renderUnitAppGrid(UNIT_OFFICIAL_APPS.kurikulum)}
+
+          ${penyelaras.length ? `
+            <div>
+              <h5 class="font-heading font-extrabold text-sm text-skrg-dark uppercase mb-3 flex items-center gap-2">
+                <span class="w-1.5 h-5 rounded-full bg-brand"></span> Penyelaras Tahap &amp; Jadual Waktu (${penyelaras.length})
+              </h5>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                ${penyelaras.map((p) => `
+                  <div class="p-3.5 rounded-xl bg-brand-soft/50 border border-brand-border flex items-center gap-3">
+                    ${photoTag(p.photo || window.getStaffPhoto(p.officer), p.officer, "w-12 h-12 rounded-xl object-cover object-top bg-white border border-brand-border shrink-0")}
+                    <div class="min-w-0">
+                      <div class="text-[10px] font-extrabold text-brand uppercase truncate">${escapeHtml(p.portfolio)}</div>
+                      <div class="font-heading font-bold text-xs text-skrg-dark truncate mt-0.5">${escapeHtml(p.officer)}</div>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          ` : ""}
 
           <div>
             <h5 class="font-heading font-extrabold text-sm text-skrg-dark uppercase mb-3 flex items-center gap-2">
@@ -1360,7 +1578,7 @@
 
           <div>
             <h5 class="font-heading font-extrabold text-sm text-skrg-dark uppercase mb-3 flex items-center gap-2">
-              <span class="w-1.5 h-5 rounded-full bg-brand"></span> Unit-Unit Kurikulum 2027
+              <span class="w-1.5 h-5 rounded-full bg-brand"></span> Unit-Unit Kurikulum 2027 (${units.length})
             </h5>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               ${units.map((u) => `
@@ -1374,27 +1592,54 @@
               `).join("")}
             </div>
           </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="text-[10px] font-extrabold text-brand uppercase tracking-wider">Takwim Aktiviti Unit DELIMa 2027 (Roni bin Bacho)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+              <div class="p-3 rounded-lg bg-white border border-slate-200"><strong class="text-brand block">Februari 2027</strong>Bengkel Asas Log Masuk &amp; Penggunaan DELIMa</div>
+              <div class="p-3 rounded-lg bg-white border border-slate-200"><strong class="text-brand block">Februari 2027</strong>Pertandingan Kad Raya Digital</div>
+              <div class="p-3 rounded-lg bg-white border border-slate-200"><strong class="text-brand block">Ogos 2027</strong>Pertandingan Poster Digital Kemerdekaan Malaysia</div>
+            </div>
+          </div>
         </div>
       `;
     } else if (unitKey === "hem") {
       const hem = data.hemHierarchy2026 || {};
       const units = hem.units || [];
+      const kpis = hem.kpi || [];
       const classes = (data.studentDemographics && data.studentDemographics.classList) || [];
+      const leaders = [
+        { role: "Penasihat (Guru Besar)", name: "YUNUS BIN PATARAI", photo: hem.leaderPhoto },
+        { role: "Pengerusi (PK HEM)", name: "KOMALA BINTI JOSEPH", photo: hem.pengerusiPhoto },
+        { role: "Setiausaha HEM 2027", name: hem.setiausaha || "NORLINA BINTI BAGWAS", photo: hem.setiausahaPhoto }
+      ];
       container.innerHTML = `
-        <div class="brumas-card p-6 space-y-6 border-t-4 border-t-brand">
+        <div class="brumas-card p-5 sm:p-6 space-y-6 border-t-4 border-t-brand">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
             <div>
-              <span class="text-[10px] font-extrabold uppercase tracking-widest text-brand">Bahagian 2 • HEM 2027</span>
-              <h4 class="font-heading font-extrabold text-xl text-skrg-dark mt-0.5">${escapeHtml(hem.title || "Jawatankuasa Pengurusan HEM 2027")}</h4>
-              <p class="text-xs text-slate-500 mt-0.5">Setiausaha HEM: <strong>${escapeHtml(hem.setiausaha || "NORLINA BINTI BAGWAS")}</strong></p>
+              <span class="text-[10px] font-extrabold uppercase tracking-widest text-brand">Pengurusan 3 • HEM 2027</span>
+              <h4 class="font-heading font-extrabold text-lg sm:text-xl text-skrg-dark mt-0.5">${escapeHtml(hem.title || "Jawatankuasa Pengurusan HEM 2027")}</h4>
+              <p class="text-xs text-slate-500 mt-0.5">“${escapeHtml(hem.motto || "Sahsiah Terpuji, Murid Berkualiti, Sekolah Harmoni")}”</p>
             </div>
             <div class="flex items-center gap-2 flex-wrap">
               ${inlineEditButton("hem", "Sunting HEM & Kelas")}
-              <a href="https://fikreyxcode.github.io/sistemkehadiranskrg/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-skrg-dark hover:bg-skrg-darker text-white text-xs font-extrabold inline-flex items-center gap-2">
-                <i class="fa-solid fa-shield-halved"></i> Buka HEM SmartTrack
-              </a>
             </div>
           </div>
+
+          ${renderUnitLeaders(leaders)}
+
+          ${kpis.length ? `
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              ${kpis.map((k) => `
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                  <div class="text-[10px] font-bold uppercase text-slate-500">${escapeHtml(k.label)}</div>
+                  <div class="font-clock font-extrabold text-lg text-brand mt-1">${escapeHtml(k.value)}</div>
+                </div>
+              `).join("")}
+            </div>
+          ` : ""}
+
+          ${renderUnitAppGrid(UNIT_OFFICIAL_APPS.hem)}
 
           <div>
             <h5 class="font-heading font-extrabold text-sm text-skrg-dark uppercase mb-3 flex items-center gap-2">
@@ -1433,81 +1678,228 @@
         </div>
       `;
     } else if (unitKey === "koko") {
+      const koko = data.kokoHierarchy2026 || {};
       const houses = (data.sportsyncKOT26 && data.sportsyncKOT26.houses) || [];
+      const uniforms = koko.uniformUnits || [];
+      const clubs = koko.clubUnits || [];
+      const sports = koko.sportsUnits || [];
+      const ach = koko.achievements || [];
+      const leaders = [
+        { role: "Penasihat (Guru Besar)", name: "YUNUS BIN PATARAI", photo: koko.leaderPhoto },
+        { role: "Pengerusi (PK Kokurikulum)", name: "WARNAH BINTI SIRA", photo: koko.pengerusiPhoto },
+        { role: "Setiausaha Kokurikulum", name: "EVALORENNA BINTI LAMINSIN", photo: window.getStaffPhoto("EVALORENNA BINTI LAMINSIN") },
+        { role: "Setiausaha Sukan", name: "ROSIDIAN BIN IDRIS", photo: koko.setiausahaPhoto }
+      ];
       container.innerHTML = `
-        <div class="brumas-card p-6 space-y-6 border-t-4 border-t-brand">
+        <div class="brumas-card p-5 sm:p-6 space-y-6 border-t-4 border-t-brand">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
             <div>
-              <span class="text-[10px] font-extrabold uppercase tracking-widest text-brand">Bahagian 3 • Kokurikulum 2027</span>
-              <h4 class="font-heading font-extrabold text-xl text-skrg-dark mt-0.5">4 Rumah Sukan &amp; SportSync KOT 27</h4>
-              <p class="text-xs text-slate-500 mt-0.5">PK Kokurikulum: <strong>WARNAH BINTI SIRA</strong></p>
+              <span class="text-[10px] font-extrabold uppercase tracking-widest text-brand">Pengurusan 4 • Kokurikulum 2027</span>
+              <h4 class="font-heading font-extrabold text-lg sm:text-xl text-skrg-dark mt-0.5">${escapeHtml(koko.title || "Unit Kokurikulum & Sukan SK Ranggu 2027")}</h4>
+              <p class="text-xs text-slate-500 mt-0.5">“${escapeHtml(koko.motto || "Kecergasan Fizikal, Ketahanan Mental, Kecemerlangan Modal Insan")}”</p>
             </div>
             <div class="flex items-center gap-2 flex-wrap">
               ${inlineEditButton("kokurikulum", "Sunting Kokurikulum")}
-              <a href="https://fikreyxcode.github.io/kejohanan-olahraga-skrg/index.html?tahun=2027" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-skrg-dark hover:bg-skrg-darker text-white text-xs font-extrabold inline-flex items-center gap-2">
-                <i class="fa-solid fa-trophy"></i> Portal SportSync KOT 27
-              </a>
+              <button type="button" onclick="openLightbox('assets/poster-rumah-sukan-guru-2027.jpg', 'Poster Rasmi Rumah Sukan Guru SK Ranggu 2027')" class="px-3.5 py-2 rounded-xl bg-skrg-dark hover:bg-skrg-darker text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
+                <i class="fa-solid fa-image"></i> Poster Rumah Sukan 2027
+              </button>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            ${houses.map((h) => `
-              <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50 space-y-3">
-                <div class="flex items-center justify-between">
-                  <div class="flex items-center gap-2.5">
-                    <span class="w-4 h-4 rounded-full shadow-sm" style="background:${escapeHtml(h.color || "#A60D00")}"></span>
-                    <h5 class="font-heading font-extrabold text-base text-skrg-dark">${escapeHtml(h.name)}</h5>
+          ${renderUnitLeaders(leaders)}
+          ${renderUnitAppGrid(UNIT_OFFICIAL_APPS.koko)}
+
+          <div>
+            <h5 class="font-heading font-extrabold text-sm text-skrg-dark uppercase mb-3 flex items-center gap-2">
+              <span class="w-1.5 h-5 rounded-full bg-brand"></span> 4 Rumah Sukan Guru Sesi 2027
+            </h5>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${houses.map((h) => `
+                <div class="p-4 sm:p-5 rounded-2xl border border-slate-200 bg-slate-50 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                      <span class="w-4 h-4 rounded-full shadow-sm" style="background:${escapeHtml(h.color || "#A60D00")}"></span>
+                      <h5 class="font-heading font-extrabold text-base text-skrg-dark">${escapeHtml(h.name)}</h5>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-[11px] font-bold text-slate-600">${(h.teachers || []).length} Guru</span>
                   </div>
-                  <span class="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-[11px] font-bold text-slate-600">${(h.teachers || []).length} Guru</span>
+                  <p class="text-xs italic text-slate-500">“${escapeHtml(h.motto || "")}”</p>
+                  <div class="flex flex-wrap gap-1.5 pt-1">
+                    ${(h.teachers || []).map((t) => `<span class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-[10px] font-semibold text-slate-700">${escapeHtml(t)}</span>`).join("")}
+                  </div>
                 </div>
-                <p class="text-xs italic text-slate-500">“${escapeHtml(h.motto || "")}”</p>
-                <div class="flex flex-wrap gap-1.5 pt-1">
-                  ${(h.teachers || []).map((t) => `<span class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-[10px] font-semibold text-slate-700">${escapeHtml(t)}</span>`).join("")}
-                </div>
-              </div>
-            `).join("")}
+              `).join("")}
+            </div>
           </div>
+
+          ${uniforms.length ? `
+            <div>
+              <h5 class="font-heading font-extrabold text-sm text-skrg-dark uppercase mb-3 flex items-center gap-2">
+                <span class="w-1.5 h-5 rounded-full bg-brand"></span> Pasukan Badan Beruniform (${uniforms.length})
+              </h5>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                ${uniforms.map((u) => `
+                  <div class="p-3.5 rounded-xl bg-white border border-slate-200 flex items-center gap-3">
+                    ${photoTag(u.photo || window.getStaffPhoto(u.head), u.head, "w-12 h-12 rounded-xl object-cover object-top bg-slate-50 border border-slate-200 shrink-0")}
+                    <div class="min-w-0">
+                      <div class="text-[10px] font-extrabold text-brand uppercase truncate">${escapeHtml(u.name)}</div>
+                      <div class="font-heading font-bold text-xs text-skrg-dark truncate mt-0.5">${escapeHtml(u.head)}</div>
+                      <div class="text-[10px] text-slate-500 truncate">${escapeHtml(u.members || "")}</div>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          ` : ""}
+
+          ${clubs.length ? `
+            <div>
+              <h5 class="font-heading font-extrabold text-sm text-skrg-dark uppercase mb-3 flex items-center gap-2">
+                <span class="w-1.5 h-5 rounded-full bg-brand"></span> Kelab &amp; Persatuan (${clubs.length})
+              </h5>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                ${clubs.map((c) => `
+                  <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-3">
+                    ${photoTag(c.photo || window.getStaffPhoto(c.head), c.head, "w-12 h-12 rounded-xl object-cover object-top bg-white border border-slate-200 shrink-0")}
+                    <div class="min-w-0">
+                      <div class="text-[10px] font-extrabold text-brand uppercase truncate">${escapeHtml(c.name)}</div>
+                      <div class="font-heading font-bold text-xs text-skrg-dark truncate mt-0.5">${escapeHtml(c.head)}</div>
+                      <div class="text-[10px] text-slate-500 truncate">${escapeHtml(c.field || "")}</div>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          ` : ""}
+
+          ${sports.length ? `
+            <div>
+              <h5 class="font-heading font-extrabold text-sm text-skrg-dark uppercase mb-3 flex items-center gap-2">
+                <span class="w-1.5 h-5 rounded-full bg-brand"></span> Sukan &amp; Permainan 1M1S (${sports.length})
+              </h5>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                ${sports.map((s) => `
+                  <div class="p-3.5 rounded-xl bg-white border border-slate-200 flex items-center gap-3">
+                    ${photoTag(s.photo || window.getStaffPhoto(s.head), s.head, "w-12 h-12 rounded-xl object-cover object-top bg-slate-50 border border-slate-200 shrink-0")}
+                    <div class="min-w-0">
+                      <div class="text-[10px] font-extrabold text-brand uppercase truncate">${escapeHtml(s.name)}</div>
+                      <div class="font-heading font-bold text-xs text-skrg-dark truncate mt-0.5">${escapeHtml(s.head)}</div>
+                      <div class="text-[10px] text-slate-500 truncate">${escapeHtml(s.field || "1M1S")}</div>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          ` : ""}
+
+          ${ach.length ? `
+            <div>
+              <h5 class="font-heading font-extrabold text-sm text-skrg-dark uppercase mb-3 flex items-center gap-2">
+                <span class="w-1.5 h-5 rounded-full bg-brand"></span> Pencapaian &amp; Kejayaan Kokurikulum
+              </h5>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                ${ach.map((a) => `
+                  <div class="p-4 rounded-xl bg-brand-soft/60 border border-brand-border">
+                    <span class="px-2 py-0.5 rounded bg-brand text-white text-[10px] font-extrabold uppercase">${escapeHtml(a.badge || a.level || "Pencapaian")}</span>
+                    <div class="font-heading font-extrabold text-xs sm:text-sm text-skrg-dark mt-1.5">${escapeHtml(a.title)}</div>
+                    <p class="text-xs text-slate-600 mt-1 leading-relaxed">${escapeHtml(a.desc || "")}</p>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          ` : ""}
         </div>
       `;
     } else {
+      const ptg = data.petangHierarchy2026 || {};
       const classes = ((data.studentDemographics && data.studentDemographics.classList) || []).filter((c) =>
         ["TAHUN SATU", "TAHUN DUA", "TAHUN TIGA"].includes(c.tahun)
       );
       const coords = (data.studentDemographics && data.studentDemographics.coordinators) || {};
+      const ops = ptg.operatingHours || [];
+      const sops = ptg.sopSafety || [];
+      const leaders = [
+        { role: "Pengerusi (PK Petang)", name: "EMRAN BIN HJ SELAMAT", photo: ptg.pengerusiPhoto },
+        { role: "Penyelaras Tahap 1", name: "RASMAWATI BINTI TAUSE", photo: ptg.penyelarasTahap1Photo },
+        { role: "Jadual Waktu Petang", name: "AINATUN NADHIRAH BINTI DHARMAWI", photo: ptg.penyelarasJadualPhoto },
+        { role: "Disiplin & Keselamatan", name: "ZAMRIE BIN OMAR ALI", photo: ptg.penyelarasDisiplinPhoto }
+      ];
       container.innerHTML = `
-        <div class="brumas-card p-6 space-y-6 border-t-4 border-t-brand">
+        <div class="brumas-card p-5 sm:p-6 space-y-6 border-t-4 border-t-brand">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
             <div>
-              <span class="text-[10px] font-extrabold uppercase tracking-widest text-brand">Bahagian 4 • Tahap 1</span>
-              <h4 class="font-heading font-extrabold text-xl text-skrg-dark mt-0.5">Pengurusan Sidang Petang 2027</h4>
-              <p class="text-xs text-slate-500 mt-0.5">PK Petang: <strong>EMRAN BIN HJ SELAMAT</strong></p>
+              <span class="text-[10px] font-extrabold uppercase tracking-widest text-brand">Pengurusan 5 • Tahap 1 (Tahun 1–3)</span>
+              <h4 class="font-heading font-extrabold text-lg sm:text-xl text-skrg-dark mt-0.5">${escapeHtml(ptg.title || "Pengurusan Sidang Petang 2027")}</h4>
+              <p class="text-xs text-slate-500 mt-0.5">Enrolmen Tahap 1 EMIS: <strong>393 Murid</strong> (T1: 123 • T2: 134 • T3: 136) • <strong>${classes.length} Kelas (Sesi 2027)</strong></p>
             </div>
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="px-3 py-1 rounded-full bg-brand-soft text-brand text-xs font-bold">${classes.length} Kelas Tahap 1</span>
               ${inlineEditButton("petang", "Sunting Sidang Petang")}
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            ${["TAHUN SATU", "TAHUN DUA", "TAHUN TIGA"].map((th) => `
-              <div class="p-4 rounded-xl bg-brand-soft border border-brand-border">
-                <span class="text-[10px] font-extrabold uppercase text-brand">Penyelaras ${escapeHtml(th)}</span>
-                <div class="font-heading font-extrabold text-xs text-skrg-dark mt-1">${escapeHtml(coords[th] || "-")}</div>
-              </div>
-            `).join("")}
+          ${renderUnitLeaders(leaders)}
+          ${renderUnitAppGrid(UNIT_OFFICIAL_APPS.petang)}
+
+          <div>
+            <h5 class="font-heading font-extrabold text-sm text-skrg-dark uppercase mb-3 flex items-center gap-2">
+              <span class="w-1.5 h-5 rounded-full bg-brand"></span> Penyelaras Aliran Tahap 1 (Sesi 2027)
+            </h5>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              ${["TAHUN SATU", "TAHUN DUA", "TAHUN TIGA"].map((th) => `
+                <div class="p-4 rounded-xl bg-brand-soft border border-brand-border flex items-center gap-3">
+                  ${photoTag(window.getStaffPhoto(coords[th]), coords[th], "w-11 h-11 rounded-xl object-cover object-top bg-white border border-brand-border shrink-0")}
+                  <div class="min-w-0">
+                    <span class="text-[10px] font-extrabold uppercase text-brand block">Penyelaras ${escapeHtml(th)}</span>
+                    <div class="font-heading font-extrabold text-xs text-skrg-dark mt-0.5 truncate">${escapeHtml(coords[th] || "-")}</div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            ${classes.map((c) => `
-              <div class="p-3.5 rounded-xl bg-white border border-slate-200 flex items-center gap-3">
-                ${photoTag(c.photo, c.guru, "w-11 h-11 rounded-xl object-cover object-top bg-slate-50 border border-slate-200 shrink-0")}
-                <div class="min-w-0">
-                  <span class="px-2 py-0.5 rounded bg-brand text-white text-[9px] font-bold uppercase">${escapeHtml(c.tahun)} ${escapeHtml(c.kelas)}</span>
-                  <div class="font-heading font-bold text-xs text-skrg-dark truncate mt-1">${escapeHtml(c.guru)}</div>
+          <div>
+            <h5 class="font-heading font-extrabold text-sm text-skrg-dark uppercase mb-3 flex items-center gap-2">
+              <span class="w-1.5 h-5 rounded-full bg-brand"></span> Senarai ${classes.length} Guru Kelas Tahap 1 Sesi 2027
+            </h5>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              ${classes.map((c) => `
+                <div class="p-3.5 rounded-xl bg-white border border-slate-200 flex items-center gap-3">
+                  ${photoTag(c.photo, c.guru, "w-11 h-11 rounded-xl object-cover object-top bg-slate-50 border border-slate-200 shrink-0")}
+                  <div class="min-w-0">
+                    <span class="px-2 py-0.5 rounded bg-brand text-white text-[9px] font-bold uppercase">${escapeHtml(c.tahun)} ${escapeHtml(c.kelas)}</span>
+                    <div class="font-heading font-bold text-xs text-skrg-dark truncate mt-1">${escapeHtml(c.guru)}</div>
+                  </div>
                 </div>
-              </div>
-            `).join("")}
+              `).join("")}
+            </div>
           </div>
+
+          ${(ops.length || sops.length) ? `
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              ${ops.length ? `
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                  <h5 class="font-heading font-extrabold text-xs uppercase text-brand">Waktu Operasi Sesi Petang</h5>
+                  ${ops.map((o) => `
+                    <div class="p-2.5 rounded-lg bg-white border border-slate-200 text-xs">
+                      <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <strong class="text-skrg-dark">${escapeHtml(o.item)}</strong>
+                        <span class="font-mono-code text-[11px] font-bold text-brand">${escapeHtml(o.time)}</span>
+                      </div>
+                      <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(o.notes || "")}</div>
+                    </div>
+                  `).join("")}
+                </div>
+              ` : ""}
+              ${sops.length ? `
+                <div class="p-4 rounded-xl bg-brand-soft/60 border border-brand-border space-y-2.5">
+                  <h5 class="font-heading font-extrabold text-xs uppercase text-brand">SOP Keselamatan &amp; Kebajikan Petang</h5>
+                  <ul class="space-y-2 text-xs text-slate-700 list-disc pl-4">
+                    ${sops.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}
+                  </ul>
+                </div>
+              ` : ""}
+            </div>
+          ` : ""}
         </div>
       `;
     }
@@ -1531,7 +1923,7 @@
 
     if (tab === "pentadbiran") {
       const adm = data.adminHierarchy2026 || {};
-      const topCards = [adm.head, adm.deputy, adm.secretary].filter(Boolean);
+      const topCards = [adm.leader || adm.head, adm.deputy, adm.secretary].filter(Boolean);
       container.innerHTML = `
         <div class="brumas-card p-6 space-y-6">
           <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
@@ -1663,11 +2055,16 @@
     const pages = [
       { label: "Laman Utama SK Ranggu", sub: "Statistik, Visi/Misi & Pautan Pantas", action: "navigateTo('utama'); closeSearchModal();" },
       { label: "Barisan Tenaga Pengajar (61 Pegawai Aktif)", sub: "Direktori Guru & AKP dengan Foto Rasmi", action: "navigateTo('guru'); closeSearchModal();" },
-      { label: "Portal Unit (Kurikulum, HEM, Kokurikulum, Petang)", sub: "Panitia, 18 Portfolio HEM & 4 Rumah Sukan 2027", action: "navigateTo('unit'); closeSearchModal();" },
+      { label: "Portal Unit (Pentadbiran, Kurikulum, HEM, Kokurikulum, Petang)", sub: "5 Unit Lengkap, Semua Sistem Rasmi & Data Sesi 2027", action: "navigateTo('unit'); closeSearchModal();" },
       { label: "Carta Organisasi 2027", sub: "Struktur Pentadbiran, Kurikulum & HEM", action: "navigateTo('carta'); closeSearchModal();" },
       { label: "Takwim Sekolah 2027", sub: "Hebahan & Persediaan Sesi Persekolahan", action: "navigateTo('takwim'); closeSearchModal();" },
       { label: "SKPM Kualiti @ Sekolah & PIBG", sub: "Penjaminan Kualiti & Jaringan Komuniti", action: "navigateTo('skpm'); closeSearchModal();" },
-      { label: "Sistem e-Sijil & QR SK Ranggu", sub: "Bantu guru buat sijil digital & kod QR program", action: "window.open('https://momon-ux.github.io/e-sijil-sekolah/', '_blank', 'noopener'); closeSearchModal();" }
+      { label: "Sistem e-Sijil & QR SK Ranggu", sub: "Bantu guru buat sijil digital & kod QR program", action: "window.open('https://momon-ux.github.io/e-sijil-sekolah/', '_blank', 'noopener'); closeSearchModal();" },
+      { label: "Auto-Dokumen SK Ranggu", sub: "Penjanaan surat & kertas kerja rasmi", action: "window.open('https://momon-ux.github.io/sk-ranggu-auto-dokumen/', '_blank', 'noopener'); closeSearchModal();" },
+      { label: "SKPM Standard 1 SK Ranggu", sub: "Penilaian kepimpinan PGB", action: "window.open('https://momon-ux.github.io/sk-ranggu-skpm-standard1/', '_blank', 'noopener'); closeSearchModal();" },
+      { label: "Portal DELIMa SK Ranggu", sub: "Hab pembelajaran digital & takwim DELIMa 2027", action: "window.open('https://momon-ux.github.io/delima-sk-ranggu/', '_blank', 'noopener'); closeSearchModal();" },
+      { label: "Portal HEMSTT SK Ranggu", sub: "Pangkalan data HEM digital sekolah", action: "window.open('https://momon-ux.github.io/HEMSTT/', '_blank', 'noopener'); closeSearchModal();" },
+      { label: "SK Ranggu Sports Center & e-Direct KOKUM", sub: "Hab sukan, olahraga & PAJSK kokurikulum", action: "window.open('https://momon-ux.github.io/sk-ranggu-sports-center/', '_blank', 'noopener'); closeSearchModal();" }
     ];
 
     pages.forEach((p) => {
