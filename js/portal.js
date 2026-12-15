@@ -246,7 +246,8 @@
   function photoTag(src, alt, classes) {
     const safeSrc = escapeHtml(src || "assets/photos/default.jpg");
     const safeAlt = escapeHtml(alt || "Foto Pegawai");
-    return `<img src="${safeSrc}" alt="${safeAlt}" class="${classes}" loading="lazy" onerror="this.onerror=null;this.src='assets/photos/default.jpg'">`;
+    const safeClasses = String(classes || "").replace(/\bobject-cover\b/g, "object-contain").replace(/\bobject-top\b/g, "object-bottom");
+    return `<img src="${safeSrc}" alt="${safeAlt}" class="${safeClasses}" loading="lazy" onerror="this.onerror=null;this.src='assets/photos/default.jpg'">`;
   }
 
   // SHA-256 Helper (WebCrypto + Pure-JS Fallback untuk konteks bukan HTTPS)
@@ -1244,8 +1245,8 @@
     if (pentadbirGrid) {
       pentadbirGrid.innerHTML = pentadbir.map((s) => `
         <button type="button" onclick="openStaffDetailModal(${s.id})" class="brumas-card p-3.5 sm:p-4 text-center flex flex-col items-center group cursor-pointer border-t-4 border-t-brand ${s.tier === 1 ? "col-span-2 sm:col-span-3 lg:col-span-1" : ""}">
-          <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border-2 border-brand-border bg-slate-100 shadow-sm mb-2.5 sm:mb-3">
-            ${photoTag(s.photo, s.name, "w-full h-full object-cover object-top group-hover:scale-105 transition duration-300")}
+          <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border-2 border-brand-border bg-white shadow-sm mb-2.5 sm:mb-3">
+            ${photoTag(s.photo, s.name, "w-full h-full object-contain object-bottom group-hover:scale-105 transition duration-300")}
           </div>
           <span class="px-2 py-0.5 rounded bg-brand-soft text-brand text-[10px] font-extrabold uppercase tracking-wider">
             ${escapeHtml(s.grade || "Pentadbir")}
@@ -1287,16 +1288,16 @@
       }
       grid.innerHTML = filtered.map((s) => `
         <button type="button" onclick="openStaffDetailModal(${s.id})" class="brumas-card p-4 text-left flex items-center gap-3.5 group cursor-pointer">
-          <div class="w-16 h-16 rounded-xl overflow-hidden border border-slate-200 bg-slate-100 shrink-0 shadow-xs">
-            ${photoTag(s.photo, s.name, "w-full h-full object-cover object-top group-hover:scale-105 transition duration-300")}
+          <div class="w-16 h-16 rounded-xl overflow-hidden border border-slate-200 bg-white shrink-0 shadow-xs">
+            ${photoTag(s.photo, s.name, "w-full h-full object-contain object-bottom group-hover:scale-105 transition duration-300")}
           </div>
           <div class="min-w-0 flex-1">
             <div class="flex items-center gap-1.5 flex-wrap">
               <span class="px-1.5 py-0.5 rounded bg-brand-soft text-brand text-[9px] font-extrabold uppercase">${escapeHtml(s.type || "PPP")}</span>
               ${s.classAssigned ? `<span class="px-1.5 py-0.5 rounded bg-skrg-dark text-white text-[9px] font-bold">Kelas ${escapeHtml(s.classAssigned)}</span>` : ""}
             </div>
-            <h5 class="font-heading font-extrabold text-xs text-skrg-dark mt-1 leading-snug truncate uppercase">${escapeHtml(s.name)}</h5>
-            <p class="text-[11px] text-slate-500 truncate mt-0.5">${escapeHtml(s.role)}</p>
+            <h5 class="font-heading font-extrabold text-xs text-skrg-dark mt-1 leading-snug break-words uppercase">${escapeHtml(s.name)}</h5>
+            <p class="text-[11px] text-slate-500 leading-snug mt-0.5">${escapeHtml(s.role)}</p>
           </div>
         </button>
       `).join("");
