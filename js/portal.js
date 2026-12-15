@@ -1666,7 +1666,8 @@
       { label: "Portal Unit (Kurikulum, HEM, Kokurikulum, Petang)", sub: "Panitia, 18 Portfolio HEM & 4 Rumah Sukan 2027", action: "navigateTo('unit'); closeSearchModal();" },
       { label: "Carta Organisasi 2027", sub: "Struktur Pentadbiran, Kurikulum & HEM", action: "navigateTo('carta'); closeSearchModal();" },
       { label: "Takwim Sekolah 2027", sub: "Hebahan & Persediaan Sesi Persekolahan", action: "navigateTo('takwim'); closeSearchModal();" },
-      { label: "SKPM Kualiti @ Sekolah & PIBG", sub: "Penjaminan Kualiti & Jaringan Komuniti", action: "navigateTo('skpm'); closeSearchModal();" }
+      { label: "SKPM Kualiti @ Sekolah & PIBG", sub: "Penjaminan Kualiti & Jaringan Komuniti", action: "navigateTo('skpm'); closeSearchModal();" },
+      { label: "Sistem e-Sijil & QR SK Ranggu", sub: "Bantu guru buat sijil digital & kod QR program", action: "window.open('https://momon-ux.github.io/e-sijil-sekolah/', '_blank', 'noopener'); closeSearchModal();" }
     ];
 
     pages.forEach((p) => {
