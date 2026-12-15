@@ -1030,9 +1030,10 @@
             }).join("")}
           </div>
 
-          <div class="pt-4 border-t border-white/10 text-center text-[11px] text-slate-400 space-y-1">
+          <div class="pt-4 border-t border-white/10 text-center text-[11px] text-slate-400 space-y-1.5">
             <div><strong class="text-[#e8c97a]">SKPM Kualiti@Sekolah</strong> · ${escapeHtml(inst.titleMain)}: ${escapeHtml(inst.titleGold)} · SK Ranggu Tawau (XBA3037)</div>
             <div>Berdasarkan instrumen SKPM Kualiti@Sekolah — Jemaah Nazir dan Jaminan Kualiti (JNJK), KPM</div>
+            <div class="pt-1 text-[10px] text-slate-300 tracking-wide">Designed &amp; Engineered by <strong class="text-[#e8c97a]">Mohammad Fikrey Bin Abdul Gapar</strong></div>
           </div>
         </div>
       </div>
