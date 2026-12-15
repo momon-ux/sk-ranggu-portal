@@ -2658,10 +2658,22 @@ function apply2027OfficialUpdates(data) {
     { id: 63, name: "MISKA BINTI MARDIN", role: "Pembantu Pengurusan Murid (PPM)", type: "AKP", category: "Anggota Kumpulan Pelaksana", tier: 4, photo: photo("miska-binti-mardin"), classAssigned: null, isActive: true, status: "Aktif" }
   );
 
+  data.stats.totalStudents = 891;
+  data.stats.maleStudents = 466;
+  data.stats.femaleStudents = 425;
+  data.stats.muridPerdana = 816;
+  data.stats.muridPrasekolah = 75;
+  data.stats.tarikhKemaskiniEnrolmen = "30 November 2026 (EMIS Online)";
+
   data.announcements = [
-    { id: "ann-2027-1", title: "Senarai Guru Kelas dan Jawatankuasa Pengurusan HEM 2027", date: "2026-12-03", priority: "Tinggi", category: "HEM • Persediaan 2027", author: "Pentadbiran SK Ranggu", content: "Senarai 26 guru kelas Tahun 1 hingga Tahun 6 serta 18 portfolio Jawatankuasa Pengurusan HEM telah dikemas kini berdasarkan dokumen rasmi sesi 2027." },
-    { id: "ann-2027-2", title: "Carta Organisasi Pentadbiran dan Kurikulum 2027", date: "2026-12-03", priority: "Penting", category: "Pentadbiran • Kurikulum", author: "Pentadbiran SK Ranggu", content: "Carta digital pentadbiran dan kurikulum dikemas kini berdasarkan carta organisasi 2027." },
-    { id: "ann-2027-3", title: "Pembahagian Rumah Sukan Guru 2027", date: "2026-12-03", priority: "Penting", category: "Kokurikulum • Sukan", author: "Unit Kokurikulum SK Ranggu", content: "Pembahagian 44 guru kepada Rumah Merah, Indigo, Biru dan Kuning telah diselaraskan untuk persediaan aktiviti sukan 2027." }
+    { id: "ann-2027-delima", title: "Takwim Aktiviti Unit DELIMa Tahun 2027 (Penyelaras: Roni bin Bacho)", date: "2026-12-07", priority: "Penting", category: "Kurikulum • Unit DELIMa 2027", author: "Unit DELIMa SK Ranggu", content: "1) Februari 2027: Bengkel Asas Log Masuk & Penggunaan DELIMa • 2) Februari 2027: Pertandingan Kad Raya Digital • 3) Ogos 2027: Pertandingan Poster Digital Bertemakan Kemerdekaan Malaysia." },
+    { id: "ann-2027-1", title: "Senarai Guru Kelas dan Jawatankuasa Pengurusan HEM 2027", date: "2026-12-03", priority: "Tinggi", category: "HEM • Persediaan 2027", author: "Pentadbiran SK Ranggu", content: "Senarai 26 guru kelas Tahun 1 hingga Tahun 6 serta 18 portfolio Jawatankuasa Pengurusan HEM (SU: Norlina binti Bagwas) telah diselaraskan berdasarkan dokumen rasmi sesi 2027." },
+    { id: "ann-2027-2", title: "Carta Organisasi Pentadbiran dan Kurikulum 2027", date: "2026-12-03", priority: "Penting", category: "Pentadbiran • Kurikulum", author: "Pentadbiran SK Ranggu", content: "Carta digital pentadbiran dan kurikulum dikemas kini berdasarkan Cikgu Rahmatia Organisasi (5) sesi 2027." },
+    { id: "ann-2027-3", title: "Pembahagian Rumah Sukan Guru 2027 (Bilik Al-Furqan)", date: "2026-11-14", priority: "Penting", category: "Kokurikulum • Sukan 2027", author: "Unit Kokurikulum SK Ranggu", content: "Pembahagian 44 guru kepada Rumah Merah, Indigo, Biru dan Kuning telah diselaraskan pada 14 November 2026 di Bilik Al-Furqan bagi persediaan Sukan & KOT 27." },
+    { id: "ann-2026-emis", title: "Pengesahan Rasmi Maklumat Sekolah EMIS Online (30 Nov 2026)", date: "2026-11-30", priority: "Rasmi", category: "Pentadbiran • Data EMIS", author: "Mohd Alfaizal bin Daud • Disahkan GB Yunus bin Patarai", content: "Enrolmen rasmi disahkan: 891 murid (466L, 425P; 816 Perdana + 75 Prasekolah; 3 murid inklusif), 14 blok bangunan sekolah, 7 kuarters guru dan 65 ruang fizikal." },
+    { id: "ann-2026-bi-plc", title: "OPR Program Pembangunan Kompetensi Middle Leaders Panitia Bahasa Inggeris", date: "2026-11-30", priority: "Program", category: "Kurikulum • PLC PPD Tawau", author: "Hamsiah binti Hamid (KP Bahasa Inggeris)", content: "Dilaksanakan di Bilik Mesyuarat Utama PPD Tawau memfokuskan Kurikulum Persekolahan 2027 Tahun 1 BI, Bridging Curriculum into Pedagogy serta 7 Langkah Remedial Instruction Tahun 4–6." },
+    { id: "ann-2026-mak", title: "OPR Majlis Apresiasi Kecemerlangan 2026 (Sesi Pagi & Petang)", date: "2026-11-27", priority: "Program", category: "Majlis Rasmi • Dewan Al-Farabi", author: "Robiatul Aidawyah binti Abdullah", content: "Berlangsung meriah di Dewan Al-Farabi pada 26 Nov 2026 (Sesi Pagi, Pn. Hjh. Rahmatiah binti Mohd Juda) dan 27 Nov 2026 (Sesi Petang, Tn. Hj. Emran bin Hj. Selamat)." },
+    { id: "ann-2026-kbs", title: "OPR Kem Bestari Solat Siri 2 Tahap 1 Tahun 2026", date: "2026-11-13", priority: "Program", category: "Panitia Pendidikan Islam • Tahap 1", author: "Panitia Pendidikan Islam SK Ranggu", content: "Dilaksanakan pada Jumaat 13 November 2026 (1.10 tgh – 5.30 ptg) melibatkan semua murid Islam Tahap 1 SK Ranggu Tawau." }
   ];
   data.dutyTeachers = [];
   data.takwim = [];
@@ -2704,7 +2716,7 @@ function apply2027OfficialUpdates(data) {
 apply2027OfficialUpdates(DEFAULT_SYSTEM_DATA);
 DEFAULT_SYSTEM_DATA.takwimEvents = DEFAULT_SYSTEM_DATA.takwim;
 
-const CURRENT_STORAGE_KEY = "SK_RANGGU_DASHBOARD_DATA_V30";
+const CURRENT_STORAGE_KEY = "SK_RANGGU_DASHBOARD_DATA_V31";
 
 function getStoredData() {
   try {
