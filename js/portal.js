@@ -69,9 +69,9 @@
       showClock: false
     },
     "galeri-fame": {
-      title: "WALL OF FAME",
-      subtitle: "INOVASI DIGITAL & KECEMERLANGAN WARGA SK RANGGU",
-      nav: "galeri",
+      title: "WALL OF FAME 2026",
+      subtitle: "REKOD PENCAPAIAN, SIJIL & INOVASI WARGA SK RANGGU",
+      nav: "pencapaian",
       showClock: false
     }
   };
@@ -172,6 +172,7 @@
   let activeRoleId = null;
   let currentEditorTab = "pentadbiran";
   let currentStaffFilter = "all";
+  let currentFameFilter = "all";
   let currentCartaTab = "pentadbiran";
   let currentUnitTab = "kurikulum";
   let toastTimeout = null;
@@ -1164,15 +1165,24 @@
       btn.classList.toggle("active", btn.getAttribute("data-nav") === meta.nav);
     });
 
+    const mnavMap = { utama: "utama", unit: "unit", "galeri-fame": "pencapaian", guru: "guru" };
+    document.querySelectorAll(".mobile-bottom-btn[data-mnav]").forEach((btn) => {
+      btn.classList.toggle("active", btn.getAttribute("data-mnav") === (mnavMap[target] || ""));
+    });
+
     if (window.location.hash !== `#${target}`) {
       history.replaceState(null, "", `#${target}`);
     }
 
-    if (target === "utama") animateCounters();
+    if (target === "utama") {
+      animateCounters();
+      renderHomeAchievementsHighlight();
+    }
     if (target === "guru") renderStaffDirectory();
     if (target === "carta") renderCartaTab(currentCartaTab);
     if (target === "unit") renderUnitDetail(currentUnitTab);
     if (target === "takwim") renderTakwimAnnouncements();
+    if (target === "galeri-fame") renderFameArchive();
 
     if (!skipScroll) {
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1394,15 +1404,16 @@
     navigateTo("unit", true);
     renderUnitDetail(unitKey);
     const el = document.getElementById("unitDetailContainer");
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (el && window.innerWidth < 1024) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   };
 
   function syncUnitQuickTabs(unitKey) {
     document.querySelectorAll(".unit-quick-tab").forEach((btn) => {
       const active = btn.getAttribute("data-unittab") === unitKey;
-      btn.className = active
-        ? "unit-quick-tab px-3.5 py-2 rounded-xl text-xs font-extrabold uppercase whitespace-nowrap transition cursor-pointer bg-brand text-white shadow"
-        : "unit-quick-tab px-3.5 py-2 rounded-xl text-xs font-extrabold uppercase whitespace-nowrap transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200";
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
     });
   }
 
@@ -1794,9 +1805,14 @@
 
           ${ach.length ? `
             <div>
-              <h5 class="font-heading font-extrabold text-sm text-skrg-dark uppercase mb-3 flex items-center gap-2">
-                <span class="w-1.5 h-5 rounded-full bg-brand"></span> Pencapaian &amp; Kejayaan Kokurikulum
-              </h5>
+              <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+                <h5 class="font-heading font-extrabold text-sm text-skrg-dark uppercase flex items-center gap-2">
+                  <span class="w-1.5 h-5 rounded-full bg-brand"></span> Pencapaian &amp; Kejayaan Kokurikulum 2026
+                </h5>
+                <button type="button" onclick="navigateTo('galeri-fame')" class="text-xs font-extrabold text-brand hover:underline cursor-pointer">
+                  Lihat Arkib Penuh Sijil 2026 <i class="fa-solid fa-arrow-right ml-1"></i>
+                </button>
+              </div>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                 ${ach.map((a) => `
                   <div class="p-4 rounded-xl bg-brand-soft/60 border border-brand-border">
@@ -1805,6 +1821,15 @@
                     <p class="text-xs text-slate-600 mt-1 leading-relaxed">${escapeHtml(a.desc || "")}</p>
                   </div>
                 `).join("")}
+              </div>
+              <div class="mt-3 p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="text-xs text-slate-600">
+                  <strong class="text-skrg-dark block">Arkib Rasmi Sijil Penyertaan &amp; Pencapaian 2026 (Google Drive)</strong>
+                  Merangkumi RS Athletics Open (Antarabangsa &amp; Negeri), Jambori Negeri Sabah 2026, TASCAR 3.0 STEM Kebangsaan, Pengakap Enam Sekawan, Badminton MSSDT, Bola Sepak, Bola Baling, Golf, Karate, Taekwondo &amp; Teater.
+                </div>
+                <a href="https://drive.google.com/drive/folders/1xhrqAA5dr98UODsd4j2eiO8oeDkwHYBP" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-brand hover:bg-brand-hover text-white text-xs font-bold inline-flex items-center gap-1.5 shrink-0 self-start sm:self-center">
+                  <i class="fa-brands fa-google-drive"></i> Buka Arkib Sijil
+                </a>
               </div>
             </div>
           ` : ""}
@@ -2024,6 +2049,316 @@
   }
 
   // =========================================================================
+  // 8B. REKOD PENCAPAIAN & ARKIB SIJIL 2026 (GOOGLE DRIVE RASMI SK RANGGU)
+  // =========================================================================
+  const DRIVE_ACHIEVEMENTS_2026 = [
+    {
+      title: "RS Athletics Championship / Open 08/2026",
+      level: "Antarabangsa",
+      category: "Murid",
+      badge: "Antarabangsa • Olahraga",
+      highlight: "Wakil Atlet SK Ranggu",
+      date: "Ogos – Sept 2026",
+      desc: "Penyertaan atlet murid SK Ranggu (Adni Dafinah binti Mursalin) pada kejohanan olahraga peringkat Antarabangsa.",
+      url: "https://drive.google.com/drive/folders/12dD51tbDUtfJ3_YwWcScQX2lCkvmflKs",
+      featured: true
+    },
+    {
+      title: "Kolokium Kajian Tindakan Peringkat Kebangsaan 2026 (BPLTV, KPM)",
+      level: "Kebangsaan",
+      category: "Guru",
+      badge: "Anugerah Perak (P029)",
+      highlight: "Pingat Perak Kebangsaan",
+      date: "12–13 Nov 2026",
+      desc: "Anugerah Perak kepada Mohammad Fikrey bin Abdul Gapar melalui inovasi web multi-peranti HEM SMARTTRACK & SmartDisiplin.",
+      url: "https://drive.google.com/drive/folders/1GEpmI_D1Z7SyGP1nZN6WfgIwJYmH0iNH",
+      featured: true
+    },
+    {
+      title: "Anugerah Guru Inovatif (AGI'26) Peringkat Daerah Tawau",
+      level: "Daerah & Zon",
+      category: "Guru",
+      badge: "Pingat Emas 🥇",
+      highlight: "Johan / Pingat Emas",
+      date: "2026",
+      desc: "Pengiktirafan Pingat Emas dalam Pertandingan Anugerah Guru Inovatif (AGI'26) Peringkat Daerah Tawau.",
+      url: "https://drive.google.com/drive/folders/1UDHQ87Sih6gwNLzBFtO2Ymb60DS6m9Kx",
+      featured: true
+    },
+    {
+      title: "TASCAR 3.0 Reka Eksplorasi STEM Peringkat Kebangsaan 2026",
+      level: "Kebangsaan",
+      category: "Guru & Murid",
+      badge: "Kebangsaan • STEM",
+      highlight: "Pasukan Guru & Murid",
+      date: "2026",
+      desc: "Penyertaan dan pencapaian pasukan guru serta murid SK Ranggu Tawau dalam cabaran inovasi STEM peringkat kebangsaan.",
+      url: "https://drive.google.com/drive/folders/124sLdnRZPa_h0gdT1OVBezXWKd0LUAMf",
+      featured: true
+    },
+    {
+      title: "Jambori Badan Beruniform & Pendidikan Luar Peringkat Negeri Sabah 2026",
+      level: "Negeri",
+      category: "Guru & Murid",
+      badge: "Sijil Penghargaan KPM",
+      highlight: "Zon Pantai Timur Sabah",
+      date: "13–16 Mei 2026",
+      desc: "Sijil Penghargaan KPM kepada SK Ranggu, guru pengiring serta kontinjen BSMM & Pengakap di SK Kukusan Tawau.",
+      url: "https://drive.google.com/file/d/1NqkyzrzWLD6RwAVFafBIbNq0j0d72nKd/view",
+      featured: true
+    },
+    {
+      title: "Malindo Connect (Session 3 Series 1 & 2 / Chapter 2 Series 6)",
+      level: "Antarabangsa",
+      category: "Guru",
+      badge: "Antarabangsa • Malaysia–Indonesia",
+      highlight: "Kolaborasi Antarabangsa",
+      date: "2026",
+      desc: "Siri kolaborasi pendidikan digital dan perkongsian kepakaran pendidik Malaysia–Indonesia melibatkan warga SK Ranggu.",
+      url: "https://drive.google.com/drive/folders/130YbQrXcpClyNo2jMUvbbKU79PXCWCy9",
+      featured: true
+    },
+    {
+      title: "Microsoft Elevate Educator Expert (MIE) 2026–2027 & Microsoft AI for ALL",
+      level: "Antarabangsa",
+      category: "Guru",
+      badge: "Pengiktirafan Global AI & EdTech",
+      highlight: "MIE Expert 2026–2027",
+      date: "2026",
+      desc: "Pengiktirafan pendidik inovatif global Microsoft Elevate Educator Expert (MIE), Prep Vol.24 serta program Bersama Malaysia Microsoft AI for ALL.",
+      url: "https://drive.google.com/drive/folders/1umR_sa3vZaFg3j2SS6YAEU8cMyVQYHG5"
+    },
+    {
+      title: "Masterclass Pembangunan Kompetensi Digital PPP 2026",
+      level: "Kebangsaan",
+      category: "Guru",
+      badge: "Kompetensi Digital KPM",
+      highlight: "Pendidik Digital",
+      date: "2026",
+      desc: "Pengiktirafan profesionalisme guru dalam program Masterclass Pembangunan Kompetensi Digital Pegawai Perkhidmatan Pendidikan.",
+      url: "https://drive.google.com/drive/folders/1_b8QiaW01tFMyyVPs-u4T7gVuFm__UzW"
+    },
+    {
+      title: "RS Athletics Open 05/2026 & RS Keningau Feb 2026",
+      level: "Negeri",
+      category: "Murid",
+      badge: "Negeri • Olahraga",
+      highlight: "Atlet Balapan & Padang",
+      date: "Feb & Mei 2026",
+      desc: "Penyertaan cemerlang atlet SK Ranggu (Adni, Audia, Suhaima serta 8 rekod RS Keningau) di kejohanan olahraga peringkat negeri.",
+      url: "https://drive.google.com/drive/folders/1NxAz4pVl6uDwhshLoLukwmwjofGpnovb"
+    },
+    {
+      title: "GEG Summit Sabah 2026 & Fasilitator GCE 2026",
+      level: "Negeri",
+      category: "Guru",
+      badge: "Negeri • Google Educator",
+      highlight: "Fasilitator GCE Sabah",
+      date: "2026",
+      desc: "Pelantikan Fasilitator Google Certified Educator (GCE) 2026 dan penyertaan aktif dalam GEG Summit Sabah 2026.",
+      url: "https://drive.google.com/drive/folders/1m2-U4prqYxK8z2VaE4HWpyUqqe7gbso6"
+    },
+    {
+      title: "Cha Ching Curriculum 2026 (Guru & Murid)",
+      level: "Negeri",
+      category: "Guru & Murid",
+      badge: "Literasi Kewangan 2026",
+      highlight: "Pendidikan Kewangan",
+      date: "Nov 2026",
+      desc: "Pelaksanaan dan pengiktirafan kurikulum literasi kewangan murid serta guru SK Ranggu melalui program Cha Ching 2026.",
+      url: "https://drive.google.com/drive/folders/1l3rIdiZV5U7XblN8esOxOzJypRXMMVAy"
+    },
+    {
+      title: "PEMANIS 2026 (Guru & Murid)",
+      level: "Negeri",
+      category: "Guru & Murid",
+      badge: "Program Murid & Guru",
+      highlight: "Sijil Rasmi 2026",
+      date: "Julai 2026",
+      desc: "Rekod sijil penyertaan dan pencapaian guru serta murid SK Ranggu bagi program PEMANIS 2026.",
+      url: "https://drive.google.com/drive/folders/1syy4dxk8Eyzz6xkaBiwdlh00eAw2-2nQ"
+    },
+    {
+      title: "Tawau First Techvolution: Tawau LED Pro 2026",
+      level: "Daerah & Zon",
+      category: "Guru",
+      badge: "Daerah Tawau • Teknologi",
+      highlight: "Techvolution Tawau",
+      date: "2026",
+      desc: "Penyertaan warga pendidik SK Ranggu dalam persidangan inovasi dan teknologi pendidikan peringkat Daerah Tawau.",
+      url: "https://drive.google.com/drive/folders/1RJauqw7EGw3pf-TeKMYi8BRnsvtF-ThN"
+    },
+    {
+      title: "Kursus Ketua Patrol & Enam Sekawan Pengakap 2026",
+      level: "Daerah & Zon",
+      category: "Murid",
+      badge: "Tempat 1, 2 & 3 🏆",
+      highlight: "17 Sijil Pencapaian",
+      date: "Jun 2026",
+      desc: "Kejayaan cemerlang Pengakap Kanak-Kanak SK Ranggu: Tempat 1 (Nurul Umairah), Tempat 2 (Muhammad Amsyar), Tempat 3 (Muhammad Aiman Naufal) & 14 peserta.",
+      url: "https://drive.google.com/drive/folders/1ylEq3ouM7GlYSB594BGxlHQmg9aFYvh7"
+    },
+    {
+      title: "Kejohanan Olahraga MSS Zon Balung ke-50 & Olahraga SKRG",
+      level: "Daerah & Zon",
+      category: "Guru & Murid",
+      badge: "MSS Zon Balung ke-50",
+      highlight: "Olahraga Guru & Murid",
+      date: "2026",
+      desc: "Rekod sijil pegawai kejohanan, jurulatih serta atlet olahraga murid SK Ranggu (Adni, Audia dll.) di MSS Zon Balung.",
+      url: "https://drive.google.com/drive/folders/1FdhpWzSQeTYBxQ2sAMPgXSLDMgGlc7Z7"
+    },
+    {
+      title: "Kejohanan Badminton MSSDT 2026",
+      level: "Daerah & Zon",
+      category: "Murid",
+      badge: "MSSDT • 7 Rekod Sijil",
+      highlight: "Wakil Daerah Tawau",
+      date: "Jun 2026",
+      desc: "Penyertaan dan pencapaian pemain badminton murid SK Ranggu di peringkat Majlis Sukan Sekolah Daerah Tawau.",
+      url: "https://drive.google.com/drive/folders/1h5jJhCoGiY2jRN0XR-86VZ-zNL3qz2tO"
+    },
+    {
+      title: "Kejohanan Bola Sepak & Bola Baling Murid 2026",
+      level: "Daerah & Zon",
+      category: "Murid",
+      badge: "Sukan Berpasukan",
+      highlight: "Bola Sepak & Bola Baling",
+      date: "Sept – Okt 2026",
+      desc: "Penyertaan pasukan bola sepak dan bola baling SK Ranggu dalam kejohanan sukan peringkat zon & daerah Tawau.",
+      url: "https://drive.google.com/drive/folders/1gMhHXrUBtjiInXchdw8qXrjtlL19BRt7"
+    },
+    {
+      title: "Sukan Golf, Karate & Taekwondo Murid 2026",
+      level: "Daerah & Zon",
+      category: "Murid",
+      badge: "Bakat Sukan Khas",
+      highlight: "Golf • Karate • Taekwondo",
+      date: "Jun 2026",
+      desc: "Pengiktirafan penyertaan dan pencapaian murid SK Ranggu dalam cabang sukan Golf, Karate dan Taekwondo.",
+      url: "https://drive.google.com/drive/folders/1wJW8vgdnN4roFAI-s5qYh7wjXbiYbhO6"
+    },
+    {
+      title: "Karnival Semarak Perpaduan Bahasa Inggeris 2026",
+      level: "Daerah & Zon",
+      category: "Murid",
+      badge: "Ko-Akademik Bahasa",
+      highlight: "Bahasa Inggeris",
+      date: "Jun 2026",
+      desc: "Penyertaan murid SK Ranggu dalam Karnival Semarak Perpaduan Bahasa Inggeris peringkat Daerah Tawau.",
+      url: "https://drive.google.com/drive/folders/1ODdHw8Gc4NU1Kwp5VF83bWBmsKHlWGb_"
+    },
+    {
+      title: "Pertandingan Teater & Genta Suara (Nyanyian) 2026",
+      level: "Daerah & Zon",
+      category: "Guru & Murid",
+      badge: "Kesenian & Kebudayaan",
+      highlight: "Teater & Nyanyian",
+      date: "Jun 2026",
+      desc: "Kreativiti dan bakat seni persembahan murid serta guru pembimbing dalam pertandingan Teater dan Genta Suara.",
+      url: "https://drive.google.com/drive/folders/13YULmJvxTuSuN1EiCfAGQwooqdWyNwyp"
+    },
+    {
+      title: "Perkhemahan KRS, BSMM Jambori & Reka Cipta Angpau Tunas Puteri",
+      level: "Daerah & Zon",
+      category: "Guru & Murid",
+      badge: "Badan Beruniform",
+      highlight: "KRS • BSMM • Tunas Puteri",
+      date: "Jun – Jul 2026",
+      desc: "Himpunan sijil perkhemahan KRS, Jambori BSMM serta pertandingan Reka Cipta Angpau Pandu Puteri Tunas 2026.",
+      url: "https://drive.google.com/drive/folders/1zOgD4OjeYs3RrNoTt0Gd9bQB5Mzhr_kC"
+    },
+    {
+      title: "Minggu Apresiasi Guru 2026",
+      level: "Daerah & Zon",
+      category: "Guru",
+      badge: "Apresiasi Pendidik",
+      highlight: "Pengiktirafan Guru",
+      date: "2026",
+      desc: "Rekod sijil penghargaan dan pengiktirafan warga guru SK Ranggu sempena Minggu Apresiasi Guru 2026.",
+      url: "https://drive.google.com/drive/folders/1XwVWYdEzw2MZIsaPyfXF3mfqvmXz0ccj"
+    }
+  ];
+
+  function levelStyle(level) {
+    if (level === "Antarabangsa") return "bg-amber-100 text-amber-800 border-amber-200";
+    if (level === "Kebangsaan") return "bg-brand-soft text-brand border-brand-border";
+    if (level === "Negeri") return "bg-sky-50 text-sky-700 border-sky-200";
+    return "bg-emerald-50 text-emerald-700 border-emerald-200";
+  }
+
+  function renderAchievementCard(item) {
+    return `
+      <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="achievement-card p-5 flex flex-col justify-between gap-3 group">
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="px-2.5 py-0.5 rounded-full border text-[10px] font-extrabold uppercase ${levelStyle(item.level)}">${escapeHtml(item.level)}</span>
+            <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-bold">${escapeHtml(item.category)}</span>
+          </div>
+          <div class="text-[11px] font-extrabold text-brand uppercase tracking-wide">${escapeHtml(item.badge)}</div>
+          <h4 class="font-heading font-extrabold text-sm text-skrg-dark group-hover:text-brand transition leading-snug">${escapeHtml(item.title)}</h4>
+          <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(item.desc)}</p>
+        </div>
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-[11px]">
+          <span class="font-mono-code text-slate-400">${escapeHtml(item.date)}</span>
+          <span class="font-extrabold text-brand inline-flex items-center gap-1">
+            <span>Bukti Sijil Drive</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+          </span>
+        </div>
+      </a>
+    `;
+  }
+
+  function renderHomeAchievementsHighlight() {
+    const grid = document.getElementById("homeAchievementsGrid");
+    if (!grid) return;
+    const featured = DRIVE_ACHIEVEMENTS_2026.filter((x) => x.featured).slice(0, 6);
+    grid.innerHTML = featured.map(renderAchievementCard).join("");
+  }
+
+  window.setFameFilter = function (filter) {
+    currentFameFilter = filter;
+    document.querySelectorAll(".fame-filter-btn").forEach((btn) => {
+      const active = btn.getAttribute("data-fame-filter") === filter;
+      btn.className = active
+        ? "fame-filter-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-brand text-white transition cursor-pointer shadow-xs"
+        : "fame-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer";
+    });
+    renderFameArchive();
+  };
+
+  function renderFameArchive() {
+    const grid = document.getElementById("fameArchiveGrid");
+    if (!grid) return;
+
+    const counts = {
+      Antarabangsa: DRIVE_ACHIEVEMENTS_2026.filter((x) => x.level === "Antarabangsa").length,
+      Kebangsaan: DRIVE_ACHIEVEMENTS_2026.filter((x) => x.level === "Kebangsaan").length,
+      Negeri: DRIVE_ACHIEVEMENTS_2026.filter((x) => x.level === "Negeri").length,
+      "Daerah & Zon": DRIVE_ACHIEVEMENTS_2026.filter((x) => x.level === "Daerah & Zon").length
+    };
+    const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = String(val); };
+    setText("fameCountInt", counts.Antarabangsa);
+    setText("fameCountNat", counts.Kebangsaan);
+    setText("fameCountState", counts.Negeri);
+    setText("fameCountDist", counts["Daerah & Zon"]);
+
+    const list = DRIVE_ACHIEVEMENTS_2026.filter((item) => {
+      if (currentFameFilter === "all") return true;
+      if (currentFameFilter === "Guru" || currentFameFilter === "Murid") {
+        return item.category.includes(currentFameFilter);
+      }
+      return item.level === currentFameFilter;
+    });
+
+    const lbl = document.getElementById("fameCountLabel");
+    if (lbl) lbl.textContent = `Memaparkan ${list.length} daripada ${DRIVE_ACHIEVEMENTS_2026.length} rekod arkib 2026`;
+
+    grid.innerHTML = list.map(renderAchievementCard).join("");
+  }
+
+  // =========================================================================
   // 9. CARIAN GLOBAL, LIGHTBOX & TOAST
   // =========================================================================
   window.openSearchModal = function () {
@@ -2059,6 +2394,7 @@
       { label: "Carta Organisasi 2027", sub: "Struktur Pentadbiran, Kurikulum & HEM", action: "navigateTo('carta'); closeSearchModal();" },
       { label: "Takwim Sekolah 2027", sub: "Hebahan & Persediaan Sesi Persekolahan", action: "navigateTo('takwim'); closeSearchModal();" },
       { label: "SKPM Kualiti @ Sekolah & PIBG", sub: "Penjaminan Kualiti & Jaringan Komuniti", action: "navigateTo('skpm'); closeSearchModal();" },
+      { label: "Wall of Fame & Arkib Sijil Pencapaian 2026", sub: "22 Rekod Antarabangsa, Kebangsaan, Negeri & Daerah (Google Drive)", action: "navigateTo('galeri-fame'); closeSearchModal();" },
       { label: "Sistem e-Sijil & QR SK Ranggu", sub: "Bantu guru buat sijil digital & kod QR program", action: "window.open('https://momon-ux.github.io/e-sijil-sekolah/', '_blank', 'noopener'); closeSearchModal();" },
       { label: "Auto-Dokumen SK Ranggu", sub: "Penjanaan surat & kertas kerja rasmi", action: "window.open('https://momon-ux.github.io/sk-ranggu-auto-dokumen/', '_blank', 'noopener'); closeSearchModal();" },
       { label: "SKPM Standard 1 SK Ranggu", sub: "Penilaian kepimpinan PGB", action: "window.open('https://momon-ux.github.io/sk-ranggu-skpm-standard1/', '_blank', 'noopener'); closeSearchModal();" },
@@ -2074,6 +2410,17 @@
     });
 
     if (q.length >= 2) {
+      DRIVE_ACHIEVEMENTS_2026.forEach((a) => {
+        if (`${a.title} ${a.level} ${a.category} ${a.badge} ${a.desc}`.toLowerCase().includes(q)) {
+          results.push({
+            type: `Sijil 2026 • ${a.level}`,
+            label: a.title,
+            sub: `${a.badge} — ${a.category}`,
+            action: `closeSearchModal(); window.open('${a.url}', '_blank', 'noopener');`
+          });
+        }
+      });
+
       getActiveStaff().forEach((s) => {
         if (`${s.name} ${s.role} ${s.classAssigned || ""}`.toLowerCase().includes(q)) {
           results.push({
