@@ -1219,15 +1219,15 @@
     const pentadbirGrid = document.getElementById("pentadbirGrid");
     if (pentadbirGrid) {
       pentadbirGrid.innerHTML = pentadbir.map((s) => `
-        <button type="button" onclick="openStaffDetailModal(${s.id})" class="brumas-card p-4 text-center flex flex-col items-center group cursor-pointer border-t-4 border-t-brand">
-          <div class="w-24 h-24 rounded-2xl overflow-hidden border-2 border-brand-border bg-slate-100 shadow-sm mb-3">
+        <button type="button" onclick="openStaffDetailModal(${s.id})" class="brumas-card p-3.5 sm:p-4 text-center flex flex-col items-center group cursor-pointer border-t-4 border-t-brand ${s.tier === 1 ? "col-span-2 sm:col-span-3 lg:col-span-1" : ""}">
+          <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border-2 border-brand-border bg-slate-100 shadow-sm mb-2.5 sm:mb-3">
             ${photoTag(s.photo, s.name, "w-full h-full object-cover object-top group-hover:scale-105 transition duration-300")}
           </div>
           <span class="px-2 py-0.5 rounded bg-brand-soft text-brand text-[10px] font-extrabold uppercase tracking-wider">
             ${escapeHtml(s.grade || "Pentadbir")}
           </span>
-          <h5 class="font-heading font-extrabold text-xs text-skrg-dark mt-2 leading-snug uppercase">${escapeHtml(s.name)}</h5>
-          <p class="text-[11px] text-slate-500 mt-1 line-clamp-2">${escapeHtml(s.role)}</p>
+          <h5 class="font-heading font-extrabold text-[11px] sm:text-xs text-skrg-dark mt-2 leading-snug uppercase">${escapeHtml(s.name)}</h5>
+          <p class="text-[10px] sm:text-[11px] text-slate-500 mt-1 line-clamp-2">${escapeHtml(s.role)}</p>
         </button>
       `).join("");
     }

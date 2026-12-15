@@ -48,25 +48,26 @@
     };
   </script>
 
-  <link rel="stylesheet" href="css/style.css?v=20261215_rbac">
+  <link rel="stylesheet" href="css/style.css?v=20261215_resp">
 </head>
 <body class="bg-white text-slate-800 antialiased min-h-screen flex flex-col">
 
+  <div class="site-header-sticky">
   <!-- =========================================================================
        BAR STATUS MOD SUNTINGAN SU (TERSEMBUNYI BAGI PAPARAN AWAM)
        ========================================================================= -->
-  <div id="suActiveRoleBar" class="su-access-bar hidden text-white text-xs py-2 px-4 sticky top-0 z-[70] shadow-lg">
+  <div id="suActiveRoleBar" class="su-access-bar hidden text-white text-xs py-2 px-4 shadow-lg">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 flex-wrap justify-center sm:justify-start">
         <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 border border-white/25 font-extrabold uppercase tracking-wider text-[10px]">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           <span id="suBarRoleBadge">MOD SUNTINGAN</span>
         </span>
-        <span id="suBarScopeText" class="text-[11px] sm:text-xs font-semibold text-white/95"></span>
+        <span id="suBarScopeText" class="text-[11px] sm:text-xs font-semibold text-white/95 text-center sm:text-left"></span>
       </div>
       <div class="flex items-center gap-2 flex-wrap justify-center">
         <button type="button" onclick="openSuEditorModal()" class="px-3 py-1 rounded-lg bg-white text-brand hover:bg-red-50 font-extrabold text-[11px] shadow transition inline-flex items-center gap-1.5 cursor-pointer">
-          <i class="fa-solid fa-pen-to-square"></i> Buka Panel Suntingan
+          <i class="fa-solid fa-pen-to-square"></i> Panel Suntingan
         </button>
         <button type="button" onclick="exportPortalBackupJson()" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white font-bold text-[11px] border border-white/20 transition inline-flex items-center gap-1.5 cursor-pointer" title="Muat turun salinan data terkini (JSON)">
           <i class="fa-solid fa-download"></i> Sandaran
@@ -82,11 +83,11 @@
        1. BAR NAVIGASI HITAM PEKAT (#000000) — GAYA SK BRUMAS TAWAU
        ========================================================================= -->
   <nav class="site-navbar" aria-label="Navigasi Utama">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
       <!-- Kiri: Lencana Cutout Besar Tanpa Kotak + Nama Sekolah -->
-      <a href="#utama" onclick="navigateTo('utama'); return false;" class="flex items-center gap-3 group shrink-0">
-        <img src="assets/skrg.png?v=20261215_cutout" alt="Lencana Rasmi SK Ranggu" class="crest-cutout crest-cutout--nav group-hover:scale-105">
-        <span class="font-display font-bold text-white text-base sm:text-lg tracking-wider uppercase">
+      <a href="#utama" onclick="navigateTo('utama'); return false;" class="flex items-center gap-2 sm:gap-3 group min-w-0">
+        <img src="assets/skrg.png?v=20261215_cutout" alt="Lencana Rasmi SK Ranggu" class="crest-cutout crest-cutout--nav group-hover:scale-105 shrink-0">
+        <span class="font-display font-bold text-white text-sm sm:text-lg tracking-wider uppercase truncate">
           SK RANGGU TAWAU
         </span>
       </a>
@@ -219,6 +220,7 @@
       </div>
     </div>
   </nav>
+  </div>
 
   <!-- =========================================================================
        2. HERO BANNER (LENCANA CUTOUT BESAR + SARPANCH DISPLAY + GARIS MERAH)
@@ -234,11 +236,11 @@
 
     <div class="relative z-10 w-full max-w-5xl mx-auto text-center px-2">
       <img src="assets/skrg.png?v=20261215_cutout" alt="Lencana Rasmi Sekolah Kebangsaan Ranggu Tawau" class="crest-cutout crest-cutout--hero">
-      <h1 id="heroTitle" class="font-display font-extrabold text-white text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] tracking-[0.06em] uppercase leading-none drop-shadow-[0_6px_22px_rgba(0,0,0,0.65)]">
+      <h1 id="heroTitle" class="font-display font-extrabold text-white hero-title-fluid tracking-[0.06em] uppercase drop-shadow-[0_6px_22px_rgba(0,0,0,0.65)]">
         SELAMAT DATANG
       </h1>
       <div class="hero-divider-bar"></div>
-      <h2 id="heroSubtitle" class="font-display font-semibold text-white/95 text-lg sm:text-2xl md:text-3xl tracking-[0.14em] uppercase drop-shadow">
+      <h2 id="heroSubtitle" class="font-display font-semibold text-white/95 hero-subtitle-fluid tracking-[0.12em] uppercase drop-shadow">
         KE SEKOLAH KEBANGSAAN RANGGU TAWAU
       </h2>
     </div>
@@ -324,7 +326,7 @@
             <i class="fa-solid fa-location-dot text-red-200 mt-0.5 sm:mt-0 shrink-0"></i>
             <span>Sekolah Kebangsaan Ranggu Tawau, <strong>PETI SURAT 842, 91008 TAWAU, SABAH</strong> (KM16, Jalan Apas, Kg. Ranggu)</span>
           </div>
-          <a href="https://maps.google.com/?q=SK+Ranggu+Tawau+Sabah" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white/15 hover:bg-white hover:text-brand text-white text-xs font-bold border border-white/25 transition shrink-0">
+          <a href="https://maps.google.com/?q=SK+Ranggu+Tawau+Sabah" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2 sm:py-1.5 rounded-lg bg-white/15 hover:bg-white hover:text-brand text-white text-xs font-bold border border-white/25 transition shrink-0">
             <span>Peta Lokasi</span>
             <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
           </a>
@@ -673,7 +675,7 @@
           </h3>
         </div>
 
-        <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5 sm:gap-3.5">
           <!-- 1. SKRG APP (Featured Crimson Shimmer -> Modal Kad Akses SU) -->
           <button type="button" onclick="openAccessCardModal()" class="square-btn square-btn--featured">
             <i class="fa-solid fa-id-card-clip text-2xl mb-1.5"></i>
@@ -923,7 +925,7 @@
           <span class="h-6 w-1.5 rounded-full bg-brand"></span>
           <h4 class="font-heading font-extrabold text-lg text-skrg-dark uppercase">Barisan Pentadbir Sekolah</h4>
         </div>
-        <div id="pentadbirGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
+        <div id="pentadbirGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4"></div>
       </div>
 
       <!-- Penapis & Carian Direktori Guru -->
@@ -1628,6 +1630,6 @@
   </div>
 
   <script src="js/data.js?v=20261215_rbac"></script>
-  <script src="js/portal.js?v=20261215_esijil"></script>
+  <script src="js/portal.js?v=20261215_resp"></script>
 </body>
 </html>
