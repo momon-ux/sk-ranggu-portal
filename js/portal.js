@@ -1362,12 +1362,12 @@
   const UNIT_OFFICIAL_APPS = {
     pentadbiran: [
       { title: "Papan Induk Utama SKRG", sub: "Dashboard Pengurusan Bersepadu", url: "https://momon-ux.github.io/sk-ranggu-dashboard/", icon: "fa-gauge-high" },
-      { title: "Auto-Dokumen SK Ranggu", sub: "Penjanaan Surat & Kertas Kerja", url: "https://momon-ux.github.io/sk-ranggu-auto-dokumen/", icon: "fa-file-signature" },
       { title: "SKPM Standard 1", sub: "Penilaian Kepimpinan PGB", url: "https://momon-ux.github.io/sk-ranggu-skpm-standard1/", icon: "fa-award" },
       { title: "Sistem Guru Ganti (Relief)", sub: "Agihan Guru Ganti Harian", url: "https://momon-ux.github.io/sk-ranggu-relief/", icon: "fa-arrows-rotate" },
       { title: "Sistem e-Sijil & QR", sub: "Jana Sijil Digital & Kod QR", url: "https://momon-ux.github.io/e-sijil-sekolah/", icon: "fa-qrcode" }
     ],
     kurikulum: [
+      { title: "Auto-Dokumen & Slip PBD / UASA", sub: "Isi Markah, TP, Jana Slip PDF & MOEIS SPPB", url: "https://momon-ux.github.io/sk-ranggu-auto-dokumen/", icon: "fa-file-lines" },
       { title: "Sistem e-RPH SK Ranggu", sub: "Rancangan Pengajaran Harian", url: "https://momon-ux.github.io/sk-ranggu-erph/", icon: "fa-book-open" },
       { title: "Portal DELIMa SK Ranggu", sub: "Hab Pembelajaran Digital", url: "https://momon-ux.github.io/delima-sk-ranggu/", icon: "fa-graduation-cap" },
       { title: "Sistem Guru Ganti (Relief)", sub: "Penyelarasan Jadual Ganti", url: "https://momon-ux.github.io/sk-ranggu-relief/", icon: "fa-arrows-rotate" },
@@ -1391,6 +1391,7 @@
     ],
     petang: [
       { title: "HEM SmartTrack Petang", sub: "Kehadiran Murid Tahap 1", url: "https://fikreyxcode.github.io/sistemkehadiranskrg/", icon: "fa-shield-halved" },
+      { title: "Auto-Dokumen & Slip PBD Tahap 1", sub: "Markah PBD / UASA & Jana Slip Murid", url: "https://momon-ux.github.io/sk-ranggu-auto-dokumen/", icon: "fa-file-lines" },
       { title: "Sistem e-RPH SK Ranggu", sub: "e-RPH Guru Tahap 1", url: "https://momon-ux.github.io/sk-ranggu-erph/", icon: "fa-book-open" },
       { title: "Sistem Guru Ganti (Relief)", sub: "Relief Sesi Petang", url: "https://momon-ux.github.io/sk-ranggu-relief/", icon: "fa-arrows-rotate" },
       { title: "Portal DELIMa SK Ranggu", sub: "Bahan PdPc Tahap 1", url: "https://momon-ux.github.io/delima-sk-ranggu/", icon: "fa-graduation-cap" },
@@ -2509,7 +2510,7 @@
       { label: "SKPM Kualiti @ Sekolah & PIBG", sub: "Penjaminan Kualiti & Jaringan Komuniti", action: "navigateTo('skpm'); closeSearchModal();" },
       { label: "Wall of Fame & Arkib Sijil Pencapaian 2026", sub: "22 Rekod Antarabangsa, Kebangsaan, Negeri & Daerah (Google Drive)", action: "navigateTo('galeri-fame'); closeSearchModal();" },
       { label: "Sistem e-Sijil & QR SK Ranggu", sub: "Bantu guru buat sijil digital & kod QR program", action: "window.open('https://momon-ux.github.io/e-sijil-sekolah/', '_blank', 'noopener'); closeSearchModal();" },
-      { label: "Auto-Dokumen SK Ranggu", sub: "Penjanaan surat & kertas kerja rasmi", action: "window.open('https://momon-ux.github.io/sk-ranggu-auto-dokumen/', '_blank', 'noopener'); closeSearchModal();" },
+      { label: "Auto-Dokumen & Penjana Slip PBD / UASA", sub: "Isi markah, TP, jana slip pentaksiran PDF & MOEIS SPPB (Kurikulum)", action: "window.open('https://momon-ux.github.io/sk-ranggu-auto-dokumen/', '_blank', 'noopener'); closeSearchModal();" },
       { label: "SKPM Standard 1 SK Ranggu", sub: "Penilaian kepimpinan PGB", action: "window.open('https://momon-ux.github.io/sk-ranggu-skpm-standard1/', '_blank', 'noopener'); closeSearchModal();" },
       { label: "Portal DELIMa SK Ranggu", sub: "Hab pembelajaran digital & takwim DELIMa 2027", action: "window.open('https://momon-ux.github.io/delima-sk-ranggu/', '_blank', 'noopener'); closeSearchModal();" },
       { label: "Portal HEMSTT SK Ranggu", sub: "Pangkalan data HEM digital sekolah", action: "window.open('https://momon-ux.github.io/HEMSTT/', '_blank', 'noopener'); closeSearchModal();" },
