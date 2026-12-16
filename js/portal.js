@@ -84,6 +84,8 @@
     // Pentadbir Utama (Akses penuh semua pengurusan)
     "81a644a82f192ed5ce74572acf156169849284fb1b6f420935ab1d152b27df7b": "SUPER",
     "f4cf6f28cd1d68e6394b136e8877ab487018648509770a73153bf0af2b3168d9": "SUPER",
+    // Penyelaras SK@S / SKPM (NOZE BINTI TUKIJAN) — SK@S & Eviden sahaja
+    "5ed54f77f48b0b470a67cee2f5bfadb345bce7b6d9b1e5f396c8717ef067bc3e": "SKAS",
     // SU Pentadbiran sahaja
     "6a9850aaaec19f0885361a370d1f11c8b691bd004eb8bf55123658e4d0a95783": "PENTADBIRAN",
     // SU Kurikulum sahaja
@@ -102,9 +104,18 @@
       label: "Pentadbir Utama",
       shortLabel: "Pentadbir",
       scopeDesc: "Akses Penuh Semua Pengurusan (Pentadbiran, Kurikulum, HEM, Kokurikulum, Petang & Takwim)",
-      scopes: ["pentadbiran", "kurikulum", "hem", "kokurikulum", "petang", "takwim"],
+      scopes: ["pentadbiran", "kurikulum", "hem", "kokurikulum", "petang", "takwim", "skpm"],
       defaultTab: "pentadbiran",
       isSuper: true
+    },
+    SKAS: {
+      id: "SKAS",
+      label: "Penyelaras SK@S (Noze binti Tukijan)",
+      shortLabel: "Penyelaras SK@S",
+      scopeDesc: "Terhad kepada Modul SKPM Kualiti@Sekolah (SK@S) & Penjejak Eviden sahaja",
+      scopes: ["skpm"],
+      defaultTab: "skpm",
+      isSuper: false
     },
     PENTADBIRAN: {
       id: "PENTADBIRAN",
@@ -439,6 +450,18 @@
     const role = getActiveRole();
     if (!role) {
       openAccessCardModal();
+      return;
+    }
+
+    // Penyelaras SK@S hanya dibenarkan menyunting modul SK@S & Eviden (bukan tab SU lain)
+    if (role.id === "SKAS") {
+      if (window.location.hash !== "#unit") {
+        window.location.hash = "#unit";
+      }
+      if (typeof window.setUnitSubMode === "function") {
+        window.setUnitSubMode("skpm");
+      }
+      showToast("Akses Penyelaras SK@S aktif: Sila sunting di tab SK@S & Eviden (SKPM) sahaja.");
       return;
     }
 

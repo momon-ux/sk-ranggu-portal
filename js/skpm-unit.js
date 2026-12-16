@@ -660,7 +660,8 @@
 
   function canEditUnit(unitKey) {
     const scope = UNIT_TO_SCOPE[unitKey] || unitKey;
-    return typeof window.skrgCanEditScope === "function" ? window.skrgCanEditScope(scope) : false;
+    if (typeof window.skrgCanEditScope !== "function") return false;
+    return window.skrgCanEditScope("skpm") || window.skrgCanEditScope(scope);
   }
 
   function getActiveRoleLabel() {

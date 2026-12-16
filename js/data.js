@@ -9,7 +9,7 @@
  * 4. Senarai 60 Staf SK Ranggu (54 PPP + 6 AKP)
  * 
  * Pembangun Sistem: MOHAMMAD FIKREY BIN ABDUL GAPAR (Pentadbir Sistem)
- * Kod Akses Admin: Ts.FIKREY37
+ * Kawalan Akses: RBAC SHA-256 Terkawal (Lihat portal.js)
  */
 
 const DEFAULT_SYSTEM_DATA = {
@@ -108,8 +108,7 @@ const DEFAULT_SYSTEM_DATA = {
   developer: {
     name: "MOHAMMAD FIKREY BIN ABDUL GAPAR",
     role: "Pentadbir Sistem & Penyelaras ICT (Guru Kelas 6 Jayyid)",
-    unit: "Unit Pengurusan Pentadbiran & ICT SK Ranggu",
-    passcode: "Ts.FIKREY37"
+    unit: "Unit Pengurusan Pentadbiran & ICT SK Ranggu"
   },
 
   // STATISTIK RASMI KESELURUHAN (DATA APDM / MOEIS & TELEGRAM 5 OKT 2026)
